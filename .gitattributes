@@ -1,0 +1,5 @@
+# Preserve line endings for byte-identical portable exports.
+* -text
+*.md text eol=lf
+/gradlew text eol=lf
+*.sh text eol=lf

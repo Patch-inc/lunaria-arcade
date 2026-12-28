@@ -1,0 +1,106 @@
+# Verifiche di Lunaria Arcade 1.21.1
+
+## Backgammon sullo stesso telefono
+
+- Superati tutti i **408 test automatici**. I cinque test nuovi coprono partite complete con entrambi i colori del Giocatore 1, cambio turno manuale, salvataggio, rientro obbligatorio dalla barra, punteggi, rivincita e separazione della partita offline dalla sala Wi-Fi.
+- Nel browser e nel file HTML offline sono stati provati il lancio iniziale, il cambio di turno senza ruotare il tavolo, la numerazione delle punte, il caricamento della partita e la chiusura del tavolo. Con posizioni predisposte sono stati verificati una cattura, il rientro del Giocatore 2 dalla parte alta della barra, l’uscita dell’ultima pedina e il lancio della rivincita quando restava un dado da usare.
+- Controllati il pulsante, gli indicatori del turno e il testo del percorso nella guida in tutte le 18 lingue. Prove a partire da 320 × 568 e in orizzontale a 812 × 375. Il controllo linguistico mirato riguarda il ceco della guida di Backgammon.
+- In Sala amici due sessioni del browser hanno creato un tavolo, avviato Backgammon e chiuso la sala. Questa verifica riguarda l’avvio della partita sulla rete locale.
+- Su Android l’arresto forzato inizialmente poteva perdere la partita. L’app ora registra sul dispositivo la posizione di Backgammon dopo ogni mossa locale, anche contro il computer. Sull’emulatore sono stati verificati il ritorno dalla guida con Indietro, il passaggio dalla home, il ripristino esatto di turno, dadi, colori e pedine dopo l’arresto del processo e la rimozione della partita dopo aver confermato l’uscita.
+- Compilazione Android riuscita. Il controllo statico segnala 0 errori e 12 avvisi già presenti. Codice versione da 33 a 34. Aggiornamento dalla prova 1.21.0 verificato su emulatore, senza disinstallare. Nessuna prova su un telefono fisico.
+
+---
+
+# Verifiche di Lunaria Arcade 1.21.0
+
+## Sala amici e Android
+
+- **403 test JavaScript superati**, nessun errore o test saltato. I test della sala includono le mosse in ritardo, le viste private, le dimensioni della squadra, i posti scollegati, il consenso 18+ e il riutilizzo della stessa connessione.
+- **23 giochi** avviati con il server locale e sessioni browser separate. Tre gruppi simulati da 2, 4 e 8 client complessivi, uno per ciascuna dimensione. Per ciascun gruppo una sola creazione e un solo ingresso per ospite in tutta la sequenza. Sono stati provati gli avvii e i passaggi tra giochi, non 23 partite complete.
+- Due emulatori Android collegati con invito Wi-Fi. Avviati di seguito Forza 4, Scopa, UNO e Texas Hold’em. Verificate mosse da entrambi i dispositivi, Indietro Android dell’ospite, ripresa della stessa griglia con due gettoni, ritorno in sala e chiusura.
+- Simulazioni della connessione Nearby con 2, 4 e 8 partecipanti. Verificati anche ingressi simultanei, perdita di conferme e rientro. Prove aggiuntive per le varianti di Biliardo e il ruolo dell’arbitro di Taboo. Nessuna prova fra radio fisiche e nessuna misura della latenza reale.
+- Compilazione Android riuscita con 0 errori e 12 avvisi già presenti. Stessa app e firma della prova 1.20.1. Codice versione da 32 a 33. Aggiornamento installato su due emulatori, con data di prima installazione invariata.
+
+## Grafica, audio e tatto
+
+- 276 schermate verificate, 46 per ciascuna di sei configurazioni, comprese larghezza di 320 px, orientamento orizzontale, desktop, tedesco e arabo. Ricontrollati i 22 menu con le stelline dei bot.
+- Taboo ha superato 23.375 controlli di ingombro nel browser. Sono state misurate 2.120 carte italiane e inglesi e 5 casi limite in 11 configurazioni, inclusi caratteri larghi e testi importati. Verificati anche rotazione e caricamento tardivo del carattere.
+- Verificati i sei ambienti stereo, le variazioni di materiale e le dissolvenze. Provati i comandi audio sia con la versione web portatile sia con gli stessi file dell’app. L’anteprima contiene sei registrazioni dal motore audio.
+- Controllato il collegamento al feedback tattile sull’app Android emulata. Gli impulsi di scrittura e cancellazione di Sudoku sono stati verificati con un ricevitore simulato, compresa la disattivazione. Intensità reale e qualità sugli altoparlanti del telefono non sono state valutate fisicamente.
+
+---
+
+# Verifiche di Lunaria Arcade 1.20.1
+
+## Menu e guide
+
+- 390 test JavaScript superati, senza errori o test saltati. I nuovi controlli coprono anche le illustrazioni di aiuto, i ventagli e le 24 frasi di apertura in 18 lingue.
+- 46 schermate verificate in ciascuna di 6 configurazioni, per un totale di 276. Italiano a 320×568, 390×844, 812×375 e 1366×800, tedesco a 320×640 e arabo a 390×844. Controllati i percorsi dalle 19 bolle, i menu, gli avvii e le preferenze.
+- Apertura di tutte e 28 le guide in italiano di giorno a 320 px, di notte a 390 px e in arabo di giorno a 326 px. Verificate immagini, intestazione fissa e assenza di scorrimento orizzontale. Provate le dimostrazioni di Sudoku e Prisma.
+- In Sudoku, Solitari, Wordle e Prisma sono stati provati la scelta, la guida e il ritorno alle opzioni. Nel file HTML offline verificati anche Indietro e Avanti del browser. Provati 21 avvii dai menu e il rispetto del movimento ridotto per le carte di Scopa.
+
+## Aggiornamento Android
+
+- Compilazione riuscita. Il controllo Android ha segnalato 0 errori e 12 avvisi già presenti relativi alle API, al manifest, alle WebView e all’icona.
+- Verificati firma identica e stesso identificativo della 1.20.0 di prova, con codice versione da 31 a 32. Aggiornamento riuscito su un emulatore Android mantenendo la data di prima installazione.
+- Sull’APK aggiornato sono stati verificati la dimostrazione di Sudoku, il tasto Indietro di Android con griglia 6×6 conservata, il ritorno alla home e l’avvio di Scopa a quattro dopo la guida.
+- Questa revisione riguarda l’interfaccia. Le verifiche Android sono state effettuate in emulazione. Le prove precedenti delle connessioni sono riportate sotto, senza nuovi test fra telefoni fisici per questa versione.
+
+---
+
+# Verifiche di Lunaria Arcade 1.20.0
+
+## Riepilogo
+
+- 383 test JavaScript superati, senza errori o test saltati. Comprendono motori, viste private, visualizzazione dei risultati, guide, importazione dei mazzi, dizionari e simulazione dei tavoli.
+- Compilazione Android e controllo lint completati con 0 errori e 12 avvisi. Sono segnalazioni relative alle API per versione, alle opzioni del manifest, a JavaScript nelle WebView e alle risorse dell’icona.
+- Stessa firma verificata con apksigner e stesso identificativo della 1.19.1 di prova. Codice versione da 30 a 31. Aggiornamento eseguito su due emulatori Android.
+- Prove Wi-Fi di UNO e Cards Against Humanity con invito dall’app Android e apertura in una seconda app Android emulata. Tavoli da 2, 4 e 8 posti, con ospiti software aggiuntivi per 4 e 8. In UNO sono state controllate la distribuzione separata delle mani e la sincronizzazione del tavolo. In Cards Against Humanity sono stati verificati anonimato, esito condiviso e passaggio del giudice. Per entrambi verificati ritorno alla home, ripresa e chiusura del tavolo.
+- Test Java di RoomService, NearbyRoom, server locale, permessi Android 28–36 e collegamento a stella con radio simulate. Provati 2, 4 e 8 posti per Poker, UNO e Cards Against Humanity, inclusi conferme perse e rientro. Il comportamento di Nearby su radio fisiche e la latenza effettiva non sono stati misurati. Vedi [collaudo Nearby](COLLAUDO-NEARBY.md).
+- Verificati in Chrome i menu di UNO e Cards Against Humanity nelle 18 lingue a 320 px. In UNO provata una partita a quattro a coppie passando il telefono, con ripresa locale, contestazione del +4 e rivincita. Verificato il selettore Android per importare un mazzo di prova da file.
+- Provate le nove guide di biliardo e carte napoletane nelle 18 lingue a 310 px, i 90 abbinamenti fra riepilogo delle Napoletane e lingua a 320 px e le guide di carte su più larghezze. Le spiegazioni aggiuntive per alcuni esempi sono disponibili in italiano e inglese. In Snooker i cinque passaggi sono tradotti nelle 18 lingue.
+- Controllato l’HTML portatile aperto direttamente da disco, con le 19 bolle, una mano di UNO e la scelta dei mazzi di Cards Against Humanity. I cataloghi Wordle delle soluzioni sono identici a quelli della 1.19.1.
+
+## Storico · 1.19.1
+
+
+Le prove con radio simulate verificano il protocollo. Le partite via HTTP usano il server Android e la rete virtuale degli emulatori. La disponibilità della radio, i tempi di abbinamento e la stabilità di Nearby senza Internet con 2, 4 e 8 telefoni fisici sono ancora da misurare. Il [piano di collaudo](COLLAUDO-NEARBY.md) distingue queste prove.
+
+## Aggiornamento Android
+
+L’APK debug usa `it.lunaria.arcade.debug`, codice versione 30. Verificati i certificati della 1.18.0 e della 1.19.1. Due emulatori Android 15 (API 35) hanno accettato l’aggiornamento in sede con `adb install -r`. Il confronto prima e dopo ha verificato lingua, tema, carte dei quattro giocatori, tavolo, turno, revisione e mano coperta alla riapertura di Scopone.
+
+Alla prima prova i vecchi profili WebView di laboratorio perdevano già le scritture recenti al riavvio della 1.18.0. Su uno di essi LevelDB segnalava un record corrotto. Si sono conservati separatamente i vecchi profili e si è ripetuto il ciclo con due profili nuovi, verificando la persistenza anche prima dell’aggiornamento. La prova copre i dati salvati correttamente dalla versione di partenza. La 1.19.1 non recupera dati mancanti né importa quelli della prova Nearby separata.
+
+## Prove automatiche
+
+| Controllo | Esito |
+| --- | --- |
+| Gradle, JDK 17, SDK 36, Google Nearby 19.3.0 | APK debug con la stessa firma della 1.18.0. Android Lint completato con 0 errori e 12 avvisi |
+| Node, tutti i test del progetto | 324 superati su 324, inclusi i test dei tavoli, delle interruzioni e della barra Riprendi |
+| Partita di Texas Hold’em in contesti JavaScript isolati | 2, 4 e 8 partecipanti. Mano completa e distribuzione successiva, verifica di turno, piatto, carte private e saldi. Conferma persa, ritrasmissione della mossa, revisione obsoleta e chiusura |
+| RoomService con orologio simulato | Scacchi in 2, Burraco in 4, poker in 8. Credenziali, ospite in eccesso, scadenze, deduplicazione e ripresa |
+| Protocollo Nearby in JVM | 100 aggiornamenti e 10 riconnessioni per ciascuna configurazione di 2, 4 e 8 partecipanti. Verificata la consegna della sola vista autorizzata |
+| Controller Android con radio simulate | 2, 4 e 8 partecipanti. Permessi negati, verifica rifiutata, nono dispositivo, cambio identificativo, vecchio collegamento a tavolo pieno, risposta persa, chiusura e arresto dell’host |
+| Matrice dei permessi | Verificate le richieste previste per ogni livello API da 28 a 36. I dialoghi di sistema richiedono un telefono |
+| Interfaccia in Chromium con risposte Android simulate | 210 scenari superati. Per ognuno dei 21 giochi con funzioni di rete sono stati provati host, ospite, Wi-Fi, annullamento e permesso negato su schermi 390 × 844 e 320 × 568 |
+| Connessioni simultanee simulate | Sette ingressi e rientri dopo il cambio degli identificativi radio. Undici secondi a conferma, 77 in totale. Rimosse richieste annullate sia visibili sia in attesa |
+| Home in Chromium | Continuità del poker simulato su schermi 320 × 568, 844 × 390 e 390 × 844, conteggio presenti, ripresa, annullamento e chiusura singola |
+| Tavoli su rete locale | Completata una mano di Scopone da 40 mosse e iniziata la successiva con due emulatori Android e due ospiti HTTP aggiuntivi. L’host riceve gli ingressi anche nella Home |
+| Otto posti su rete locale | Texas Hold’em e Blackjack su due emulatori e sei ospiti HTTP aggiuntivi. Verificati limite di capienza, viste private e disposizione delle carte. Senza Google Play Services il dialogo segnala il requisito e il Wi-Fi rimane disponibile |
+
+Gli avvisi Lint riguardano costanti di permessi recenti selezionate in base alla versione, attributi ignorati sui sistemi precedenti, JavaScript nelle WebView, backup e icone. Il controllo sul vecchio metodo Indietro è escluso solo su quel metodo. Serve fino ad Android 12L e l’app usa già il callback nativo da Android 13.
+
+## Misure di controllo HTTP
+
+Un’esecuzione di LanLoopbackTest usa il vero CardLanServer in JVM su 127.0.0.1. I valori sono i tempi di andata e ritorno delle richieste di sincronizzazione HTTP sullo stesso computer, esclusi il rendering e il trasporto radio. Il carico del computer incide sui risultati.
+
+| Partecipanti totali | Richieste | Mediana | p95 |
+| --- | ---: | ---: | ---: |
+| 2 | 40 | 1,32 ms | 1,69 ms |
+| 4 | 120 | 1,25 ms | 1,49 ms |
+| 8 | 280 | 1,55 ms | 2,10 ms |
+
+Non è possibile estrapolare da questi dati i tempi di Nearby. Per registrare il comportamento sui telefoni la build di prova espone in Logcat il tag LunariaNearby. Il programma tools/nearby-misure.py calcola i percentili a partire dalle misure dei singoli client.
+
+Le istruzioni per la compilazione e i test sono nella [guida al multiplayer](MULTIPLAYER.md).

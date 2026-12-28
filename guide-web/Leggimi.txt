@@ -1,0 +1,80 @@
+Lunaria Arcade
+Edizione portatile per smartphone e pieghevoli
+
+Per giocare
+Estrai il contenuto dello ZIP. Lunaria-Arcade.html contiene i ventotto giochi, le lingue e le immagini. Aprilo in un browser che esegue i file HTML. L’anteprima file di alcune app mobili mostra solo il documento. In quel caso apri la web app installabile oppure usa l’indirizzo della sala locale indicato qui sotto.
+
+Sala giochi
+Trascina la griglia a nido d’ape per ingrandire la bolla che porti al centro. Pizzica con due dita per cambiare lo zoom. Tocca Prisma o Sudoku e scegli la difficoltà prima di iniziare.
+
+Wordle
+Scegli Italiano o English e la lunghezza di 5, 6 o 7 lettere. Hai sei tentativi. Puoi inserire una parola accentata usando la lettera base. In «Come si gioca» trovi quante parole accetta la modalità e quante possono uscire come soluzione. La sfida cambia a mezzanotte secondo la data del dispositivo. Per ritrovare i tentativi usa lo stesso browser, lo stesso indirizzo e la stessa modalità di navigazione.
+
+Prisma
+Posa tre forme per volta sulla griglia 8×8. Puoi trascinarle oppure selezionare una forma e toccare la casella dove vuoi il suo puntino. Una riga o una colonna completa si svuota. Gli incroci e le linee simultanee valgono punti extra. Per aumentare la combo libera la linea successiva entro tre mosse. Scegli Facile, Normale o Difficile. Le forme più ingombranti diventano più frequenti poco alla volta. Ogni difficoltà conserva partita e record nel browser.
+
+Biliardo
+Scegli Palla 8, Palla 9, Snooker o Tiri liberi. Tocca il panno per mirare e usa + e − per affinare la direzione. Regola la forza e scegli il punto d’impatto sulla bianca. Un punto alto dà seguito, uno basso favorisce il retro e uno laterale modifica l’uscita di sponda. Premi Tira. Quando hai bilia in mano puoi toccare il panno per riposizionarla. Le regole da sala sono consultabili dal pulsante informazioni.
+
+Snooker
+Inizia dalla D e alterna una rossa a un colore dichiarato. Dopo l’ultima rossa puoi ancora imbucare un colore a scelta. Poi imbuca gialla, verde, marrone, blu, rosa e nera in ordine. Il tabellino indica chi tira e quale bilia colpire.
+
+Taboo
+Dividetevi in Sole e Luna, almeno in due per squadra. Scegliete 45, 60 o 90 secondi, il mazzo italiano o inglese e un tema o tutti i temi. In Eclissi i divieti aumentano e ogni tre risposte corrette consecutive guadagnate un punto extra. Chi descrive e l’arbitro vedono lo schermo, gli altri indovinano a voce. L’arbitro segnala gli errori. A fine turno potete correggere i risultati. In una sala locale, Arbitro Wi-Fi permette di inviare la sola carta corrente al secondo telefono. Condividete il link soltanto con l’arbitro.
+
+In due su un telefono
+In Scacchi puoi scegliere fra tre livelli del computer e giocare con il Bianco o il Nero. Puoi anche giocare sullo stesso telefono o al tavolo Wi-Fi. Tocca un pezzo e poi una delle caselle evidenziate, oppure trascinalo. Tocca Mosse per vedere l’intera partita. Sullo stesso dispositivo puoi girare la scacchiera a ogni cambio di turno. La terza ripetizione della posizione e la regola delle 50 mosse danno automaticamente la patta.
+
+In Battaglia navale scegli il bot, In due sullo stesso telefono o il tavolo Wi-Fi. Trascina le cinque navi dal molo sulla griglia, oppure tocca una nave e poi la casella. Puoi ruotarla, riportarla al molo o completare gli spazi liberi in automatico. Conferma la flotta per iniziare. Durante la partita il molo mostra lo stato delle tue navi e i relitti avversari identificati. Sullo stesso telefono la plancia si copre al cambio turno. Su due telefoni chi riceve l’invito può incollarlo in Partecipa.
+
+Nel biliardo seleziona Stesso dispositivo. Passatevi il telefono al cambio turno.
+
+In Backgammon scegli Bianco o Nero prima di iniziare. Il dado più alto decide chi parte. Le pedine mangiate restano sulla barra in mezzo. Tocca la barra e una punta libera evidenziata per rientrare. Nella guida puoi provare le mosse senza toccare la partita. In Le Napoletane scegli Briscola, Scopa, Tressette o Sette e mezzo. Puoi scegliere il computer oppure un tavolo Wi-Fi per due.
+
+Nell’APK apri Biliardo → Due dispositivi Wi-Fi → Crea invito. Chi riceve il link lo apre nel browser o lo incolla in Partecipa nell’app. Restate sulla stessa rete Wi-Fi. Lascia aperta la partita sul dispositivo che ospita.
+
+In due su Wi-Fi con l’edizione web senza un server locale
+Collegatevi alla stessa rete e aprite entrambi la stessa versione del gioco. In Biliardo scegliete Due dispositivi Wi-Fi. Il primo sceglie Crea invito e condivide il testo. Il secondo tocca Partecipa, incolla l’invito e genera la risposta. Il primo incolla la risposta e tocca Collega. Tenete aperta la schermata durante lo scambio. La possibilità di collegamento diretto dipende dai browser e dalla configurazione della rete.
+
+Stanza Wi-Fi con codice di sei cifre
+Questa modalità usa un computer sulla stessa rete come sala. I due giocatori possono usare ciascuno il proprio telefono e giocare anche senza Internet.
+
+1. Sul computer lascia sala-locale.py e Lunaria-Arcade.html nella stessa cartella. Occorre Python 3.9 o una versione successiva.
+2. Apri il terminale in quella cartella. Su Windows esegui py sala-locale.py. Su macOS o Linux esegui python3 sala-locale.py.
+3. Sui due telefoni apri l’indirizzo Wi-Fi stampato dal programma. In Biliardo scegli Due dispositivi Wi-Fi.
+4. Il primo giocatore tocca Crea invito e comunica le sei cifre. Il secondo tocca Partecipa, inserisce il codice e tocca Collega.
+5. A fine partita premi Ctrl+C sul computer per chiudere la sala.
+
+Usa una rete in cui i dispositivi possano comunicare fra loro. Se un telefono è su rete cellulare o su una rete ospiti isolata, passa alla stessa rete locale del computer.
+
+Modificare Lunaria anche con un’altra IA
+Nella versione online apri Preferenze e premi «Scarica i sorgenti». Puoi dare direttamente Lunaria-Arcade-sorgenti.zip a un’altra IA. Il file SVILUPPO.md spiega come aggiungere giochi, provare la nuova versione e pubblicarla. Le modifiche a una copia diventano visibili allo stesso indirizzo quando il proprietario le pubblica sul sito.
+
+Puoi ottenere lo stesso progetto anche se il sito non è raggiungibile. Sul computer conserva Esporta-sorgenti.py accanto a Lunaria-Arcade.html ed esegui py Esporta-sorgenti.py su Windows oppure python3 Esporta-sorgenti.py su macOS o Linux. Basta Python 3.9 o successivo. Il programma ricostruisce Lunaria-Arcade-sorgenti.zip dai file locali. Scaricare il pacchetto conserva il gioco. Record e partite personali restano nei dati del browser che hai usato.
+
+Burraco
+Scegli Classico o Internazionale e poi 1 vs 1 o 2 vs 2. Puoi usare il telefono a turno oppure giocare contro il computer. Per più dispositivi tocca Tavolo Wi-Fi e Ospita dall’app Android o da carte-sala.py. Gli altri giocatori possono aprire l’invito nel browser o incollarlo in Tavolo Wi-Fi → Partecipa. In 2 vs 2 chi ospita sceglie il proprio compagno toccandolo nella sala d’attesa. I posti liberi vengono assegnati al computer. Lascia aperto il tavolo sul telefono di chi ospita.
+Tocca le carte da calare o una carta da scartare. Per aggiungere carte a una scala o a un gruppo tocca il gioco evidenziato. La stella propone una giocata senza confermarla. Il pulsante accanto agli scarti permette di vederli tutti. La partita classica arriva a 2.005 punti. L’incontro internazionale dura tre smazzate e termina con la conversione in Victory Points. Il regolamento è disponibile con il pulsante informazioni in alto.
+
+Blackjack e Texas Hold’em
+Contro il computer puoi giocare offline. Per ospitare dal telefono usa l’APK: collegati al Wi-Fi, apri uno dei due giochi, scegli Tavolo Wi-Fi e Ospita. Copia l’invito e invialo agli amici sulla stessa rete. Basta aprirlo nel browser, anche su iPhone. Il tavolo ha otto posti compreso chi ospita. Nella sala d’attesa puoi assegnare i posti liberi al computer. Un amico che entra prima dell’inizio prende il posto di un bot se il tavolo è pieno. Lascia aperto il gioco sul dispositivo che ospita. Per ospitare da computer estrai l'intero ZIP portatile, esegui python3 carte-sala.py (su Windows: py carte-sala.py), apri l'indirizzo stampato e scegli Tavolo Wi-Fi. La modalità sul sito consente il gioco contro il computer; per gli inviti usa una delle due edizioni locali.
+
+Al blackjack continua a distribuire dallo stesso sabot di sei mazzi; al taglio il banco rimescola tra le mani. Nel Texas Hold’em ogni mano usa un mazzo da 52, con 1.000 fiches iniziali per persona e bui 10/20. Il torneo termina quando resta una sola persona con fiches. Rivincita azzera le fiches e mantiene l’invito. Chiudi tavolo disattiva l’invito; una nuova sala può liberare quelle inattive da almeno 20 minuti. I punti e le fiches restano nella partita. Una scheda ospite può essere ricaricata per rientrare.
+
+Ramino, Scala 40 e Machiavelli
+Si gioca da due a quattro, contro il computer o in Wi-Fi. Ramino e Scala 40 condividono la bolla. In Ramino si danno 10 carte e si cala senza soglia. A Scala 40 se ne danno 13 e si apre con almeno 40 punti, anche in più giochi. In entrambi si chiude con lo scarto. Lunaria propone una mano alla volta.
+Machiavelli ha una bolla dedicata. Si parte con 13 carte ciascuno, senza jolly. Puoi dividere e ricombinare le carte sul tavolo, a patto di aggiungerne almeno una dalla mano e lasciare tutti i giochi validi. Se non giochi, pesca e passa. Puoi annullare una sistemazione prima di confermarla.
+
+Canasta
+Apri Burraco e scegli Canasta. In due si parte con 15 carte a testa, si pesca due volte e si chiude con almeno due canaste. A coppie si parte con 11 carte, si pesca una volta e basta una canasta. Si gioca a 5.000 punti. Le carte calate e il punteggio sono in comune con il compagno.
+
+Poker italiano
+Apri Poker e scegli la variante italiana a cinque carte. Nel torneo di Lunaria si parte con 500 fiches a testa, da 2 a 6 giocatori. Si gioca con invito e puntate fisse, senza buio né parol. Se nessuno apre, il piatto rimane e la coppia minima sale dai fanti alle donne, poi ai re. È previsto un solo cambio, fino a quattro carte. Il colore batte il full. Consulta gli esempi illustrati nella guida del tavolo per confrontare i punti.
+
+Quattro in fila, Tris e MegaTris
+Puoi giocare contro il computer, sullo stesso telefono o in Wi-Fi. In Quattro in fila tocca la colonna in cui vuoi far cadere il gettone. Vince chi allinea per primo quattro gettoni del proprio colore.
+La bolla Tris apre anche MegaTris. Fai tris in un riquadro per conquistarlo e allinea tre riquadri per vincere. La posizione della casella che tocchi sceglie il riquadro della prossima mossa. Se è già chiuso, il tuo avversario sceglie un riquadro ancora aperto. Tocca Ingrandisci per giocare più comodamente.
+
+Scarti e suggerimenti
+In Burraco puoi raccogliere l’intero monte. In Ramino e Scala 40 puoi prendere solo l’ultima carta evidenziata, rispettando le regole del tavolo. Su schermi piccoli, scorri la fascia per rivedere gli scarti più vecchi. In Burraco e Canasta, il tasto con tre barre vicino a Raccogli alterna righe e colonne.
+Tocca le stelline per vedere la mossa consigliata. In Burraco il pulsante suggerisce anche come pescare e cosa scartare. Puoi scegliere un’altra carta prima di confermare.

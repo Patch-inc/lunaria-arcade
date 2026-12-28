@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+ <defs>
+  <linearGradient id="lake" x1="0" x2=".92" y1="0" y2="1">
+   <stop stop-color="#298f96"/><stop offset=".63" stop-color="#105272"/><stop offset="1" stop-color="#122d51"/>
+  </linearGradient>
+  <linearGradient id="moon" x2=".6" y2="1">
+   <stop stop-color="#fffcf0"/><stop offset="1" stop-color="#caedf5"/>
+  </linearGradient>
+ </defs>
+ <circle cx="64" cy="64" r="63" fill="url(#lake)" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/>
+ <g>
+  <path d="M56 23C29 32 17 61 30 85C45 113 86 113 103 83C74 94 42 65 56 23Z" fill="url(#moon)"/>
+  <path fill="#ffda91" d="M85 22C88 40 92 44 108 47C92 50 88 54 85 71C82 54 78 50 62 47C78 44 82 40 85 22Z"/>
+ </g>
+</svg>

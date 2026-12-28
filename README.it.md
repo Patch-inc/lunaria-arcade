@@ -1,0 +1,111 @@
+# Lunaria Arcade
+
+[English](README.md) · **Italiano** · Versione 1.21.1 · Android e web
+
+Ho creato Lunaria Arcade con l’aiuto dell’intelligenza artificiale, usando **ChatGPT e OpenAI Codex**. Volevo poter fare un Sudoku da solo, passare il telefono a un amico per una partita a Backgammon o riunire più persone per giocare a carte. Ho raccolto **28 giochi** in una sola schermata, con guide illustrate e un’interfaccia in **18 lingue**.
+
+[**Gioca online**](https://patch-inc.github.io/lunaria-arcade/) · [Scarica HTML](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.21.1/Lunaria-Arcade-1.21.1-offline.html) · [APK Android di prova](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.21.1/Lunaria-Arcade-1.21.1-prova.apk) · [Note e checksum](https://github.com/Patch-inc/lunaria-arcade/releases/tag/v1.21.1)
+
+<p align="center">
+  <img src="screenshots/games.png" width="31%" alt="Sala giochi">
+  <img src="screenshots/backgammon.png" width="31%" alt="Backgammon in due">
+  <img src="screenshots/sudoku.png" width="31%" alt="Sudoku">
+</p>
+
+## La prima partita
+
+Trascina il nido d’ape per portare al centro il gioco che ti interessa. Per cambiare lo zoom usa due dita. Con la tastiera puoi usare le frecce, **+**, **−** e **Home**. Tocca la bandiera per cambiare lingua. I dizionari di Wordle e i mazzi di Taboo sono disponibili in italiano e inglese.
+
+**Prova Backgammon con un amico.** Nella versione 1.21.1 scegli il colore del Giocatore 1 e tocca **In due sullo stesso telefono**. Chi tira il dado più alto inizia usando entrambi i dadi. Il tavoliere rimane fermo e il riquadro dorato con la freccia indica a chi tocca. Se hai una pedina sulla barra centrale, tocca la barra e scegli una delle punte evidenziate per rientrare.
+
+Per fare una pausa tocca il logo di Lunaria. Riapri Backgammon per riprendere la partita oppure entra in **Come si gioca** per provare le mosse nella guida illustrata. Per giocare in due così basta un telefono, anche in modalità aereo.
+
+## Quale versione scegliere
+
+| Dove vuoi giocare | Come iniziare |
+| --- | --- |
+| Su un telefono o un computer, anche senza Internet | Salva il file HTML offline e aprilo in un browser recente con JavaScript attivo. Contiene già giochi, illustrazioni e dizionari. |
+| Su un telefono o tablet Android | Usa l’APK di prova su Android 9 o successivo con Android System WebView aggiornato. Puoi anche ospitare un tavolo Wi-Fi o collegarti tramite Nearby. |
+| Su più dispositivi collegati alla stessa rete locale | Ospita la partita dall’app Android o dal server Python descritto più avanti. Gli amici possono aprire l’invito nel browser, anche su iPhone. |
+
+L’APK fornito è una **versione di prova** (`it.lunaria.arcade.debug`, versione `1.21.1-debug`, codice 34). Per aggiornare un’installazione esistente servono lo stesso identificativo e la stessa firma. Una compilazione sul tuo computer può avere una firma diversa. I salvataggi rimangono nell’app o nel browser che li ha creati. Per ritrovarli sul web usa lo stesso browser e lo stesso indirizzo.
+
+## Tutti i 28 giochi
+
+Nella schermata iniziale trovi 19 bolle. Alcune, come **Le Napoletane**, aprono un menu con più giochi. Qui li ho raggruppati per tipo.
+
+| Categoria | Giochi |
+| --- | --- |
+| Rompicapi e solitari | Wordle, Sudoku, Prisma, Solitario classico, Spider |
+| Tavolieri e griglie | Scacchi, Backgammon, Battaglia navale, Quattro in fila, Tris, MegaTris |
+| Biliardo | Biliardo con Palla 8, Palla 9, Snooker e Tiri liberi |
+| Le Napoletane | Briscola, Scopa, Scopone, Tressette, Sette e mezzo |
+| Combinazioni di carte | Burraco, Canasta, Ramino, Scala 40, Machiavelli |
+| Carte e fiches | Blackjack, Texas Hold’em, Poker italiano |
+| Giochi di gruppo | Taboo, UNO, Cards Against Humanity **(18+)** |
+
+Le fiches e i punti sono virtuali. Cards Against Humanity contiene materiale esplicito. Per partecipare a quel tavolo ogni giocatore deve confermare di essere maggiorenne.
+
+## Giocare insieme
+
+**Un solo dispositivo.** Nei giochi che lo prevedono, scegli la modalità sullo stesso telefono. In Battaglia navale, per esempio, puoi trascinare le navi dal molo oppure toccare una nave e poi la casella. A ogni cambio di turno il gioco nasconde la plancia.
+
+**Sala amici.** Tocca l’icona delle due persone nella schermata iniziale e scrivi il tuo nome. La sala supporta **23 giochi** e accoglie fino a **otto persone**. I tavoli proposti dipendono dal numero di partecipanti. In Biliardo si usano due dispositivi. In Taboo il secondo schermo è riservato all’arbitro.
+
+1. Su una rete locale fidata scegli **Wi-Fi**. Chi ospita tocca **Crea sala** e condivide l’invito con i partecipanti. Gli amici aprono il link nel browser o lo incollano nell’app. Per ospitare la sala serve l’app Android o il server locale, anche se hai già aperto l’HTML dal disco.
+2. Se tutti avete l’app Android, potete scegliere **Nearby**. Attivate Bluetooth e Wi-Fi, controllate che Google Play Services sia disponibile e concedete i permessi richiesti per i dispositivi vicini. Confrontate i codici di abbinamento prima di accettare. Durante la partita potete fare a meno di Internet e del router.
+3. Chi ospita tocca **Scegli un gioco**. Per passare a un altro tavolo torna alla schermata iniziale e usa **Cambia gioco**. La conferma termina la partita per tutti e tiene unito il gruppo.
+
+Lascia aperta la scheda o l’app che ospita la partita. Se il processo si chiude, la sala termina. Una rete ospiti che isola i dispositivi può impedire il collegamento Wi-Fi. Per passare da Wi-Fi a Nearby occorre una nuova sala. Nella [guida al multiplayer](MULTIPLAYER.md) trovi anche gli inviti diretti, i permessi e le istruzioni per ricollegarti.
+
+## Creare le versioni dai sorgenti
+
+I [sorgenti web](app/src/main/assets/www/) contengono l’interfaccia e le regole dei giochi. L’[app Android](app/src/main/java/it/lunaria/arcade/) li carica in una WebView e aggiunge funzioni native come i collegamenti Nearby. Gli [strumenti Python](tools/) preparano gli stessi sorgenti per il browser. Esegui i comandi seguenti dalla cartella in cui trovi `settings.gradle`.
+
+### Versione web e file offline
+
+Serve Python 3.10 o successivo. Su Windows sostituisci `python3` con `py -3`.
+
+```sh
+python3 Esporta-web.py
+```
+
+Per giocare offline apri `edizioni/Lunaria-Arcade.html`. L’esportazione crea anche il sito statico in `edizioni/sito/` e la pagina che Android invia agli ospiti Wi-Fi in `app/src/main/assets/cards-guest.html`. Ripeti l’esportazione dopo aver modificato i file web.
+
+Per vedere il sito sul computer esegui il comando seguente e apri [localhost:8000](http://127.0.0.1:8000/).
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory edizioni/sito
+```
+
+Per ospitare una partita su una rete locale fidata, avvia invece il server dedicato. Apri l’indirizzo che compare nel terminale, crea la sala e condividi l’invito. Lascia aperti il server e la pagina di chi ospita per tutta la partita. Per fermare il server premi **Ctrl+C**.
+
+```sh
+python3 tools/carte-sala.py --html edizioni/Lunaria-Arcade.html
+```
+
+### Android
+
+1. Esegui prima l’esportazione web descritta sopra per creare la pagina degli ospiti.
+2. Apri la cartella principale del progetto in Android Studio con JDK 17 e Android SDK 36. Alla prima compilazione consenti a Gradle di scaricare le dipendenze. Il progetto include Gradle Wrapper 8.13 e usa Android Gradle Plugin 8.11.1.
+3. Premi **Run** oppure esegui `./gradlew :app:assembleDebug` su macOS o Linux, `.\gradlew.bat :app:assembleDebug` in Windows PowerShell. Trovi l’APK in `app/build/outputs/apk/debug/app-debug.apk`.
+
+La [guida Android](Android.md) descrive i singoli moduli e gli aggiornamenti.
+
+### Test e limiti delle verifiche
+
+Con Node.js 22 o successivo puoi eseguire i [test](tests/) dalla cartella principale.
+
+```sh
+node --test tests/*.test.mjs
+```
+
+La versione 1.21.1 ha superato tutti i 408 test automatici. Il [resoconto delle verifiche](VERIFICHE.md) distingue i controlli nel browser, le prove sull’emulatore Android e le simulazioni Nearby. Rimangono da provare i collegamenti radio reali con [due, quattro e otto telefoni](COLLAUDO-NEARBY.md).
+
+## Come ho usato l’intelligenza artificiale
+
+Ho scelto i giochi, le modalità per giocare insieme e le modifiche da introdurre tra una versione e l’altra. ChatGPT e OpenAI Codex mi hanno aiutato a scrivere il codice, perfezionare i comandi, verificare le regole e preparare la documentazione. Per le immagini elencate nelle [note sulle illustrazioni](Illustrazioni.txt) ho usato OpenAI ImageGen.
+
+## Crediti e riutilizzo
+
+Lunaria è un progetto indipendente. Nei [crediti](CREDITS.md) ho raccolto i riferimenti per illustrazioni, suoni, dizionari, caratteri e materiali di terzi. Le condizioni variano. In particolare, la licenza dell’adattamento, della traduzione e del modulo di Cards Against Humanity richiede un uso non commerciale e la condivisione alle stesse condizioni. Consulta i [crediti integrali dell’app](app/src/main/assets/www/legal/credits.txt) e la [cronologia delle versioni](LEGGIMI.md).

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="400" viewBox="0 0 600 200" stroke-linecap="round" stroke-linejoin="round">
+  <title>Lunaria · Staunton</title>
+  <defs>
+    <linearGradient id="porcelain" x1="0" x2="1" y1="0" y2=".5">
+      <stop stop-color="#fffef2"/>
+      <stop offset=".64" stop-color="#fff5dc"/>
+      <stop offset="1" stop-color="#efdbb6"/>
+    </linearGradient>
+    <linearGradient id="ebony" x1="0" x2=".8" y1="0" y2=".7">
+      <stop stop-color="#414652"/>
+      <stop offset=".56" stop-color="#262933"/>
+      <stop offset="1" stop-color="#161921"/>
+    </linearGradient>
+
+    <!-- Shared turned foot and stem. The engraved lines inherit the finish. -->
+    <g id="foot">
+      <path d="M22 80 Q22 74 29 72 H71 Q78 74 78 80 Q83 81 83 87 Q83 90 80 90 H20 Q17 90 17 87 Q17 81 22 80Z"/>
+      <path d="M23 80 H77" fill="none" stroke="currentColor" stroke-width="3.3"/>
+    </g>
+    <g id="stem">
+      <path d="M33 49 H67 Q60 62 72 73 H28 Q40 62 33 49Z"/>
+      <path d="M59 51 Q55 64 61 71 H69 Q61 64 65 51Z" fill="#260e07" fill-opacity=".12" stroke="none"/>
+      <rect x="28" y="46" width="44" height="9.5" rx="4.75"/>
+      <path d="M33 51 H66" stroke="currentColor" stroke-width="2.7" fill="none"/>
+    </g>
+
+    <g id="king">
+      <path d="M46 30 V20 H38 V13 H46 V6 H54 V13 H62 V20 H54 V30Z"/>
+      <path d="M31 49 C26 44 17 40 17 32 C17 21 32 19 43 29 L50 34 L57 29
+        C68 19 83 21 83 32 C83 40 74 44 69 49Z"/>
+      <path d="M50 24 Q35 34 47 48 H53 Q65 34 50 24Z" stroke="currentColor" stroke-width="3.5"/>
+      <path d="M25 31 Q29 27 35 31" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="3"/>
+      <use xlink:href="#stem"/>
+      <use xlink:href="#foot"/>
+    </g>
+
+    <g id="queen">
+      <path d="M30 50 L14 25 L33 37 L30 17 L44 34 L50 12 L56 34 L70 17 L67 37 L86 25 L70 50Z"/>
+      <g stroke-width="3.4">
+        <circle cx="14" cy="24" r="4.7"/><circle cx="30" cy="16" r="4.7"/>
+        <circle cx="50" cy="11" r="4.9"/><circle cx="70" cy="16" r="4.7"/><circle cx="86" cy="24" r="4.7"/>
+      </g>
+      <path d="M30 43 Q50 37 70 43" fill="none" stroke="currentColor" stroke-width="3.2"/>
+      <use xlink:href="#stem"/>
+      <use xlink:href="#foot"/>
+    </g>
+
+    <g id="bishop">
+      <circle cx="50" cy="15.5" r="6.5"/>
+      <path d="M38 51 Q24 40 35 28 Q41 21 50 17 Q59 21 65 28 Q76 40 62 51Z"/>
+      <path d="M61 24 L48 38" stroke="currentColor" stroke-width="5.6" fill="none"/>
+      <path d="M39 37 Q39 32 47 27" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none"/>
+      <use xlink:href="#stem"/>
+      <use xlink:href="#foot"/>
+    </g>
+
+    <g id="knight">
+      <path d="M24 74 C26 62 43 58 47 44 L37 48 L27 58 Q24 61 20 59 L13 53
+        Q10 50 13 45 L28 26 L26 15 Q26 12 30 14 L38 19 L47 10 L49 17
+        C73 17 84 39 80 74Z"/>
+      <path d="M53 22 Q79 29 75 71 H62 Q69 42 53 22Z" fill="#160d10" fill-opacity=".18" stroke="none"/>
+      <path d="M52 24 Q70 38 63 65" stroke="currentColor" stroke-width="3.5" fill="none"/>
+      <path d="M29 52 L22 53 M47 44 L49 38" stroke="currentColor" stroke-width="3.2" fill="none"/>
+      <path d="M32 32 L40 29 Q38 36 32 35Z" fill="currentColor" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="19" cy="46" r="2.4" fill="currentColor" stroke="none"/>
+      <use xlink:href="#foot"/>
+    </g>
+
+    <g id="rook">
+      <path d="M32 37 H68 L71 66 L76 74 H24 L29 66Z"/>
+      <path d="M58 42 H66 L69 66 H58Z" fill="#260e07" fill-opacity=".14" stroke="none"/>
+      <path d="M21 17 H33 V27 H44 V17 H56 V27 H67 V17 H79 V35 L69 44 H31 L21 35Z"/>
+      <path d="M23 35 H77 M32 66 H68" stroke="currentColor" stroke-width="3.3" fill="none"/>
+      <use xlink:href="#foot"/>
+    </g>
+
+    <g id="pawn">
+      <path d="M29 74 C37 68 41 59 41 52 C28 44 32 23 50 23 C68 23 72 44 59 52
+        C59 59 63 68 71 74Z"/>
+      <path d="M41 36 Q42 30 49 30" stroke="#fff" stroke-opacity=".5" stroke-width="3.2" fill="none"/>
+      <path d="M40 55 H60" stroke="currentColor" stroke-width="3.3" fill="none"/>
+      <use xlink:href="#foot" transform="translate(7.5 0) scale(.85 1)"/>
+    </g>
+    <g id="set">
+      <use xlink:href="#king"/>
+      <use xlink:href="#queen" x="100"/>
+      <use xlink:href="#bishop" x="200"/>
+      <use xlink:href="#knight" x="300"/>
+      <use xlink:href="#rook" x="400"/>
+      <use xlink:href="#pawn" x="500"/>
+    </g>
+  </defs>
+  <use xlink:href="#set" fill="url(#porcelain)" color="#473327" stroke="#281f1e" stroke-width="4.3"/>
+  <use xlink:href="#set" y="100" fill="url(#ebony)" color="#f0ddba" stroke="#10131b" stroke-width="4.3"/>
+</svg>

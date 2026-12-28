@@ -1,0 +1,61 @@
+Lunaria Arcade 1.15.0 · Illustrazioni
+Ho usato lo strumento integrato OpenAI ImageGen per creare due paesaggi e tre tavole di illustrazioni. I file seguenti sono inclusi nella cartella app/src/main/assets/www/ dei sorgenti. I tre paesaggi di Quattro in fila, Tris e MegaTris sono disegni SVG originali in art/lines-*.svg. Il marchio è in art/mark.svg.
+
+Tema notte · art/sky.webp
+A brand new vertical 9:16 photographic wallpaper for an elegant spatial interface called Lunaria, edge to edge, no text, no marks or user interface. An exceptionally serene and immersive cinematic photograph of the Italian Dolomites at blue hour across a still alpine lake, subtle glistening reflections. View from a low shore with shadowy pine branches and interesting rock silhouettes framing just the far bottom corners. The distant silhouettes of overlapping blue and petrol green mountain peaks are pushed out to the edges. A few faint mist layers. A narrow, delicately glowing coral and apricot horizon at the lower third, reflected in glassy deep teal lake water. A beautifully atmospheric twilight sky occupying 55% of frame, a smooth deep midnight sapphire gradient with just a few pinprick stars and a small realistic elegant ivory crescent moon in the upper right at 80% across 17% down. Restrained art direction, soft analog film texture, shot on a premium medium format film camera. Calm clean negative space along center for icons later, mostly medium-dark exposure, sophisticated, true to nature. No people, boats, city or structures. One single uninterrupted full bleed photograph. No graphic symbols, no icons, no text, no frames.
+
+Tema giorno · art/dawn.webp
+A single new elegant vertical 9:16 photographic wallpaper for a premium immersive mobile interface. No text or icons. An impeccable cinematic photograph of the Italian Dolomites across a glassy lake on a luminous soft early morning at sunrise. Sky fills upper 54% of image. Quiet sky of cool powder blue smoothly transitioning through pale periwinkle to a soft apricot and peach blush near the horizon, with just a few elegant and delicate wisps of cloud. Below, alpine dolomitic mountain peaks to the left and right glowing with warm pink sunlight, receding layers of blue shaded mountain ridges and soft floating mist, pine woods. Deep turquoise lake at the bottom with luminous silk mirror reflections, forested shores on the sides, distant dark conifer foliage in far lower corners. Clean and calm with central negative space, soft analog film texture. The light is beautiful and clear. Balanced exposure, no blown highlights, daylight, no visible sun. Premium medium format photography. No people, buildings, boats, logos, stars, moon, overlays, letters or graphic elements. Single full bleed image.
+
+Tavola 1 · immagini in ordine di lettura
+art/covers/four.webp
+art/covers/tris.webp
+art/covers/megatris.webp
+art/covers/chess.webp
+art/covers/backgammon.webp
+art/covers/battleship.webp
+art/covers/word.webp
+art/covers/prisma.webp
+art/covers/sudoku.webp
+
+One single professional game-art texture atlas for a cozy mobile arcade. A square, precisely regular 3x3 sprite sheet, exactly three equal columns and three equal rows of independent, square, edge-to-edge illustrations. No gutters, no dividers, no rounded rectangles, no frames, no circles around icons, no labels. Each one of nine square image areas has its own completely full bleed coloured background with a single visually striking inlaid miniature centered inside, filling 72% of its tile; important objects clear of corners for a future circular crop. All nine subjects have the same luxury tabletop still-life art direction, tactile satin porcelain, fine wood, carved ivory, subtle soft cast shadows, dimensional handmade finish, directional diffuse illumination top left. Distinct rich colour backgrounds as requested. Clean, punchy silhouettes legible when tiny. Precise refined 3D rendering with excellent antialiasing and subtle ambient occlusion, no distracting shine, no sparkles. No lettering or words, no logos or illustrations outside these panels. Exactly the following subjects in reading order.
+TOP ROW: (1) on an ocean blue carved slate, a small grid of 4 by 4 round sockets with a winning diagonal of four chunky peach ceramic discs running bottom left to top right and a few teal ones beneath. (2) on plum velvet, clearly a single large diagonal X in pink ceramic beside a single raised lavender ring O, a faint tic tac toe board behind. (3) on jade green felt, an oversized 3 by 3 arrangement of nine small emerald square boards with little grids, on top a large distinct apricot X and a mint O at opposite corners.
+MIDDLE ROW: (4) beautifully carved warm white chess knight horse on walnut chessboard against midnight black background. (5) two elegant ivory dice on mid brown backgammon board with contrasting narrow long pointed green and burnt orange triangles, a few dark checkers. (6) one beautiful small model of a grey navy ship, seen from above at a three quarter angle, with a white wake over deep glacial teal ocean grid, no fire.
+BOTTOM ROW: (7) two chunky warm ivory letter tiles with a single centered capital W on sage green tile and an A on mustard yellow tile on a deep green surface. (8) interlocking colorful chunky wooden puzzle blocks in lavender, cobalt, tangerine and ruby on midnight aubergine board, no letters. (9) inviting ivory sudoku paper squares with a few big and precise blue ink digits 1, 5, 9 and a yellow wooden pencil lying diagonally on a desaturated turquoise table.
+
+Tavola 2 · immagini in ordine di lettura
+art/covers/pool.webp
+art/covers/blackjack.webp
+art/covers/poker.webp
+art/covers/patience.webp
+art/covers/burraco.webp
+art/covers/napoletane.webp
+art/covers/ramino.webp
+art/covers/machiavelli.webp
+art/covers/giri.webp
+
+One single professional game-art texture atlas for a cozy mobile arcade. A square, precisely regular 3x3 sprite sheet, exactly three equal columns and three equal rows of independent, square, edge-to-edge illustrations. No gutters, no dividers, no rounded rectangles, no frames, no circles around icons, no labels. Each one of nine square image areas has its own completely full bleed coloured background with a single visually striking inlaid miniature centered inside, filling 72% of its tile; important objects clear of corners for a future circular crop. All nine subjects have the same luxury tabletop still-life art direction, tactile satin porcelain, fine wood, carved ivory, subtle soft cast shadows, dimensional handmade finish, directional diffuse illumination top left. Distinct rich colour backgrounds as requested. Clean, punchy silhouettes legible when tiny. Precise refined 3D rendering with excellent antialiasing and subtle ambient occlusion, no distracting shine, no sparkles. No lettering or words, no logos or illustrations outside these panels. Exactly the following subjects in reading order.
+TOP ROW: (1) A single beautiful large black billiard ball, the black eight with the precise digit 8 on a white medallion facing camera. Dark turquoise pool felt and warm rim lighting, no cue or other balls. (2) A blackjack hand, two neatly fanned ivory cards only, one ace of spades and one king of hearts, on mulberry red felt. Strong symbols. (3) Texas Hold'em, a chunky stack of emerald green and vermilion poker chips with thin ivory markings and a single large red chip in front resting on top of two face down cards, dark bottle green felt.
+MIDDLE ROW: (4) Classic solitaire, two large fanned playing cards, a red ace of hearts in front with a bold engraved red heart and an intricate cobalt blue card back behind, powder blue backdrop. (5) Burraco, a pair of ivory playing cards, one with an elegant vintage Italian jester head, second a large 2 of hearts, gold pinstripe, luminous deep petrol blue velvet. (6) Italian Neapolitan card games, two finely illustrated vintage cream playing cards showing the Neapolitan ace of coins with its big ornate golden sun coin in the center and an ace of ornate cups behind, vermilion background.
+BOTTOM ROW: (7) Ramino, three fanned ivory cards with the corners 7, 8, 9 all red hearts, forest green velvet. (8) Machiavelli: a richly detailed little Venetian masquerade half mask in dark royal purple with lovely gold filigree resting diagonally on a couple of cream playing cards on indigo velvet. (9) Team word-clue game, two interlocking ivory and apricot chunky rounded speech bubbles, one with an embossed crescent moon, the other with three simple dots, on berry purple felt. No words or labels. Exactly 9 square panels. Center everything perfectly in its own tile.
+
+Tavola 3 · immagini in ordine di lettura
+art/covers/canasta.webp
+art/covers/scala40.webp
+art/covers/italianpoker.webp
+art/covers/briscola.webp
+art/covers/scopa.webp
+art/covers/tressette.webp
+art/covers/sette.webp
+art/covers/spider.webp
+art/covers/klondike.webp
+
+One single professional game-art texture atlas for a cozy mobile arcade. A square, precisely regular 3x3 sprite sheet, exactly three equal columns and three equal rows of independent, square, edge-to-edge illustrations. No gutters, no dividers, no rounded rectangles, no frames, no circles around icons, no labels. Each one of nine square image areas has its own completely full bleed coloured background with a single visually striking inlaid miniature centered inside, filling 72% of its tile; important objects clear of corners for a future circular crop. All nine subjects have the same luxury tabletop still-life art direction, tactile satin porcelain, fine wood, carved ivory, subtle soft cast shadows, dimensional handmade finish, directional diffuse illumination top left. Distinct rich colour backgrounds as requested. Clean, punchy silhouettes legible when tiny. Precise refined 3D rendering with excellent antialiasing and subtle ambient occlusion, no distracting shine, no sparkles. No lettering or words, no logos or illustrations outside these panels. Exactly the following subjects in reading order.
+Top left: Canasta, two ivory red 3 cards artfully fanned, the THREE of diamonds and THREE of hearts, garnet red velvet background. Top middle: Scala forty, beautiful enamel gold-edged ivory poker chip with large dark blue engraved numerals 40, two fanned indigo playing cards behind, deep blue felt. Top right: Italian poker, two ivory aces and short stack of green, white and red chips on emerald felt.
+Middle left: Briscola, a single beautiful Neapolitan illustrated playing card depicting the crowned king of clubs carrying a green knobby club, on eucalyptus felt. Middle center: Scopa, a slightly tilted ivory Neapolitan card with seven elaborate golden coins, and a charming miniature straw broom on terracotta orange. Middle right: Tressette, a single navy edged beautiful illustrated card with three golden goblets in a line, on azure blue felt.
+Bottom left: Seven and a half, rich traditional details, two staggered Neapolitan cards, an illustrated royal king of coins peeking out alongside a seven of coins, on honey ochre. Bottom middle: Spider, a striking fine sculpted golden spider on the ornate back of a rich purple card on deep violet. Bottom right: classic Solitaire, a single warm ivory ace of spades with a large beautiful black spade centered and an ornate card back behind it on deep teal green felt.
+
+
+1.18.0 · Illustrazioni originali generate con OpenAI ImageGen
+art/covers/burraco-canasta.webp — Jolly e tre di cuori per la bolla comune.
+art/covers/scopone.webp — Sette di denari e carte napoletane a ventaglio sul panno verde.

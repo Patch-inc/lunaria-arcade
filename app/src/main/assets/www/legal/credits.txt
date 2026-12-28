@@ -1,0 +1,905 @@
+Lunaria Arcade
+
+Edizione 1.15.0 · Immagini e caratteri
+Le 27 illustrazioni in art/covers/ e i due paesaggi del lago, art/sky.webp e art/dawn.webp, sono stati creati con lo strumento integrato OpenAI ImageGen. I riferimenti alle copertine precedenti più avanti in questa pagina documentano le versioni storiche. Il marchio lunare e gli sfondi vettoriali di Quattro in fila, Tris e MegaTris sono originali di Lunaria.
+
+Inter Variable · https://rsms.me/inter/
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Wordle e Taboo sono nomi di riferimento per le varianti indipendenti di Lunaria Arcade. Nessuna affiliazione con The New York Times Company o Hasbro.
+
+Lunaria Arcade — Wordle, catalogo italiano di 5, 6 e 7 lettere
+
+Licenza dell'adattamento e della selezione lessicale italiana
+Creative Commons Attribuzione – Condividi allo stesso modo 4.0 Internazionale (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Morph-it! A free morphological lexicon for the Italian language, versione 0.4.8, 23 febbraio 2009. Copyright © 2004–2009 Marco Baroni ed Eros Zanchetta. Si utilizza l'opzione Creative Commons Attribution-ShareAlike 2.0 Generic della distribuzione originale. L'adattamento usa la successiva versione 4.0 con i medesimi elementi di licenza (articolo 4(b) della 2.0). Rimangono applicabili gli avvisi e le esclusioni di garanzia della fonte. Documentazione originale e attribuzioni complete in readme-morph-it.txt.
+https://docs.sslmit.unibo.it/doku.php?id=resources:morph-it
+https://kielipankki.fi/download/hfst-morphologies/test/it/morph-it/hfst-it-morph-morph-it.zip
+https://creativecommons.org/licenses/by-sa/2.0/
+
+Wikizionario in lingua italiana, contributori di Wikizionario, licenza CC BY-SA 4.0. Titoli italiani e forme grammaticali pubblicate, dal dump itwiktionary del 1º novembre 2026, estratto da Kaikki con Wiktextract. Gli autori di ciascuna voce sono indicati nella sua cronologia, raggiungibile dalla pagina https://it.wiktionary.org/wiki/ seguita dalla grafia originale minuscola, con gli eventuali accenti. Il progetto conserva soltanto parole semplici e forme flesse.
+https://it.wiktionary.org/
+https://kaikki.org/itwiktionary/rawdata.html
+https://kaikki.org/itwiktionary/index.html
+https://creativecommons.org/licenses/by-sa/4.0/
+Tatu Ylonen, Wiktextract: Wiktionary as Machine-Readable Structured Data, Proceedings of LREC 2022, pp. 1317–1325.
+
+FrequencyWords di Hermit Dave, lista italiana delle prime 50.000 forme di OpenSubtitles 2018. Il contenuto è distribuito con licenza CC BY-SA 4.0. Le frequenze orientano la selezione delle soluzioni fra parole già presenti nelle fonti lessicali.
+https://github.com/hermitdave/FrequencyWords
+https://github.com/hermitdave/FrequencyWords/blob/bd9e23103f0a7f89b4c604ecf8638e6f62ee0211/content/2018/it/it_50k.txt
+https://opus.nlpl.eu/OpenSubtitles2018.php
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Il catalogo precedente deriva anche da MultiWordNet 1.5.0, Fondazione Bruno Kessler (FBK), Trento, tramite Open Multilingual Wordnet, CC BY 3.0 Unported. Emanuele Pianta, Luisa Bentivogli e Christian Girardi, MultiWordNet: developing an aligned multilingual database, 2002. Sono conservati i crediti della distribuzione precedente.
+https://multiwordnet.fbk.eu/
+https://omwn.org/omw1.html
+https://creativecommons.org/licenses/by/3.0/
+
+Il catalogo precedente impiegava anche Leipzig Corpora Collection, Universität Leipzig, Sächsische Akademie der Wissenschaften zu Leipzig e InfAI, ita_news_2024_300K, licenza CC BY. D. Goldhahn, T. Eckart, U. Quasthoff, Building Large Monolingual Dictionaries at the Leipzig Corpora Collection: From 100 to 200 Languages, LREC 2012.
+https://wortschatz.uni-leipzig.de/en/download/
+https://wortschatz.uni-leipzig.de/en/usage
+
+Lunaria ha selezionato e ordinato i tentativi per numero di lettere, ricondotto le vocali accentate alle corrispondenti caselle di gioco, eliminato i duplicati e selezionato soluzioni di uso quotidiano. Le parole tecniche, rare e molte flessioni restano giocabili come tentativi.
+
+Per riscontri puntuali si sono consultati il Vocabolario e l'Enciclopedia dell'Italiano Treccani e la rubrica Parole nuove dell'Accademia della Crusca. Sono stati registrati singoli esempi di grafia senza riprodurne le definizioni.
+https://www.treccani.it/vocabolario/geco/
+https://www.treccani.it/vocabolario/aiuola/
+https://www.treccani.it/vocabolario/abbaiare/
+https://www.treccani.it/vocabolario/kebab/
+https://www.treccani.it/vocabolario/falafel/
+https://www.treccani.it/vocabolario/blogger/
+https://www.treccani.it/vocabolario/brunch/
+https://www.treccani.it/vocabolario/quokka/
+https://www.treccani.it/enciclopedia/arabismi_(Enciclopedia-dell%27Italiano)/
+https://accademiadellacrusca.it/it/parole-nuove/padel/18497
+
+Wordle • English word data
+
+English Speller Database, release 2026.02.25. Copyright 2000–2026 by Kevin Atkinson. Credits to Alan Beale, author of 12dicts and contributor to ENABLE2K, and the contributors listed in the original notice below.
+https://github.com/en-wl/wordlist/tree/rel-2026.02.25
+https://wordlist.aspell.net/
+
+Lunaria extracted lowercase ASCII English spellings and inflections of five, six and seven letters. The selection includes shared, American, British and Oxford spellings through ESDB size 80 and variant level 5. It excludes ESDB entries classified only as names, abbreviations or word parts. The guesses also preserve spellings accepted by the previous release of the game.
+
+Leipzig Corpora Collection, Universität Leipzig, Sächsische Akademie der Wissenschaften zu Leipzig and InfAI. English news corpus eng_news_2024_100K, built 18 January 2025. The downloadable corpora are released under Creative Commons Attribution (CC BY). English lowercase word frequencies helped nominate candidates for the game's editorial answer list. No sentences, definitions or frequency tables are distributed in Lunaria Arcade.
+https://wortschatz.uni-leipzig.de/en/usage
+https://downloads.wortschatz-leipzig.de/corpora/eng_news_2024_100K.tar.gz
+D. Goldhahn, T. Eckart and U. Quasthoff (2012), “Building Large Monolingual Dictionaries at the Leipzig Corpora Collection: From 100 to 200 Languages”.
+https://aclanthology.org/L12-1154/
+
+Original English Speller Database notice
+
+Copyright 2000-2026 by Kevin Atkinson
+
+Permission to use, copy, modify, distribute, and sell any part of SCOWLv2, or
+word lists created from it, is hereby granted without fee, provided that the
+above copyright notice appears in all copies and that both the above
+copyright notice and this notice appear in supporting documentation.  Kevin
+Atkinson makes no representations about the suitability of this database for
+any purpose.  It is provided "as is" without express or implied warranty.
+
+SCOWL is derived from many sources, most of which are in the Public Domain.
+Data from the Corpus of Contemporary American English (COCA) was also used.
+
+All data from COCA comes from 3-gram data that is not freely available;
+however, the usage is within the rights given by the NDA that was signed when
+purchasing the data.  More information on COCA is available at
+https://www.english-corpora.org/coca/.
+
+The primary source of words for SCOWL comes from 12dicts and ENABLE2K.  Both
+are in the Public Domain, but Alan Beale <biljir@pobox.com> deserves special
+credit as he is the author of 12dicts and a major contributor to ENABLE2K.  In
+addition, he gave me an incredible amount of feedback and created a number of
+special lists in order to help improve the overall quality of SCOWL.
+
+===
+
+If you are using an official speller dictionary created by SCOWL that is not
+Australian English, then no additional copyright applies and including the
+notice before the === is sufficient.
+
+If you are using the Australian English dictionary or a wordlist that uses the 'D'
+SPELLING code and/or the 'AU' REGION code, the copyright after '=== AU' applies.
+
+If you are using a generated word list larger than 80, the copyright
+after '=== UKACD' applies.
+
+If you are distributing the SCOWLv2 database or results from the SCOWL database
+that is not a speller dictionary or generated word list, then both copyrights
+may apply depending on the parts you use.  In addition, the WordNet copyright
+MIGHT apply as WordNet was one of many sources used for the initial POS
+assignment.
+
+=== AU
+
+The initial information for Australian English comes from Benjamin Titze:
+
+  Copyright 2016 by Benjamin Titze
+
+  Permission to use, copy, modify, distribute and sell this array, the
+  associated software, and its documentation for any purpose is hereby
+  granted without fee, provided that the above copyright notice appears
+  in all copies and that both that copyright notice and this permission
+  notice appear in supporting documentation. Benjamin Titze makes no
+  representations about the suitability of this array for any
+  purpose. It is provided "as is" without express or implied warranty.
+
+=== UKACD
+
+Some words used come from the UK Advanced Cryptics Dictionary:
+
+  Copyright (c) J Ross Beresford 1993-1999. All Rights Reserved.
+
+  The following restriction is placed on the use of this publication:
+  if The UK Advanced Cryptics Dictionary is used in a software package
+  or redistributed in any form, the copyright notice must be
+  prominently displayed and the text of this document must be included
+  verbatim.
+
+  There are no other restrictions: I would like to see the list
+  distributed as widely as possible.
+
+=== WordNet
+
+WordNet was used to help with the initial POS assignment:
+
+  This software and database is being provided to you, the LICENSEE,
+  by Princeton University under the following license.  By obtaining,
+  using and/or copying this software and database, you agree that you
+  have read, understood, and will comply with these terms and
+  conditions.:
+
+  Permission to use, copy, modify and distribute this software and
+  database and its documentation for any purpose and without fee or
+  royalty is hereby granted, provided that you agree to comply with
+  the following copyright notice and statements, including the
+  disclaimer, and that the same appear on ALL copies of the software,
+  database and documentation, including modifications that you make
+  for internal use or for distribution.
+
+  WordNet 1.6 Copyright 1997 by Princeton University.  All rights
+  reserved.
+
+  THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND PRINCETON
+  UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
+  IMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, PRINCETON
+  UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES OF MERCHANT-
+  ABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE
+  LICENSED SOFTWARE, DATABASE OR DOCUMENTATION WILL NOT INFRINGE ANY
+  THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+  The name of Princeton University or Princeton may not be used in
+  advertising or publicity pertaining to distribution of the software
+  and/or database.  Title to copyright in this software, database and
+  any associated documentation shall at all times remain with
+  Princeton University and LICENSEE agrees to preserve same.
+
+Parole • Word data
+
+Italiano. MultiWordNet 1.5.0, Fondazione Bruno Kessler (FBK), Trento. Accessible via Open Multilingual Wordnet. © Fondazione Bruno Kessler / MultiWordNet project. CC BY 3.0 Unported. Emanuele Pianta, Luisa Bentivogli, Christian Girardi, “MultiWordNet: developing an aligned multilingual database”, 2002.
+https://multiwordnet.fbk.eu/
+https://omwn.org/omw1.html
+https://creativecommons.org/licenses/by/3.0/
+
+English. Spell Checker Oriented Word Lists (SCOWL), Kevin Atkinson and contributors, distributed in the LibreOffice en_US dictionary. The source distribution's notices follow below.
+https://wordlist.aspell.net/
+https://github.com/LibreOffice/dictionaries/tree/master/en
+
+Daily words and word-frequency cross-checks. Leipzig Corpora Collection, Universität Leipzig, Sächsische Akademie der Wissenschaften zu Leipzig and InfAI. D. Goldhahn, T. Eckart, U. Quasthoff, “Building Large Monolingual Dictionaries at the Leipzig Corpora Collection: From 100 to 200 Languages”, LREC 2012. CC BY. Packages eng_news_2024_100K, ita_news_2024_300K.
+https://wortschatz.uni-leipzig.de/en/download/
+https://wortschatz.uni-leipzig.de/en/usage
+Changes: selection by frequency and familiarity, inflection checks, filtering, uppercasing, accent folding and grouping by length. No corpus sentences or dictionary definitions are included. Accented Italian letters count as their base letter in this game.
+
+Biliardo • Billiards
+
+World Pool-Billiard Association, Rules of Play, sections 4 and 5, and Recommended Equipment Specifications. Lunaria implements independent club variations as described in the game.
+https://www.wpapool.com/wp-content/uploads/2026/01/2026.01.02-WPA-Rules.pdf
+https://wpapool.com/wp-content/uploads/2024/01/RECOMMENDED-EQUIPMENT-SPECIFICATIONS.pdf
+D. Alciatore, Billiards and Pool Principles, Techniques, Resources. Experimental reference ranges for cloth friction and restitution.
+https://drdavepoolinfo.com/FAQ/physics/physical-properties/
+
+SCOWL / en_US source notices
+
+en_US Hunspell Dictionary
+Version 2020.12.07
+Mon Dec 7 20:14:35 2020 -0500 [5ef55f9]
+http://wordlist.sourceforge.net
+
+README file for English Hunspell dictionaries derived from SCOWL.
+
+These dictionaries are created using the speller/make-hunspell-dict
+script in SCOWL.
+
+The following dictionaries are available:
+
+  en_US (American)
+  en_CA (Canadian)
+  en_GB-ise (British with "ise" spelling)
+  en_GB-ize (British with "ize" spelling)
+  en_AU (Australian)
+
+  en_US-large
+  en_CA-large
+  en_GB-large (with both "ise" and "ize" spelling)
+  en_AU-large
+
+The normal (non-large) dictionaries correspond to SCOWL size 60 and,
+to encourage consistent spelling, generally only include one spelling
+variant for a word.  The large dictionaries correspond to SCOWL size
+70 and may include multiple spelling for a word when both variants are
+considered almost equal.  The larger dictionaries however (1) have not
+been as carefully checked for errors as the normal dictionaries and
+thus may contain misspelled or invalid words; and (2) contain
+uncommon, yet valid, words that might cause problems as they are
+likely to be misspellings of more common words (for example, "ort" and
+"calender").
+
+To get an idea of the difference in size, here are 25 random words
+only found in the large dictionary for American English:
+
+  Bermejo Freyr's Guenevere Hatshepsut Nottinghamshire arrestment
+  crassitudes crural dogwatches errorless fetial flaxseeds godroon
+  incretion jalapeño's kelpie kishkes neuroglias pietisms pullulation
+  stemwinder stenoses syce thalassic zees
+
+The en_US, en_CA and en_AU are the official dictionaries for Hunspell.
+The en_GB and large dictionaries are made available on an experimental
+basis.  If you find them useful please send me a quick email at
+kevina@gnu.org.
+
+If none of these dictionaries suite you (for example, maybe you want
+the normal dictionary that also includes common variants) additional
+dictionaries can be generated at http://app.aspell.net/create or by
+modifying speller/make-hunspell-dict in SCOWL.  Please do let me know
+if you end up publishing a customized dictionary.
+
+If a word is not found in the dictionary or a word is there you think
+shouldn't be, you can lookup the word up at http://app.aspell.net/lookup
+to help determine why that is.
+
+General comments on these list can be sent directly to me at
+kevina@gnu.org or to the wordlist-devel mailing lists
+(https://lists.sourceforge.net/lists/listinfo/wordlist-devel).  If you
+have specific issues with any of these dictionaries please file a bug
+report at https://github.com/kevina/wordlist/issues.
+
+IMPORTANT CHANGES INTRODUCED In 2016.11.20:
+
+New Australian dictionaries thanks to the work of Benjamin Titze
+(btitze@protonmail.ch).
+
+IMPORTANT CHANGES INTRODUCED IN 2016.04.24:
+
+The dictionaries are now in UTF-8 format instead of ISO-8859-1.  This
+was required to handle smart quotes correctly.
+
+IMPORTANT CHANGES INTRODUCED IN 2016.01.19:
+
+"SET UTF8" was changes to "SET UTF-8" in the affix file as some
+versions of Hunspell do not recognize "UTF8".
+
+ADDITIONAL NOTES:
+
+The NOSUGGEST flag was added to certain taboo words.  While I made an
+honest attempt to flag the strongest taboo words with the NOSUGGEST
+flag, I MAKE NO GUARANTEE THAT I FLAGGED EVERY POSSIBLE TABOO WORD.
+The list was originally derived from Németh László, however I removed
+some words which, while being considered taboo by some dictionaries,
+are not really considered swear words in today's society.
+
+COPYRIGHT, SOURCES, and CREDITS:
+
+The English dictionaries come directly from SCOWL 
+and is thus under the same copyright of SCOWL.  The affix file is
+a heavily modified version of the original english.aff file which was
+released as part of Geoff Kuenning's Ispell and as such is covered by
+his BSD license.  Part of SCOWL is also based on Ispell thus the
+Ispell copyright is included with the SCOWL copyright.
+
+The collective work is Copyright 2000-2018 by Kevin Atkinson as well
+as any of the copyrights mentioned below:
+
+  Copyright 2000-2018 by Kevin Atkinson
+
+  Permission to use, copy, modify, distribute and sell these word
+  lists, the associated scripts, the output created from the scripts,
+  and its documentation for any purpose is hereby granted without fee,
+  provided that the above copyright notice appears in all copies and
+  that both that copyright notice and this permission notice appear in
+  supporting documentation. Kevin Atkinson makes no representations
+  about the suitability of this array for any purpose. It is provided
+  "as is" without express or implied warranty.
+
+Alan Beale <biljir@pobox.com> also deserves special credit as he has,
+in addition to providing the 12Dicts package and being a major
+contributor to the ENABLE word list, given me an incredible amount of
+feedback and created a number of special lists (those found in the
+Supplement) in order to help improve the overall quality of SCOWL.
+
+The 10 level includes the 1000 most common English words (according to
+the Moby (TM) Words II [MWords] package), a subset of the 1000 most
+common words on the Internet (again, according to Moby Words II), and
+frequently class 16 from Brian Kelk's "UK English Wordlist
+with Frequency Classification".
+
+The MWords package was explicitly placed in the public domain:
+
+    The Moby lexicon project is complete and has
+    been place into the public domain. Use, sell,
+    rework, excerpt and use in any way on any platform.
+
+    Placing this material on internal or public servers is
+    also encouraged. The compiler is not aware of any
+    export restrictions so freely distribute world-wide.
+
+    You can verify the public domain status by contacting
+
+    Grady Ward
+    3449 Martha Ct.
+    Arcata, CA  95521-4884
+
+    grady@netcom.com
+    grady@northcoast.com
+
+The "UK English Wordlist With Frequency Classification" is also in the
+Public Domain:
+
+  Date: Sat, 08 Jul 2000 20:27:21 +0100
+  From: Brian Kelk <Brian.Kelk@cl.cam.ac.uk>
+
+  > I was wondering what the copyright status of your "UK English
+  > Wordlist With Frequency Classification" word list as it seems to
+  > be lacking any copyright notice.
+
+  There were many many sources in total, but any text marked
+  "copyright" was avoided. Locally-written documentation was one
+  source. An earlier version of the list resided in a filespace called
+  PUBLIC on the University mainframe, because it was considered public
+  domain.
+
+  Date: Tue, 11 Jul 2000 19:31:34 +0100
+
+  > So are you saying your word list is also in the public domain?
+
+  That is the intention.
+
+The 20 level includes frequency classes 7-15 from Brian's word list.
+
+The 35 level includes frequency classes 2-6 and words appearing in at
+least 11 of 12 dictionaries as indicated in the 12Dicts package.  All
+words from the 12Dicts package have had likely inflections added via
+my inflection database.
+
+The 12Dicts package and Supplement is in the Public Domain.
+
+The WordNet database, which was used in the creation of the
+Inflections database, is under the following copyright:
+
+  This software and database is being provided to you, the LICENSEE,
+  by Princeton University under the following license.  By obtaining,
+  using and/or copying this software and database, you agree that you
+  have read, understood, and will comply with these terms and
+  conditions.:
+
+  Permission to use, copy, modify and distribute this software and
+  database and its documentation for any purpose and without fee or
+  royalty is hereby granted, provided that you agree to comply with
+  the following copyright notice and statements, including the
+  disclaimer, and that the same appear on ALL copies of the software,
+  database and documentation, including modifications that you make
+  for internal use or for distribution.
+
+  WordNet 1.6 Copyright 1997 by Princeton University.  All rights
+  reserved.
+
+  THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND PRINCETON
+  UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
+  IMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, PRINCETON
+  UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES OF MERCHANT-
+  ABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE
+  LICENSED SOFTWARE, DATABASE OR DOCUMENTATION WILL NOT INFRINGE ANY
+  THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+  The name of Princeton University or Princeton may not be used in
+  advertising or publicity pertaining to distribution of the software
+  and/or database.  Title to copyright in this software, database and
+  any associated documentation shall at all times remain with
+  Princeton University and LICENSEE agrees to preserve same.
+
+The 40 level includes words from Alan's 3esl list found in version 4.0
+of his 12dicts package.  Like his other stuff the 3esl list is also in the
+public domain.
+
+The 50 level includes Brian's frequency class 1, words appearing
+in at least 5 of 12 of the dictionaries as indicated in the 12Dicts
+package, and uppercase words in at least 4 of the previous 12
+dictionaries.  A decent number of proper names is also included: The
+top 1000 male, female, and Last names from the 1990 Census report; a
+list of names sent to me by Alan Beale; and a few names that I added
+myself.  Finally a small list of abbreviations not commonly found in
+other word lists is included.
+
+The name files form the Census report is a government document which I
+don't think can be copyrighted.
+
+The file special-jargon.50 uses common.lst and word.lst from the
+"Unofficial Jargon File Word Lists" which is derived from "The Jargon
+File".  All of which is in the Public Domain.  This file also contain
+a few extra UNIX terms which are found in the file "unix-terms" in the
+special/ directory.
+
+The 55 level includes words from Alan's 2of4brif list found in version
+4.0 of his 12dicts package.  Like his other stuff the 2of4brif is also
+in the public domain.
+
+The 60 level includes all words appearing in at least 2 of the 12
+dictionaries as indicated by the 12Dicts package.
+
+The 70 level includes Brian's frequency class 0 and the 74,550 common
+dictionary words from the MWords package.  The common dictionary words,
+like those from the 12Dicts package, have had all likely inflections
+added.  The 70 level also included the 5desk list from version 4.0 of
+the 12Dics package which is in the public domain.
+
+The 80 level includes the ENABLE word list, all the lists in the
+ENABLE supplement package (except for ABLE), the "UK Advanced Cryptics
+Dictionary" (UKACD), the list of signature words from the YAWL package,
+and the 10,196 places list from the MWords package.
+
+The ENABLE package, mainted by M\Cooper <thegrendel@theriver.com>,
+is in the Public Domain:
+
+  The ENABLE master word list, WORD.LST, is herewith formally released
+  into the Public Domain. Anyone is free to use it or distribute it in
+  any manner they see fit. No fee or registration is required for its
+  use nor are "contributions" solicited (if you feel you absolutely
+  must contribute something for your own peace of mind, the authors of
+  the ENABLE list ask that you make a donation on their behalf to your
+  favorite charity). This word list is our gift to the Scrabble
+  community, as an alternate to "official" word lists. Game designers
+  may feel free to incorporate the WORD.LST into their games. Please
+  mention the source and credit us as originators of the list. Note
+  that if you, as a game designer, use the WORD.LST in your product,
+  you may still copyright and protect your product, but you may *not*
+  legally copyright or in any way restrict redistribution of the
+  WORD.LST portion of your product. This *may* under law restrict your
+  rights to restrict your users' rights, but that is only fair.
+
+UKACD, by J Ross Beresford <ross@bryson.demon.co.uk>, is under the
+following copyright:
+
+  Copyright (c) J Ross Beresford 1993-1999. All Rights Reserved.
+
+  The following restriction is placed on the use of this publication:
+  if The UK Advanced Cryptics Dictionary is used in a software package
+  or redistributed in any form, the copyright notice must be
+  prominently displayed and the text of this document must be included
+  verbatim.
+
+  There are no other restrictions: I would like to see the list
+  distributed as widely as possible.
+
+The 95 level includes the 354,984 single words, 256,772 compound
+words, 4,946 female names and the 3,897 male names, and 21,986 names
+from the MWords package, ABLE.LST from the ENABLE Supplement, and some
+additional words found in my part-of-speech database that were not
+found anywhere else.
+
+Accent information was taken from UKACD.
+
+The VarCon package was used to create the American, British, Canadian,
+and Australian word list.  It is under the following copyright:
+
+  Copyright 2000-2016 by Kevin Atkinson
+
+  Permission to use, copy, modify, distribute and sell this array, the
+  associated software, and its documentation for any purpose is hereby
+  granted without fee, provided that the above copyright notice appears
+  in all copies and that both that copyright notice and this permission
+  notice appear in supporting documentation. Kevin Atkinson makes no
+  representations about the suitability of this array for any
+  purpose. It is provided "as is" without express or implied warranty.
+
+  Copyright 2016 by Benjamin Titze
+
+  Permission to use, copy, modify, distribute and sell this array, the
+  associated software, and its documentation for any purpose is hereby
+  granted without fee, provided that the above copyright notice appears
+  in all copies and that both that copyright notice and this permission
+  notice appear in supporting documentation. Benjamin Titze makes no
+  representations about the suitability of this array for any
+  purpose. It is provided "as is" without express or implied warranty.
+
+  Since the original words lists come from the Ispell distribution:
+
+  Copyright 1993, Geoff Kuenning, Granada Hills, CA
+  All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+
+  1. Redistributions of source code must retain the above copyright
+     notice, this list of conditions and the following disclaimer.
+  2. Redistributions in binary form must reproduce the above copyright
+     notice, this list of conditions and the following disclaimer in the
+     documentation and/or other materials provided with the distribution.
+  3. All modifications to the source code must be clearly marked as
+     such.  Binary redistributions based on modified source code
+     must be clearly marked as modified versions in the documentation
+     and/or other materials provided with the distribution.
+  (clause 4 removed with permission from Geoff Kuenning)
+  5. The name of Geoff Kuenning may not be used to endorse or promote
+     products derived from this software without specific prior
+     written permission.
+
+  THIS SOFTWARE IS PROVIDED BY GEOFF KUENNING AND CONTRIBUTORS ``AS IS'' AND
+  ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+  ARE DISCLAIMED.  IN NO EVENT SHALL GEOFF KUENNING OR CONTRIBUTORS BE LIABLE
+  FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+  DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+  OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+  HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+  LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+  OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+  SUCH DAMAGE.
+
+Build Date: Mon Dec  7 20:19:27 EST 2020
+Wordlist Command: mk-list --accents=strip en_US 60
+
+
+MultiWordNet notice
+
+MultiWordNet is licensed under a Creative Commons Attribution 3.0
+Unported License.
+
+The currently available release is MultiWordNet 1.5.0. It includes
+information about 58,000 Italian word senses, 41,500 lemmas and 32,700
+synsets (in correspondence with the English equivalents). It also
+includes a labelling of all WordNet 1.6 synsets with domain labels
+(see WordNet Domains for details).
+
+MultiWordNet data are provided as a dump of a MySQL database, together
+with Java API if required. From the next release, an html-based
+interface using Apache/php/MySQL will also be available.  For a
+detailed description of the distribution data format click HERE.
+
+Please fill the request form with your data (they will be maintained
+in a database at FBK). It is important for us to have feedback on
+research involving MultiWordNet: we kindly ask you to provide us with
+information and comments about how MultiWordNet is used.
+
+Publications or presentations containing research results obtained
+through the use of MultiWordNet should cite the following reference:
+
+    Emanuele Pianta, Luisa Bentivogli and Christian
+    Girardi. MultiWordNet: Developing and Aligned Multilingual
+    Database. In Proceedings of the First International Conference on
+    Global WordNet, Mysore, India, January 21-25, 2002, pp. 293-302.
+
+For more information about MultiWordNet please contact the following persons:
+Manuela Speranza : mansperafbk.eu
+Bernardo Magnini : magninifbk.eu
+Christian Girardi : cgirardifbk.eu
+
+
+[taken from: http://multiwordnet.fbk.eu/english/licence.php]
+
+Lunaria Arcade — registrazioni del biliardo
+
+KVV_Audio / Freesound. Registrazioni su un tavolo da biliardo, Zoom H5 e microfono stereo XYH-5. Opere utilizzate con licenza Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+• “SPRTIndor-BILLIARDS_Billiard Ball Impact 01_KVV AUDIO_FREE”
+  https://freesound.org/people/KVV_Audio/sounds/851087/
+  Quattro impatti originali distinti della stessa sessione. ball-1: 3,014–3,320 s; ball-2: 2,034–2,341 s; ball-3: 0,041–0,348 s; ball-4: 1,023–1,333 s.
+
+• “SPRTIndor-BILLIARDS_Billiard Ball Cue Hit 01_KVV AUDIO_FREE”
+  https://freesound.org/people/KVV_Audio/sounds/851086/
+  cue-1: 1,542–1,740 s; cue-2: 3,042–3,219 s.
+
+• “SPRTIndor-BILLIARDS_Dropping Ball In Full Pocket 01_KVV AUDIO_FREE”
+  https://freesound.org/people/KVV_Audio/sounds/851089/
+  pocket-1: 0,143–0,478 s; pocket-2: 3,966–4,478 s.
+
+mccarthy@bedmas.com / Freesound. “pool-ball-bounce-off-rail.wav”, biglia numero 9 contro la sponda di un tavolo da biliardo. Registrata con il microfono di un Nokia 6125i. Creative Commons Zero 1.0 Universal (CC0).
+https://freesound.org/people/mccarthy%40bedmas.com/sounds/42364/
+https://creativecommons.org/publicdomain/zero/1.0/
+rail-1: 0,364–0,631 s.
+
+AmberdeMeillon / Freesound. “Pool_Table_Break.WAV”, apertura del triangolo su un tavolo da biliardo. Creative Commons Zero 1.0 Universal (CC0).
+https://freesound.org/people/AmberdeMeillon/sounds/443052/
+https://creativecommons.org/publicdomain/zero/1.0/
+break-1: 4,386–4,577 s. Primo impatto sul triangolo e breve coda, dopo il colpo della stecca.
+
+Adattamenti per Lunaria Arcade: estratti dalle anteprime pubbliche di alta qualità, conversione in mono a 44,1 kHz, filtro passa-alto a 42 Hz, regolazione dei livelli e brevi dissolvenze ai bordi. Gli impatti e le code della stanza provengono dalle registrazioni originali.
+
+PRISMA — SUONI DI PEDINE E TAVOLA
+
+Jeff Final Boss (El Final Boss), registrazioni ed effetti per Chess Puzzle Blitz, diffusi con licenza CC0 da RouteNote Licensing.
+Board Game Wood Piece Placement — https://licensing.routenote.com/sound-effect/board-game-wood-piece-placement
+Board Game Wood Piece Slide — https://licensing.routenote.com/sound-effect/board-game-wood-piece-slide
+Board Game Wood Board Start — https://licensing.routenote.com/sound-effect/board-game-wood-board-start
+L’autore descrive Placement e Board Start come registrazioni proprie su una tavola di legno. Slide è l’effetto di scorrimento della pedina realizzato per lo stesso gioco.
+
+Aidan_Walker, Boardgame piece wobbles (2024), OpenGameArt, CC0 1.0.
+https://opengameart.org/content/boardgame-piece-wobbles
+Archivio originale: https://opengameart.org/sites/default/files/boardgame_piece_wobbles.zip
+L’autore descrive questi suoni come pedine che oscillano su un tavolo di legno.
+Licenza CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+
+Adattamenti di Lunaria Arcade, in PCM mono a 32 kHz:
+place-1.wav — contatto da Board Game Wood Piece Placement (0,002–0,112 s).
+place-2.wav — contatto da wobble01.ogg di Aidan_Walker (0,453–0,555 s).
+clear-1.wav — montaggio di Piece Placement e Piece Slide (0,072–0,275 s), con l’assestamento di wobble02.ogg (0,541–0,642 s).
+clear-2.wav — movimento di più pedine da Board Game Wood Board Start (0,246–0,456 s) con uno scorrimento sommesso da Piece Slide (0,124–0,284 s).
+Gli estratti sono stati tagliati, equalizzati e sfumati. I suoni di completamento sono montaggi di questi estratti.
+
+Snooker — riferimento per tavolo e regole di gioco: WPBSA, Official Rules of Snooker and English Billiards.
+https://www.wpbsa.com/rules/
+
+Blackjack, Texas Hold’em, Klondike e Spider — registrazioni delle carte
+
+Kenney Vleugels (Kenney), Casino Audio 1.1, Creative Commons Zero 1.0 Universal. Registrazioni di foley per la manipolazione delle carte. Lunaria usa quattro appoggi (card-place-1, 2, 3 e 4), quattro scorrimenti (card-slide-4, 5, 6 e 8) e due passaggi di card-shuffle (0,060–0,830 s e 0,849–1,655 s).
+https://kenney.nl/assets/casino-audio
+https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips
+https://opengameart.org/sites/default/files/kenney_casino-audio.zip
+
+Hano_van_Dalen, GAMEMisc_Cards Handling_HvD_OwSFX, Freesound, Creative Commons Zero 1.0 Universal. L'autore ha registrato carte da gioco di carta con uno Zoom H6. Estratto a 0,145–1,100 s.
+https://freesound.org/people/Hano_van_Dalen/sounds/767311/
+
+KevinHilt, playing_cards.aif, Freesound, Creative Commons Zero 1.0 Universal. Registrazione originale del taglio, della mescolata e della distribuzione di un mazzo. Estratto a 20,755–21,295 s.
+https://freesound.org/people/KevinHilt/sounds/196541/
+
+Lunaria ha adattato gli estratti in mono a 32 kHz, attenuando le alte frequenze e i picchi e applicando brevi dissolvenze. I suoni vengono alternati senza ripetere lo stesso campione due volte di seguito per lo stesso gesto.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Regole delle carte: Bicycle, Blackjack; Poker Tournament Directors Association, Poker TDA Rules; PokerStars, Texas Hold’em.
+https://bicyclecards.com/how-to-play/blackjack/
+https://www.pokertda.com/view-poker-tda-rules/
+https://www.pokerstars.com/poker/games/texas-holdem/
+
+Wordle · Lessico dei tentativi da Lunaria 1.6.0
+
+Italiano. L'aggiornamento comprende forme flesse registrate nelle tabelle grammaticali del Wikizionario in lingua italiana e forme verbali con pronomi la cui grafia completa risulta attestata nella lista italiana FrequencyWords / OpenSubtitles 2018. Per l'analisi dei verbi è stato usato Morph-it! 0.4.8, di Marco Baroni ed Eros Zanchetta. I segni di accento sulle vocali sono ricondotti alle lettere disponibili nelle caselle del gioco. Il catalogo italiano adattato è distribuito con licenza Creative Commons Attribuzione – Condividi allo stesso modo 4.0 Internazionale. Attribuzioni complete e avvisi delle fonti sono riportati nelle sezioni precedenti di questo documento.
+https://it.wiktionary.org/
+https://kaikki.org/itwiktionary/rawdata.html
+https://docs.sslmit.unibo.it/doku.php?id=resources:morph-it
+https://github.com/hermitdave/FrequencyWords
+https://creativecommons.org/licenses/by-sa/4.0/
+
+English. Additional playable guesses were extracted from the English Speller Database, release 2026.02.25, copyright 2000–2026 Kevin Atkinson and credited contributors. Lowercase English words of five to seven letters include American, British, Canadian and Australian spellings up to SCOWL size 95. ESDB's variant level 9 denotes invalid spellings and was excluded. The original SCOWL notice and source acknowledgments appear above.
+https://wordlist.aspell.net/
+https://github.com/en-wl/wordlist/tree/rel-2026.02.25
+
+Sudoku — matita e gomma su carta
+
+Otto tratti di matita dalle registrazioni di NachtmahrTV, raccolte da AntumDeluge in Pencil Sounds (CC0 1.0). I sei passaggi di gomma sono composti per Lunaria con rumore filtrato, fruscii della stessa registrazione e inviluppi di pressione alternata.
+https://opengameart.org/content/pencil-sounds
+
+Battaglia navale e Backgammon · Effetti sonori
+
+Montaggi originali con le seguenti registrazioni CC0 1.0, ritagliate, sovrapposte, equalizzate e sfumate per Lunaria.
+Peludo (RNAn) — Water Splash and sand footsteps. Splash 1 e splash 2. Sono usate le code degli spruzzi, con un ulteriore strato di gocce sintetizzate per Lunaria.
+https://opengameart.org/content/water-splash-and-sand-footsteps
+https://rnan.itch.io
+Iwan Gabovitch (qubodup) — Tiny Naval Battle Sounds Set v2. Splash, ExplosionMetal e WaterSurfaceExplosion 01, 03, 06, 07.
+https://opengameart.org/content/tiny-naval-battle-sounds-set
+NenadSimic — Muffled Distant Explosion.
+https://opengameart.org/content/muffled-distant-explosion
+Spring Spring — Mechanical Explosion.
+https://opengameart.org/content/mechanical-explosion
+Kenney Vleugels — Casino Audio. Tre registrazioni di lanci di dadi, dice-throw-1, 2 e 3.
+https://kenney.nl/assets/casino-audio
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Illustrazioni della home per Sudoku e Solitari
+
+Create con ImageGen per Lunaria Arcade. La bolla del Sudoku raffigura una griglia avorio con matita su fondo verde. La bolla dei Solitari mostra carte a ventaglio e un ragnetto su fondo prugna.
+
+Backgammon e Le Napoletane
+
+Le 40 carte napoletane sono riproduzioni di pubblico dominio della raccolta Naples deck di Wikimedia Commons. Le immagini della raccolta di Marco Scarpetta e OMerkel sono riunite in un foglio WebP per l’uso anche senza rete. Le due copertine sono state create con ImageGen per Lunaria Arcade. Le Napoletane affianca l’asso di denari al cavallo di coppe sul panno verde. Backgammon mostra un tavoliere di legno con pedine e dadi.
+https://commons.wikimedia.org/wiki/Category:Naples_deck
+https://github.com/OMerkel/scopa_marco/tree/master/data/cards/Napoletane
+
+Riferimenti per le regole del Backgammon e dei giochi di carte.
+https://usbgf.org/backgammon-basics-how-to-play/
+https://www.pagat.com/aceten/briscola.html
+https://www.pagat.com/fishing/scopa.html
+https://www.pagat.com/it/tresset/tresset.html
+https://www.pagat.com/banking/sette_e_mezzo.html
+
+Battaglia navale
+
+La copertina e le cinque pedine sono illustrazioni originali create con lo strumento ImageGen integrato. La copertina è in art/battleship.webp. Gli scafi in art/fleet-*.webp sono ritagli del foglio trasparente della flotta.
+
+Prompt della copertina
+Illustrazione panoramica orizzontale 3:2 per la copertina di Battaglia navale, gioco da tavolo per telefono. Un incrociatore immaginario d’acciaio chiaro in navigazione taglia un mare blu notte e turchese, vista aerea a tre quarti; la prua punta in alto a destra, la scia di spuma descrive una curva luminosa. Il ponte ha un accento ottone e una piccola bandiera color corallo. Inquadratura dall’alto, niente orizzonte. Stampa navale illustrata di metà Novecento, forme nette, ombre blu oltremare, riflessi verde acqua e carta appena granulosa. Nave principale interamente leggibile nel mezzo e nella metà destra; acqua più quieta a sinistra e sul bordo inferiore per la tipografia dell’app. Atmosfera marittima e militare da gioco, elegante e avventurosa. Immagine a tutta pagina, senza testo, numeri, stemmi reali, griglie, esplosioni o cornici.
+
+Prompt delle pedine
+Sprite sheet trasparente per le pedine di Battaglia navale, esattamente cinque miniature navali separate in cinque righe equidistanti, una sola nave per riga. Tutte mostrate perfettamente dall’alto, ortografiche, asse lungo orizzontale, prua rivolta a destra, senza prospettiva. 1 portaerei con ponte di volo piatto e segnaletica chiara, 2 corazzata con ponte in ocra e sovrastrutture, 3 incrociatore affusolato a due fumaioli, 4 sommergibile con piccola torretta e prua arrotondata, 5 pattugliatore corto con cabina color avorio. Tutte e cinque ben separate, centrate, ampio spazio trasparente intorno, nessun elemento in comune tra le righe. Stile pedine premium di un gioco da tavolo, scafi grigio azzurro e avorio, dettagli semplificati in petrolio, accenti ottone, silhouette nitide leggibili da piccole. Solo le cinque navi su sfondo realmente trasparente. Nessuna scritta, numerazione, legenda, basetta, mare, scia, ombra esterna o sfondo.
+
+
+Scacchi · Copertina e texture in noce create con OpenAI ImageGen. I dodici pezzi in art/chessmen.svg sono disegni vettoriali originali per Lunaria.
+
+art/chess.webp
+Original premium mobile chess game cover artwork. A breathtaking realistic still life, intimate macro photograph of a single noble carved ivory Staunton chess knight with beautiful detailed mane, elegantly arched neck in profile facing the left, placed prominently at the center on a dark richly figured walnut and pale maple chess board. A tall hand-turned polished black ebony king with a tiny cross stands behind to its right, one soft out-of-focus ivory pawn on the far left in the background. Warm side lighting from upper left reveals satin polish, tiny natural grain and subtle surface reflections. Behind it a luminous but very dark petrol green velvet background with soft bokeh and warm brass accents. Realistic luxury physical tabletop, subtle restrained cinematic product photograph, rich balanced blacks, tasteful contrast. Subject fills center of horizontal 3:2 frame, fully visible including ears and base, legible in a centered circular app icon crop. No text, no marks, no branding, no graphic overlay, no frame, no people. High resolution.
+
+art/chess-walnut.webp
+A square, flat, perfectly orthographic texture asset of a single wide piece of hand-finished real medium brown walnut wood veneer for a high-end furniture maker. Full frame edge-to-edge fine wavy natural wood grain flowing horizontally with long subtle organic growth lines. Restrained variations, softly undulating, a little honey-brown flame figure and tiny pores for realism. Even soft diffuse light across entire sample, matte satin finish, medium contrast, detail crisp but subtle at small scale. No seams, no planks, no cuts, no knots, no objects, no vignette, no lettering or labels, no border. This will be used as a texture map on a board game.
+
+
+Le Napoletane · Quattro illustrazioni per la scelta del gioco, create con OpenAI ImageGen.
+art/napoletane-modes.webp
+Create one SQUARE 1:1 production asset sheet divided into exactly FOUR equal squares meeting perfectly at the exact middle, two columns by two rows. Edge to edge paintings, straight clean seams at the center, no margins and no frames, no logos, NO typography. Each quadrant is a DIFFERENT miniature editorial illustration for an Italian Neapolitan card game. Polished hand-painted, dimensional vintage Italian print style with textured lush felt, beautifully drawn traditional Neapolitan regional playing cards, characterful hand-inked small illustrations printed on the ivory cards. Use realistic tall rectangular card proportions at a slight tilt, soft contact shadows and subtly worn warm card edges. Balanced full bleed compositions like high end board game cover art, each clearly legible at small size. Main objects fill most of their own square, stay inside their square, moderate negative space of colored cloth behind each. TOP LEFT for Briscola: on peacock blue felt, a handsome mounted cavalier in vivid red blue and gold riding a cream horse illustrated on the foreground tall playing card, resting atop a second card showing a golden goblet at the side. TOP RIGHT for Scopa: on deep emerald green felt, an oblique miniature antique straw whisk broom with a warm red binding sweeping across an Italian card bearing ONE large ornate round golden sun coin with a face in its center, a small golden coin at the side. BOTTOM LEFT for Tressette: on deep forest-green olive felt, three strongly silhouetted tall cards fanned on the diagonal: front card clearly shows THREE round golden coin medallions arranged VERTICALLY, second features ornate golden goblets, third shows leafy decorated wooden batons. BOTTOM RIGHT for Sette e mezzo: on wine burgundy felt a cream card with seven gold coins, in front a Neapolitan playing card featuring a crowned bearded red-robed king in three-quarter view and a pair of small brass tokens. Avoid French suits, no black spades, no red hearts, no dice, no text or numbers anywhere, no photoreal people. The FOUR SEPARATE ILLUSTRATIONS must each be square and have their own distinct felt background, with no objects touching another panel.
+
+Burraco · Regole e illustrazioni
+
+Riferimenti per le regole del tavolo e le differenze internazionali.
+F.I.Bur. · Codice di gara del Burraco italiano.
+https://fibur.it/codice_di_gara.php
+F.I.Bur. · Codice di gara del Burraco internazionale, gennaio 2026, regole a pagina 3 e conversione in Victory Points per tre smazzate.
+https://www.burraconetwork.com/file/fibur/upload_documenti/KnAsRWV0S3F8PVJKRnwpbz9XNjkI.pdf
+Adattamento per Lunaria, con variante a due giocatori e conclusione automatica dopo due giri di soli scambi. Il tavolo internazionale rappresenta un incontro di tre smazzate senza cronometro, arbitraggio o classifica federale.
+
+art/burraco.webp
+Illustrazione originale realizzata con OpenAI ImageGen per Lunaria. Tre carte avorio a ventaglio su velluto blu petrolio. In primo piano un jolly con berretto rosso e blu e campanelli dorati. L'icona delle carte in mano è un disegno vettoriale originale. Suoni di carte da Casino Audio di Kenney, accreditati sopra.
+
+Briscola e Le Napoletane
+I simboli di denari, coppe, spade e bastoni in art/napoletane-suits.svg sono disegni vettoriali originali per il gioco.
+
+Taboo · Variante di Lunaria
+Mazzi di parole redatti per il gioco in italiano e inglese. La variante Eclissi, i punteggi per le serie e i suoni sono stati creati per Lunaria. Riferimento consultato per le convenzioni dei giochi di indizi a squadre, Hasbro 30658, regole classiche.
+https://www.hasbro.com/common/documents/dad288731c4311ddbd0b0800200c9a66/2AA6E9045056900B10CE5D2770FBF05E.pdf
+art/giri.webp · Illustrazione creata con lo strumento integrato OpenAI ImageGen. Il testo originale qui sotto conserva il nome di lavorazione.
+Square full-bleed original game cover art, a luxurious playful icon for a team word-guessing game called Giri di parole, without any text. Two overlapping hand-crafted chunky satin porcelain speech bubbles floating on a saturated blackberry-plum backdrop: luminous buttery apricot yellow chat bubble upper LEFT behind with inset tangerine SUN symbol, light periwinkle lilac chat bubble lower RIGHT foreground with inset deep purple CRESCENT MOON symbol. Stylized, very clear bold symbols, simple strong rounded chubby silhouettes and clearly pointed chat tails, dynamic slight tilt, beautiful soft three-dimensional edges, subtle sculpted details and warm rim lighting, tactile realistic miniature photographed with soft shadows like a premium mobile game. A couple of tiny warm gold four-point sparkles hovering by the bubbles. Clean uninterrupted dark plum gradient background. The bubble pair fills 78% of frame width, centered for a circular crop. No writing or letters, no watermark, no characters, no square border or icon container. Readable at 64px.
+
+Lunaria Arcade · Carte e Backgammon · 1.13.0
+Illustrazioni vettoriali originali per Ramino, Scala 40, Machiavelli, Canasta e Poker italiano. I diagrammi del Backgammon e gli esempi di carte sono generati nel gioco.
+Riferimenti per le regole. Le guide descrivono le varianti adottate da Lunaria.
+Backgammon · USBGF · https://usbgf.org/backgammon-basics-how-to-play/
+Texas Hold’em · PokerStars Learn · https://www.pokerstars.it/poker/learn/lesson/le-regole-del-poker-texas-holdem/
+Poker italiano · Sisal · https://www.sisal.it/content/dam/new-dam/italy/canali/sisal-it/doc-pdf/giochi-di-carte/regolamenti-giochi/pokeritaliana.pdf
+Poker italiano · Pagat · https://www.pagat.com/poker/variants/italian.html
+Scala 40 · Sisal · https://www.sisal.it/content/dam/new-dam/italy/canali/sisal-it/doc-pdf/giochi-di-carte/regolamenti-giochi/scala40.pdf
+Canasta · Pagat · https://www.pagat.com/rummy/canasta.html
+Machiavelli · Pagat · https://www.pagat.com/rummy/carousel.html
+
+Lunaria Arcade · 1.14.0
+Quattro in fila, Tris e MegaTris · Grafiche vettoriali, esempi animati sul tavolo, avversari e suoni sviluppati per Lunaria.
+Burraco · Disposizione del monte scarti · UISP, regolamento e codice di gara, art. 10.28
+https://www.uisp.it/giochitradizionali2/files/principale/01SEZIONI/Burraco/UISP%20-%20NUOVO%20REGOLAMENTO%20E%20CODICE%20DI%20GARA%20-%20Release%2015.8.pdf#page=52
+
+Lunaria Arcade · 1.20.0
+
+Cards Against Humanity · Print & Play v1.5
+Cards Against Humanity LLC. Il mazzo di partenza e le regole provengono dal PDF Cards Against Humanity fornito per questo progetto, pagine 2–31. La trascrizione comprende 90 carte nere e 460 bianche. L’edizione italiana è una traduzione non ufficiale per Lunaria. L’adattamento digitale introduce il mazziere automatico, i bot, la gestione dei turni, le scelte di punteggio e le varianti descritte nel gioco.
+Il materiale adattato, la traduzione e questo modulo di gioco sono distribuiti con la licenza Creative Commons Attribution-NonCommercial-ShareAlike 2.0. Sono richiesti attribuzione, impiego non commerciale e condivisione delle opere derivate con la stessa licenza.
+https://creativecommons.org/licenses/by-nc-sa/2.0/
+https://www.cardsagainsthumanity.com/
+Fuori copione / Off Script e Chat di gruppo / Group Chat sono due espansioni originali, indipendenti e non ufficiali di Lunaria. Ogni espansione comprende 30 carte nere e 120 bianche per lingua. Copertina art/covers/cah.webp realizzata per Lunaria con OpenAI ImageGen.
+L’importazione usa testo semplice. Le convenzioni dei file con righe, spazi e alternative tra parentesi quadre sono illustrate su https://boxof.cards/en/custom-cards-like-cards-against-humanity. Non sono inclusi mazzi estratti da Box of Cards o Punchline. Le carte importate dagli utenti rimangono separate.
+
+Taboo · Nuovi contenuti per la variante indipendente di Lunaria
+Sette nuovi temi originali con cento carte per tema e per lingua. Parole, modi di dire e indizi sono stati redatti per il progetto in italiano e inglese.
+
+Wordle · Ampliamento delle parole accettate
+La revisione aggiunge 1.020 forme italiane e 689 inglesi per i soli tentativi. I nomi di luogo ricorrenti sono inclusi. È stata preservata la sequenza delle soluzioni giornaliere.
+Per la selezione e il controllo sono stati usati i dati pubblici seguenti. La selezione aggiuntiva, normalizzata in maiuscolo senza accenti e senza definizioni, è condivisa in CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+Wiktionary in lingua inglese, voci italiane e inglesi dei contributori di Wiktionary, CC BY-SA 4.0. La cronologia di ogni voce è raggiungibile da https://en.wiktionary.org/wiki/ seguito dalla grafia originale. Dati estratti con Wiktextract da Kaikki.
+https://kaikki.org/dictionary/Italian/index.html
+https://kaikki.org/dictionary/English/index.html
+Open English Wordnet Community, Open English Wordnet 2025+, derivato da Princeton WordNet. Consultato per verificare grafie e categorie geografiche, CC BY 4.0.
+https://en-word.net/downloads
+https://creativecommons.org/licenses/by/4.0/
+Hermit Dave, FrequencyWords, liste pubbliche italiane e inglesi da OpenSubtitles 2018. CC BY-SA 4.0.
+https://github.com/hermitdave/FrequencyWords
+https://www.opensubtitles.org/
+Robyn Speer et al., wordfreq, dati CC BY-SA 4.0. Usato per orientare la revisione, senza distribuire frequenze. Crediti a Google Books Ngram Viewer, Leeds Internet Corpus, Wikipedia, ParaCrawl, OPUS OpenSubtitles 2018 e ai dati SUBTLEX liberamente disponibili di Marc Brysbaert e collaboratori.
+https://github.com/rspeer/wordfreq
+https://books.google.com/ngrams
+https://crr.ugent.be/programs-data/subtitle-frequencies
+I nomi dei paesi sono stati confrontati anche con Intl.DisplayNames, basato sui dati ICU e Unicode CLDR.
+https://www.unicode.org/license.txt
+
+UNO · Adattamento per Lunaria
+Il foglio UNO_cards_deck.svg.webp fornito con il progetto contiene le facce classiche. È riprodotto nell’app con una lieve correzione della saturazione sullo schermo. Il regolamento segue il testo di Uno Rules fornito per il progetto, con due azioni selezionabili per i jolly personalizzati. UNO appartiene a Mattel. Questa versione è indipendente e non ufficiale.
+https://www.unorules.com/

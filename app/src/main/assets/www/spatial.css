@@ -1,0 +1,272 @@
+/* The landscape stays outside moving controls. The launcher owns the layout
+   and hit targets, including the 44px minimum on distant circles. */
+@font-face{font-family:"Inter Lunaria";font-weight:100 900;font-style:normal;font-display:swap;src:url("./fonts/InterVariable.woff2") format("woff2")}
+body[data-screen=home]{--atlas-top:white;--lens:#13253780;--rim:#ffffff47;--hint:#f1f8ff}
+:root[data-theme=day] body[data-screen=home]{--atlas-top:#102b42;--lens:#f1f7ffd1;--rim:#ffffff9c}
+body[data-screen=home] .top-inner{min-height:68px;max-width:1300px;margin:auto}
+body[data-screen=home] .header-actions{display:flex;gap:10px}
+body[data-screen=home] #brand{gap:9px}
+body[data-screen=home] #brand img{width:42px;height:42px;filter:drop-shadow(0 3px 6px #0715212e)}
+body[data-screen=home] #brand>span{font:670 24px/.97 var(--sans);letter-spacing:-1.1px}
+body[data-screen=home] #brand small{font-size:9px;letter-spacing:.32em;color:inherit;font-weight:580;margin-top:5px}
+:root body[data-screen=home] .topbar :is(#langs,#settings){
+ display:grid;place-items:center;padding:0;min-width:45px;width:45px;height:45px;border:1px solid var(--rim);border-radius:50%;
+ color:inherit;background:var(--lens);box-shadow:0 3px 10px #11203216,inset 0 1px 0 #ffffff35;
+ -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)
+}
+body[data-screen=home] :is(#langs>b,#langs>svg,#settings>span){display:none}
+body[data-screen=home] #settings svg{width:23px;height:23px}
+body[data-screen=home] .atlas-home{padding-top:calc(68px + env(safe-area-inset-top));background:#0d263b}
+.atlas-home .atlas-sky{inset:-22px -36px -42px;background-position:98% 0}
+@media (orientation:portrait){
+ :root[data-theme=night] .atlas-home .atlas-sky{left:-51px;right:-21px}
+}
+:root[data-theme=day] .atlas-sky{background:#a8c3e2 url('./art/dawn.webp') center / cover no-repeat;filter:none}
+.atlas-home .atlas-veil{background:linear-gradient(180deg,#07132418 0%,transparent 53%,#06162822 78%,#0719249c)}
+:root[data-theme=day] .atlas-veil{background:linear-gradient(180deg,#d0e9ff30,transparent 42%,#092a4710 74%,#0d2f47b8)}
+.atlas-home .atlas-veil::after{content:none}
+.atlas-home .atlas-title{order:2;position:static;margin:1px auto max(16px,env(safe-area-inset-bottom));width:calc(100% - 28px)}
+.atlas-home #atlas-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.atlas-home #atlas-gesture{margin:0 auto;max-width:50ch;font:500 clamp(11px,3vw,14px)/1.35 var(--sans);color:var(--hint);text-shadow:0 1px 5px #031225;letter-spacing:.005em}
+.atlas-home .atlas-stage{margin:0 0 9px}
+.atlas-home .atlas-face{background-position:center;box-shadow:0 6px 12px -4px #04142480,0 1px 3px #04142450}
+.atlas-home .atlas-face::after{box-shadow:inset 0 1px 1.5px #fff9,inset 0 0 0 1px #ffffff42,inset 0 -3px 4px #030e201f}
+body[data-screen=home] .atlas-home .atlas-stage .atlas-label{
+ --label-width:min(36vw,max(114px,calc(var(--diameter)*1.35)),calc(var(--pitch)*.98));
+ max-width:var(--label-width);line-height:1.13;font-size:clamp(10.5px,calc(var(--diameter)*.14),14px);letter-spacing:-.018em;
+ background:#102233d9;border:1px solid #ffffff3b;color:white;box-shadow:0 2px 6px #00132e2e;
+ border-radius:17px;font-weight:560;padding:.24em .55em .28em;bottom:-1.32em;
+ text-rendering:optimizeLegibility
+}
+:root[data-theme=day] body[data-screen=home] .atlas-home .atlas-stage .atlas-label{background:#f5f9ffe6;border-color:#fff9;color:#13293d}
+@media (max-height:680px){
+ body[data-screen=home] .atlas-home{padding-top:calc(55px + env(safe-area-inset-top))}
+ body[data-screen=home] .top-inner{min-height:55px}
+ body[data-screen=home] .atlas-home .atlas-stage .atlas-label{font-size:clamp(9.5px,calc(var(--diameter)*.14),12px);padding:.17em .39em;bottom:-1.05em}
+ .atlas-home .atlas-title{margin-bottom:max(6px,env(safe-area-inset-bottom))}
+}
+@media (max-height:550px) and (orientation:landscape){
+ .atlas-home .atlas-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .atlas-home .atlas-stage{margin:0 0 max(6px,env(safe-area-inset-bottom))}
+}
+@media (min-aspect-ratio:4/5){
+ :root body[data-screen=home] .atlas-sky{background-position:50% 71%}
+}
+@media (horizontal-viewport-segments:2){
+ .atlas-home .atlas-stage{margin-inline-start:env(viewport-segment-left 1 0)}
+ .atlas-home .atlas-title{position:absolute;inset:auto auto 12% 0;width:env(viewport-segment-width 0 0)}
+}
+/* Menu furniture uses its own palette, including when a game has a custom felt. */
+#sheet:has(:is(.preferences,.lang-list,.mode-body,.duel-picker,.credits,.puzzle-menu)){
+ --ink:#f7fbff;--muted:#c9d9e6;--surface:#223c51;--surface2:#ffffff10;--line:#ffffff2e;--washed:#ffffff24;--accent:#a6e5f7;--accent-ink:#092333;
+ --group:#ffffff12;--dialog-bg:#14293fe8;--selected:#266285;--border:#ffffff47;
+ background:var(--dialog-bg);color:var(--ink);border:1px solid var(--border);border-radius:29px;
+ box-shadow:inset 0 1px 1px #ffffff20,0 18px 70px #0514284d;
+ -webkit-backdrop-filter:blur(30px) saturate(132%);backdrop-filter:blur(30px) saturate(132%);
+ overscroll-behavior:contain;scrollbar-width:thin
+}
+:root[data-theme=day] #sheet:has(:is(.preferences,.lang-list,.mode-body,.duel-picker,.credits,.puzzle-menu)){
+ --ink:#10293e;--muted:#425d72;--surface:#eef6ff;--surface2:#ffffff80;--line:#0c294122;--washed:#14385813;--accent:#095c88;--accent-ink:white;
+ --group:#ffffff91;--dialog-bg:#e5f0f9eb;--selected:#125982;--border:#ffffffe3
+}
+#sheet::backdrop{background:#08152863;backdrop-filter:blur(8px)}
+#sheet:has(:is(.preferences,.lang-list,.mode-body,.duel-picker,.credits,.puzzle-menu)) .sheethead h2{font:650 clamp(20px,5.75vw,26px)/1.14 var(--sans);letter-spacing:-.035em;overflow-wrap:anywhere}
+#sheet .sheethead .iconbutton{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:inherit}
+#sheet:has(:is(.preferences,.lang-list)){max-height:calc(100dvh - 26px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:auto;width:min(456px,calc(100vw - 22px))}
+#sheet-content:has(:is(.preferences,.lang-list)){padding:0 clamp(12px,4vw,20px) 16px}
+#sheet:has(:is(.preferences,.lang-list)) .sheethead{position:sticky;top:0;padding:14px 0 12px;margin:0;z-index:3;background:linear-gradient(var(--dialog-bg) 80%,transparent);backdrop-filter:blur(15px)}
+.preferences .settings-label{margin:0 0 8px 4px;color:var(--muted);font-size:13px;font-weight:550}
+.pref-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.pref-themes button{display:grid;justify-items:center;align-content:start;gap:6px;border-radius:17px;min-height:72px;padding:8px 2px;font-size:clamp(11px,3vw,14px);line-height:1.15;background:var(--group);border:1px solid var(--line);overflow-wrap:anywhere;font-weight:560}
+.pref-themes button span{width:100%;display:grid;place-items:center;height:32px}
+.pref-themes button[aria-pressed=true],.lang-list button[aria-pressed=true]{background:var(--selected);color:#fff;border-color:transparent}
+.preferences .schedule{font-size:12px;margin:9px 5px 0;line-height:1.42}
+.pref-group{background:var(--group);border-radius:19px;margin-top:14px;padding:0 12px}
+.pref-group .settings-item,.pref-back{width:100%;font-size:clamp(13px,3.8vw,16px);font-weight:540;min-height:54px;color:var(--ink);text-align:start;overflow-wrap:anywhere}
+.pref-group .settings-item{display:flex;gap:10px;align-items:center;background:transparent;border-radius:0;text-decoration:none}
+.pref-group .settings-item>svg{flex:none;width:29px;height:29px;padding:5px;border-radius:9px;color:#fff;background:#3875b8;stroke-width:1.85}
+.pref-group .game-sound>svg{background:#157967}
+.pref-group .pref-mixer summary>svg{background:#7956ae}
+.pref-group #credits>svg{background:#596a80}
+.pref-group #pref-fullscreen>svg,.pref-group #install>svg{background:#9e4e3a}
+.preferences .settings-item{letter-spacing:-.014em;font-weight:510}
+.preferences .pref-end{font-weight:450}
+.preferences .settings-item:active{background:var(--group)}
+.preferences .pref-themes button{font-weight:510}
+.preferences .pref-themes button[aria-pressed=true]{font-weight:650}
+.preferences .pref-themes button[aria-pressed=true] span{position:relative}
+.preferences .pref-themes button[aria-pressed=true] span:after{position:absolute;content:'';inset-inline-end:7px;top:3px;width:4px;height:8px;transform:rotate(44deg);border:solid currentColor;border-width:0 1.8px 1.8px 0}
+.pref-group>*+*{border-top:1px solid var(--line)}
+.pref-end{margin-inline-start:auto;display:flex;gap:7px;align-items:center;color:var(--muted);font-size:.92em;min-width:0}
+.pref-end svg{flex:none}
+[dir=rtl] :is(#pref-language,#credits) .pref-end>svg,[dir=rtl] .pref-back svg{transform:scaleX(-1)}
+.pref-mixer summary{list-style:none;cursor:pointer}
+.pref-mixer summary::-webkit-details-marker{display:none}
+.pref-mixer[open] .pref-end svg{transform:rotate(180deg)}
+.pref-back{display:flex;align-items:center;width:fit-content;gap:6px;color:var(--accent);padding:0;min-height:44px;margin-bottom:8px}
+:is(#game-sound,#sound-ambience,#sound-touch){appearance:none;flex:none;width:48px;height:29px;background:#8192a3;border:1px solid #10233414;border-radius:18px;padding:2px;cursor:pointer;margin-block:0;transition:background .16s}
+:is(#game-sound,#sound-ambience,#sound-touch):checked{background:#108063}
+:is(#game-sound,#sound-ambience,#sound-touch)::before{display:block;content:"";width:23px;height:23px;border-radius:50%;background:white;box-shadow:0 1px 4px #15344140;transition:transform .16s}
+:is(#game-sound,#sound-ambience,#sound-touch):checked::before{transform:translateX(19px)}
+[dir=rtl] :is(#game-sound,#sound-ambience,#sound-touch):checked::before{transform:translateX(-19px)}
+.preferences .edition-number{text-align:center;font-size:12px;margin:14px 0 0}
+#install-info:empty{display:none}
+.pref-mixer .sound-mixer{padding:0 0 8px;margin:0;gap:0;border:none}
+.pref-mixer .mix-row{grid-template-columns:38px minmax(0,1fr) auto 44px;padding:10px 0 2px;border-top:1px solid var(--line);gap:0 9px}
+.mix-row img{grid-row:1/3;align-self:start;border-radius:50%}
+.pref-mixer .mix-row label{font-size:14px}
+.pref-mixer .mix-row input{grid-column:2/4;height:37px}
+.pref-mixer .mix-row button{grid-column:4;grid-row:1/3;min-width:44px;border-radius:50%;width:44px;padding:0;background:var(--group);color:var(--ink);display:grid;place-items:center}
+#sheet .lang-list{gap:6px}
+#sheet .lang-list button{border:1px solid var(--line);border-radius:15px;min-height:51px;font-size:clamp(12px,3.45vw,15px);padding:6px 10px;font-weight:535;overflow-wrap:anywhere}
+#sheet .lang-list button:not([aria-pressed=true]){background:var(--group)}
+#sheet .lang-list button>svg{flex:none}
+@media(max-width:359px){#sheet .lang-list button{padding:5px 6px;gap:5px}.lang-list .flag{width:20px;height:14px}}
+#sheet .mode-list:not(.duel-picker) .mode-row{border-radius:18px;padding:9px;gap:13px;min-height:65px}
+#sheet .mode-list:not(.duel-picker) .mode-art{border-radius:50%;flex:none}
+#sheet .mode-art-klondike{background-image:url('./art/covers/klondike.webp')}
+#sheet .mode-art-spider{background-image:url('./art/covers/spider.webp')}
+#sheet .duel-picker .mode-art{background-position:center}
+#sheet .mode-art-briscola,.it-setup .mode-art-briscola{background-image:url('./art/covers/briscola.webp')}
+#sheet .mode-art-scopone,.it-setup .mode-art-scopone{background-image:url('./art/covers/scopone.webp')}
+#sheet .mode-art-scopa,.it-setup .mode-art-scopa{background-image:url('./art/covers/scopa.webp')}
+#sheet .mode-art-tressette,.it-setup .mode-art-tressette{background-image:url('./art/covers/tressette.webp')}
+#sheet .mode-art-sette,.it-setup .mode-art-sette{background-image:url('./art/covers/sette.webp')}
+@media (prefers-reduced-motion:reduce){:is(#game-sound,#sound-ambience,#sound-touch),:is(#game-sound,#sound-ambience,#sound-touch)::before{transition:none}}
+@media (prefers-reduced-transparency:reduce){
+ #sheet[open]:has(:is(.preferences,.lang-list,.mode-body,.duel-picker)){background:var(--surface)}
+ body[data-screen=home] .atlas-stage .atlas-label{backdrop-filter:none}
+}
+
+/* Consistent setup controls for the two single-player puzzles. */
+#sheet:has(.puzzle-menu) .sheethead h2{display:flex;align-items:center;gap:12px}
+#sheet:has(.puzzle-menu) .sheethead h2::before{content:"";flex:none;width:46px;height:46px;border-radius:50%;background:url('./art/covers/prisma.webp') center / cover}
+#sheet:has(.sudoku-menu) .sheethead h2::before{background-image:url('./art/covers/sudoku.webp')}
+#sheet .puzzle-menu legend{font-size:.92rem;font-weight:550;margin-bottom:8px;color:var(--ink)}
+#sheet :is(.puzzle-menu,.mode-language) .segments{background:var(--group);border-radius:16px;border:1px solid var(--line);padding:3px}
+#sheet :is(.puzzle-menu,.mode-language) .segments button{min-height:44px;background:transparent;color:var(--ink);border-radius:13px;font-size:clamp(12px,3.55vw,15px);overflow-wrap:anywhere;white-space:normal}
+#sheet :is(.puzzle-menu,.mode-language) .segments button[aria-pressed=true],#sheet .puzzle-menu [data-start]{background:var(--selected);color:#fff;border-color:transparent}
+#sheet .puzzle-menu [data-start]{min-height:50px;border-radius:16px;font-size:16px}
+body[data-screen=chess] .ch-hero{
+ background:#111e19 url('./art/chess-walnut.webp') center / cover;position:relative;isolation:isolate;overflow:hidden
+}
+body[data-screen=chess] .ch-hero::before,body[data-screen=chess] .ch-hero::after{content:"";position:absolute;inset:0;z-index:-1}
+body[data-screen=chess] .ch-hero::before{
+ inset-inline:auto;left:50%;height:100%;aspect-ratio:1;transform:translateX(-50%);
+ background:url('./art/covers/chess.webp') center / cover;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 22% 78%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 22% 78%,transparent)
+}
+body[data-screen=chess] .ch-hero::after{background:linear-gradient(0deg,#0b201cf5,transparent 46%),linear-gradient(90deg,#0a1c17c9,transparent 36%,transparent 64%,#0a1c17c9)}
+/* The letter game uses matt paper, dark green ink and a linen surround. */
+body[data-screen=word]{
+ --bg:#142d2a;--surface:#203c36;--surface2:#34544d;--line:#517468;--ink:#fcf7e9;--muted:#c0d7ca;--accent:#f2ca89;--accent-ink:#272617;
+ --washed:#475740;--letter-paper:#29473f;--grain:#ffffea03;
+ background:repeating-linear-gradient(45deg,transparent 0 3px,var(--grain) 3px 4px),radial-gradient(ellipse at 18% 0%,#62ae8c1f,transparent 62%),var(--bg)
+}
+:root[data-theme=day] body[data-screen=word]{
+ --bg:#dae6df;--surface:#fffcf3;--surface2:#e7e8da;--line:#bac9bb;--ink:#133832;--muted:#3e615b;--accent:#226458;--accent-ink:#fff;
+ --washed:#d9ebe1;--letter-paper:#f6f5ee;--grain:#2c4b4110
+}
+body[data-screen=word] .word-page .game-symbol{border-radius:50%}
+body[data-screen=word] .word-page .game-head h1{font-family:var(--sans);font-weight:655;letter-spacing:-.05em}
+body[data-screen=word] .word-page .word-row .cell{font-family:var(--sans);font-weight:650;border-radius:9px}
+body[data-screen=word] .word-page .keyboard button{font-weight:580;border-radius:9px}
+body[data-screen=word] .word-page .word-play{box-shadow:0 6px 20px #132f2814}
+body[data-screen=word] .word-art{height:auto;aspect-ratio:1}
+body[data-screen=word] .word-art img{display:block}
+/* Keep the pool table untouched. The lobby cues the chosen discipline. */
+:root body[data-screen=pool] .cue-entry{
+ --ivory:#fff6e2;--quiet:#d7e8e4;--gold:#ffdaa0;--seam:#bed7ca45;color:var(--ivory);color-scheme:dark;
+ background:repeating-linear-gradient(38deg,#fff1ce03 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 30%,#176a64,#103f40 58%,#09282e)
+}
+:root[data-theme=day] body[data-screen=pool] .cue-entry{background:repeating-linear-gradient(38deg,#fff1ce04 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 30%,#2c8175,#1e5b55 56%,#123b3b)}
+:root body[data-screen=pool] .cue-entry .cue-head{background:#07272e54}
+.cue-entry .cue-head h1{font:650 clamp(20px,5vw,28px)/1.14 var(--sans);text-align:center;letter-spacing:-.04em}
+.cue-entry .cue-photo{position:relative;box-shadow:0 0 0 1px #f7ddb78c,0 0 0 8px #f7ddb712,0 18px 34px #001c2794}
+.cue-entry .cue-front{padding:24px 12px max(16px,env(safe-area-inset-bottom));gap:22px;align-items:center}
+.cue-entry .cue-choices{background:#071f29a1;color:#f1ede0;border:1px solid var(--seam);border-radius:24px;padding:14px;gap:10px;width:min(100%,500px);margin:0 auto auto}
+.cue-entry .cue-extra{grid-template-columns:1fr;gap:9px}
+:root body[data-screen=pool] .cue-entry .cue-choice:not(.main-choice){background:#ffffff0b;color:var(--ivory);border-color:var(--seam)}
+:root body[data-screen=pool] .cue-entry .main-choice{background:#ffda99;color:#162727}
+.cue-entry .cue-choice{border-radius:16px;min-height:52px;font-weight:565}
+.cue-entry .cue-choice svg{flex:none}
+.cue-entry .cue-choices details{border:none}
+.cue-entry .cue-choices summary,.cue-entry .cue-mode{text-align:center;font-weight:525;border-top:1px solid var(--seam);color:var(--quiet)}
+.cue-entry .cue-choices .segments{background:#091e28;color:#fff4db}
+.cue-entry[data-variant=nine] .cue-photo,.cue-entry[data-variant=snooker] .cue-photo,.cue-entry[data-variant=practice] .cue-photo{
+ background:radial-gradient(circle at 50% 59%,#001110c9 20%,transparent 56%),url('./art/covers/pool.webp') 0 0 / 900%;display:grid;place-items:center;container-type:inline-size
+}
+.cue-entry:not([data-variant=eight]) .cue-photo::before{
+ content:"";width:73%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 33% 24%,#fffef2,#ebe0cc 50%,#807665 82%,#554b3b);
+ box-shadow:inset -13px -22px 27px #14232357,1px 11px 15px #011b20a8
+}
+.cue-entry[data-variant=snooker] .cue-photo::before{background:radial-gradient(circle at 32% 21%,#ffcabb,#d33230 26%,#a01521 55%,#610d19 78%,#380611)}
+.cue-entry[data-variant=nine] .cue-photo::before{background:radial-gradient(circle at 32% 23%,#ffffff9c,transparent 25%),radial-gradient(circle,#fff6df 30%,transparent 31%),linear-gradient(160deg,#fff7e2 24%,#e39616 24% 74%,#eee6cd 74%);content:"9";color:#241508;font:700 clamp(27px,6dvh,54px)/1 var(--sans);font-size:23cqw;text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.02em}
+@media(min-aspect-ratio:6/5) and (min-width:565px){
+ .cue-entry .cue-front{padding:8px 18px;align-items:safe center}
+ .cue-entry .cue-choices{width:53%;margin:auto}
+}
+@media(max-height:700px){
+ .cue-entry .cue-front{padding-block:14px;gap:14px}
+ .cue-entry .cue-choice{min-height:44px;font-size:14px}
+ .cue-entry .cue-choices{gap:6px;padding:10px}
+ .cue-entry .cue-photo{width:min(43vw,31dvh,190px)}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .cue-entry .cue-front{padding-block:5px}
+ .cue-entry .cue-photo{width:min(36vw,57dvh)}
+ .cue-entry .cue-extra{grid-template-columns:1fr 1fr}
+ .cue-entry .cue-extra svg{display:none}
+ .cue-entry .cue-mode,.cue-entry .cue-choices summary{padding:6px 0;min-height:38px}
+}
+
+/* Word options now sit with the current language and length. */
+body[data-screen=word] #main{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+body[data-screen=word] .word-page .word-current{
+ display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;
+ font-size:clamp(11px,3.1vw,14px);line-height:1.18;background:var(--surface);
+ color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:5px 9px;
+ text-wrap:balance;overflow-wrap:anywhere;white-space:normal
+}
+.word-page .word-current svg{flex:none}
+@media(max-width:700px){
+ body[data-screen=word] .word-page .word-options .option-pad{padding:0}
+ body[data-screen=word] .word-page .word-options{max-inline-size:43vw}
+}
+@media(max-width:360px){body[data-screen=word] .word-page .word-current{padding:4px 5px;gap:2px}}
+
+/* The board and the keyboard share one row in landscape. The result
+   and language prompt stay in normal flow, including at larger text scales. */
+@media(min-width:520px) and (orientation:landscape) and (max-height:790px){
+ body[data-screen=word] #main{width:100%;max-width:1060px;padding:4px max(9px,env(safe-area-inset-right)) 6px max(9px,env(safe-area-inset-left))}
+ body[data-screen=word] .word-page{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;margin:0;padding:0;align-items:center}
+ body[data-screen=word] .word-page .game-head{margin:0;gap:7px;align-items:center}
+ body[data-screen=word] .word-page .game-head h1{font-size:clamp(21px,4vw,32px)}
+ body[data-screen=word] .word-page .game-head .game-symbol{width:35px;height:35px}
+ body[data-screen=word] .word-page :is(.quick-guide,.eyebrow,.word-art,.date-line){display:none}
+ body[data-screen=word] .word-page .word-layout{display:contents}
+ body[data-screen=word] .word-page .word-options{width:auto;max-width:45vw;grid-column:2;grid-row:1;border:0;background:transparent;box-shadow:none}
+ body[data-screen=word] .word-page .word-options .option-pad{padding:0}
+ body[data-screen=word] .word-page .word-play{
+  grid-column:1/-1;display:grid;grid-template-columns:42% minmax(0,1fr);column-gap:9px;
+  grid-template-rows:auto auto auto auto;align-content:center;align-items:center;padding:7px;min-width:0
+ }
+ body[data-screen=word] .word-page #word-board{
+  grid-column:1;grid-row:1/5;justify-self:center;align-self:center;
+  --tile:min(49px,max(23px,calc((100dvh - 152px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 6)));
+  width:min(100%,calc(var(--cols)*var(--tile) + (var(--cols) - 1)*4px))
+ }
+ body[data-screen=word] .word-page #word-board .cell{min-width:0;font-size:clamp(15px,5vh,24px);border-radius:7px}
+ body[data-screen=word] .word-page .word-row{gap:4px}
+ body[data-screen=word] .word-page .word-row+.word-row{margin-top:4px}
+ body[data-screen=word] .word-page :is(#word-status,#word-switch,#after-word,.keyboard){grid-column:2;min-width:0}
+ body[data-screen=word] .word-page #word-status{min-height:1.35em;margin:0 auto 4px;line-height:1.2}
+ body[data-screen=word] .word-page .keyboard{margin:2px auto;width:100%;gap:4px}
+ body[data-screen=word] .word-page .keyboard button{height:clamp(37px,12.5dvh,52px);font-size:clamp(12px,2.1vw,17px)}
+}
+@media (max-width:510px) and (orientation:portrait){
+ body[data-screen=word] .word-page #word-board{--side:clamp(28px,calc((100dvh - 355px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 6),52px)}
+ body[data-screen=word] .word-page .keyboard button{height:clamp(42px,5.9dvh,54px)}
+}

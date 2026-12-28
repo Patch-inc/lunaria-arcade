@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Lunaria Arcade</string>
+    <color name="lunaria_night">#0D263B</color>
+    <color name="lunaria_day">#B8CEE7</color>
+    <style name="ArcadeTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/lunaria_night</item>
+        <item name="android:colorAccent">#65D5DB</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/lunaria_night</item>
+        <item name="android:navigationBarColor">@color/lunaria_night</item>
+    </style>
+</resources>

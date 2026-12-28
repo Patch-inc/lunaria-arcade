@@ -1,0 +1,57 @@
+/* One self-contained, decorative fan. The parent supplies the square. */
+.arc-deck{
+  --leaf:43%;--paper:#fff9e9;--ink:#172539;--ruby:#b41e38;
+  position:relative;display:block;width:100%;height:100%;isolation:isolate;
+  direction:ltr;pointer-events:none;user-select:none;container-type:inline-size
+}
+.arc-deck.arc-size-2{--leaf:50%}
+.arc-deck.arc-size-4{--leaf:40%}
+.arc-deck.arc-size-5{--leaf:38%}
+.arc-deck.arc-south{--leaf:41%}
+.arc-deck.arc-south.arc-size-2{--leaf:46%}
+.arc-deck .arc-leaf{
+  position:absolute;display:block;left:calc((100% - var(--leaf))/2);top:calc(50% - var(--leaf)*.72);
+  width:var(--leaf);height:auto;aspect-ratio:100/144;overflow:hidden;
+  color:var(--ink);border-radius:8% / 5.55%;transform-origin:50% 121%;transform:rotate(var(--fan-angle));
+  background:linear-gradient(140deg,#fffefa,var(--paper) 48%,#ede0c6);
+  box-shadow:0 .6cqw .15cqw #baa687,-1cqw 2cqw 3.2cqw #16091166,-.3cqw .3cqw .8cqw #33201362;
+}
+.arc-deck.arc-south .arc-leaf{aspect-ratio:128/208;top:calc(50% - var(--leaf)*.8125)}
+.arc-deck .arc-leaf::after{
+  position:absolute;content:'';inset:0;border-radius:inherit;
+  box-shadow:inset 0 0 0 .45cqw #966b3538,inset .3cqw .4cqw .35cqw #ffffffcf
+}
+.arc-deck :is(.arc-napoli,.ct-card,.arc-print,.arc-joker,.arc-back){
+  position:absolute;display:block;inset:0;width:100%;height:100%;padding:0;margin:0;
+  border:none;box-shadow:none;background:none;border-radius:inherit;aspect-ratio:auto
+}
+.arc-deck .arc-napoli{
+  background-image:linear-gradient(151deg,#fffdf5,#f4e3bf),url('./art/napoletane.webp');
+  background-blend-mode:multiply;background-size:100% 100%,1000% 400%;background-repeat:no-repeat
+}
+.arc-deck .arc-print,.arc-deck .ct-card{color:var(--ink)}
+.arc-deck .ct-red,.arc-deck .ct-red+.arc-print{color:var(--ruby)}
+.arc-deck .ct-card i{display:none}
+.arc-deck .ct-card :is(b,small){
+  position:absolute;inset:3% auto auto 1%;display:block;color:inherit;
+  width:24%;font:780 9.2cqw/.96 var(--sans,Arial,sans-serif);text-align:center;letter-spacing:-.08em;
+  font-variant-numeric:lining-nums;transform:none
+}
+.arc-deck.arc-size-2 .ct-card :is(b,small){font-size:11.2cqw}
+.arc-deck.arc-size-5 .ct-card :is(b,small){font-size:7.7cqw}
+.arc-deck .ct-card[aria-label^="10"] :is(b,small){letter-spacing:-.13em;transform:scaleX(.88)}
+.arc-deck .ct-card small{inset:auto 1% 3% auto;rotate:180deg}
+.arc-deck .arc-joker{background:linear-gradient(145deg,#fff8e0,#f6d79a)}
+.arc-deck .arc-back{
+  background:repeating-linear-gradient(45deg,#ffe4a526 0 .5cqw,transparent .5cqw 4cqw),
+  repeating-linear-gradient(-45deg,#ffe4a526 0 .5cqw,transparent .5cqw 4cqw),#25446a;
+  box-shadow:inset 0 0 0 1.8cqw #fff7e2,inset 0 0 0 2.8cqw #24426c,inset 0 0 0 3.15cqw #f2c583
+}
+@media(prefers-reduced-motion:no-preference){
+  .arc-deck .arc-leaf{animation:arc-open-hand .58s cubic-bezier(.15,.72,.21,1) var(--fan-delay) backwards}
+  .arc-static .arc-deck .arc-leaf{animation:none}
+}
+@keyframes arc-open-hand{
+  from{transform:translateY(8%) rotate(-3deg)}
+  to{transform:translateY(0) rotate(var(--fan-angle))}
+}

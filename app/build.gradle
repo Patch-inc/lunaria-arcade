@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'it.lunaria.arcade'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'it.lunaria.arcade'
+        minSdk 28
+        targetSdk 36
+        versionCode 34
+        versionName '1.21.1'
+    }
+
+    buildFeatures { buildConfig true }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    // AGP 8.11.1 lint reads these Kotlin metadata. Recheck before upgrading Nearby.
+    implementation 'com.google.android.gms:play-services-nearby:19.3.0'
+    implementation 'androidx.webkit:webkit:1.14.0'
+}

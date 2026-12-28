@@ -1,0 +1,54 @@
+/* Compact, native radio group. No overlay or extra navigation before a game. */
+#main .bot-picker{
+ --choice:#fff5e0;--on-choice:#192c31;
+ min-inline-size:0;max-width:100%;width:100%;margin:0;padding:0;border:0;
+ color:inherit;text-align:center;align-self:stretch
+}
+#main .bot-picker legend{
+ font:570 clamp(12px,3.55vw,14px)/1.24 var(--sans);text-align:center;
+ padding:0;margin:0 auto 6px;color:inherit;opacity:.94;max-width:100%;overflow-wrap:anywhere
+}
+#main .bot-picker>div{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;
+ background:#03101e40;border-radius:17px;border:1px solid #fff3
+}
+#main .bot-picker label{position:relative;display:grid;align-content:stretch;grid-template-columns:100%;padding:0;margin:0;min-width:0;cursor:pointer}
+#main .bot-picker input{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;margin:0;cursor:pointer}
+#main .bot-picker span{
+ display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:13px;
+ font:570 clamp(12px,3.4vw,14px)/1.16 var(--sans);overflow-wrap:anywhere;white-space:normal;
+ text-align:center;padding:5px 3px;color:inherit
+}
+#main .bot-picker input:checked+span{background:var(--choice);color:var(--on-choice);font-weight:680;box-shadow:0 2px 6px #05131e27}
+#main .bot-picker input:focus-visible+span{outline:2px solid currentColor;outline-offset:-4px}
+#main .salon-entry .bot-picker{--choice:var(--salon-accent,#fff5df)}
+#main .nav-modes .bot-picker{--choice:#f6d48f}
+#main .bg-lobby .bot-picker{--choice:#f3cd95;--on-choice:#341909}
+#main .du-entry .bot-picker>div{background:#84938a21;border-color:#94a59780}
+#main .du-entry .bot-picker{--choice:#f3d09e;--on-choice:#292116}
+:root[data-theme=day] #main .du-entry .bot-picker{--choice:#275348;--on-choice:white}
+#main .blackjack-room:has(#ct-bots option[value="0"]:checked) .bot-picker{display:none}
+@media (max-height:730px) and (orientation:portrait){
+ #main .salon-entry:has(.bot-picker) .salon-emblem{width:clamp(88px,calc(100dvh - 525px),190px);height:auto;max-width:min(53vw,190px);aspect-ratio:1}
+ #main .card-front:has(.bot-picker) .card-emblem{width:clamp(100px,calc(100dvh - 455px),205px)}
+ #main .bot-picker legend{margin-bottom:3px}
+ #main .br-entry.salon-entry:has(.bot-picker){padding-block:16px 9px;gap:17px}
+ #main .br-entry.salon-entry:has(.bot-picker) .salon-controls{gap:5px;padding:8px}
+ #main .br-entry.salon-entry:has(.bot-picker) .br-btn{min-height:44px}
+ #main .br-entry.salon-entry:has(.bot-picker) .br-switch .br-btn{min-height:39px}
+ #main .bg-lobby:has(.bot-picker) .bg-cover{min-height:clamp(130px,24dvh,200px)}
+ #main .nav-lobby:has(.bot-picker) .nav-hero{aspect-ratio:1.75}
+}
+@media (forced-colors:active){
+ #main .bot-picker input:checked+span{outline:2px solid Highlight;outline-offset:-2px}
+}
+
+/* Let translated player counts shrink inside the phone's content column. */
+#main .card-room .card-entry{grid-template-columns:minmax(0,1fr)}
+#main .card-room .card-entry-controls{min-width:0;grid-template-columns:minmax(0,1fr)}
+#main .card-entry .table-count{gap:7px;min-width:0}
+#main .card-entry .table-count select{min-width:0}
+#main .card-entry .table-count>span{font-size:clamp(13px,3.8vw,16px);overflow-wrap:anywhere}
+@media (max-width:359px){
+ #main .card-entry .table-count select{font-size:14px;padding-inline:6px}
+}
