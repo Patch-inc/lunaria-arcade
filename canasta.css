@@ -1,0 +1,50 @@
+/* Wine-red velvet and parchment, with the same touch geometry as Burraco. */
+body[data-screen=canasta]{background:#230f1b}
+body[data-screen=canasta] .topbar{display:none}
+body[data-screen=canasta] #main{max-width:none;padding:0;width:100%}
+.ca-room.br-room{
+ --deep:#260f1b;--felt:#983047;--ribbon:#592039;--brass:#ffdd9b;--light:#fff4db;--mist:#f4d2cc;--edge:#dbbdb070;
+ --help-bg:#55253b;--help-fg:#fff4de;--help-edge:#ebcab0;
+ background:var(--salon-wall);
+}
+.ca-room .br-art{background-image:url('./art/covers/canasta.webp')}
+.ca-room .br-bar{border-color:#edc39240}
+.ca-room :is(.br-seat,.br-seat-option,.br-mini,.br-switch,.br-market .br-btn){background:#351325;border-color:var(--edge)}
+.ca-room .br-seat.current{border-color:#f6ce8e}
+.ca-room .br-seat.ally{background:#713349}
+.ca-room .br-seat.ally span,.ca-room .br-seat small{color:var(--mist)}
+.ca-room .br-btn:not(.br-gold,.br-light,.br-market .br-btn){background:#572536;border-color:#debca588}
+.ca-room .br-switch .br-btn[aria-pressed=false]{background:none}
+.ca-room .br-switch .br-btn[aria-pressed=true]{color:#482435;background:#fff2de}
+.ca-room .br-light{background:#ffe5d9;color:#381629}
+.ca-room .br-market .br-btn:disabled{color:#eac8c7;border-color:#b3898180}
+.ca-room .br-market .br-btn.br-ready{background:#743640;border-color:#f1ce8e}
+.ca-room .br-commands .br-btn:disabled{background:#442338;color:#d1b3bb;border-color:#775260}
+.ca-room .br-back{background:repeating-linear-gradient(45deg,#fbd48925 0 1px,transparent 1px 5px),#843040}
+.ca-room .br-side.our{background:#ffc8820c}
+.ca-room .br-group{background:#35122375}
+.ca-room .br-group.can-add{background:#713c31;border-color:#ffdc95;box-shadow:0 0 0 1px #ffcf84}
+.ca-room .br-pot b{color:#ffc7c1}
+.ca-room .br-pot{font-size:.77rem;overflow-wrap:anywhere}
+.ca-room .br-held.fresh .br-card{box-shadow:0 0 0 2px #f4a7c7}
+.ca-room .br-market .br-card{flex:none}
+.ca-room .br-guide span{color:#ffeac9}
+.ca-room .br-commands .br-btn{min-height:47px}
+.ca-room .br-switch{gap:4px}
+.ca-room .br-cards,.ca-room .br-actions{overflow-wrap:anywhere}
+.ca-room .br-market .br-btn>span:not(.br-back,.br-card){min-width:0}
+.ca-room .br-guide .br-mini{flex:none}
+@media(max-width:350px){
+  .ca-room .br-pot{font-size:.69rem}
+  .ca-room .br-market .br-btn{padding:3px;gap:4px;font-size:.81rem}
+}
+
+.ca-room.br-room{
+ --salon-wash:#853448;--salon-base:#240e20;--salon-piping:#ffd5b5;--salon-ink:#47152a;
+ --salon-stitch:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2256%22%20height%3D%2256%22%20viewBox%3D%220%200%2056%2056%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff4d5%22%20stroke-width%3D%22.95%22%20opacity%3D%220.055%22%20d%3D%22M28%200C28%2014%2042%2028%2056%2028C42%2028%2028%2042%2028%2056C28%2042%2014%2028%200%2028C14%2028%2028%2014%2028%200Z%20M28%2042C21%2032%2010%2025%2018%2020Q23%2016%2028%2024Q33%2016%2038%2020C46%2025%2035%2032%2028%2042Z%20M0%200L10%200Q8%208%200%2010%20M56%200L46%200Q48%208%2056%2010%20M0%2056L10%2056Q8%2048%200%2046%20M56%2056L46%2056Q48%2048%2056%2046%22%2F%3E%3C%2Fsvg%3E")
+}
+.ca-room.br-room .br-felt{
+ background:var(--salon-weave),radial-gradient(ellipse at 42% 38%,#983a4b,#581b32 93%)
+}
+.ca-room .br-groups>i::before{border-radius:50% 50% 12% 50%}
+.ca-room .br-groups>i::after{border-radius:12% 50% 50% 50%}

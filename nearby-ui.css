@@ -1,0 +1,114 @@
+/* The sheet inherits the game's current palette and reading direction. */
+.nearby-options {
+  display: grid;
+  gap: 10px;
+}
+.nearby-options button {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: 13px;
+  padding: 16px 14px;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  color: var(--ink);
+  text-align: start;
+}
+.nearby-options button > svg:first-child { color: var(--accent) }
+.nearby-options button > span {
+  display: grid;
+  gap: 4px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.nearby-options button span span {
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.nearby-options button:is(:hover,:focus-visible) { border-color: var(--accent) }
+[dir=rtl] .nearby-options button > svg:last-child { transform: scaleX(-1) }
+.nearby-lobby {
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  text-align: center;
+  font: 500 13px/1.35 var(--sans);
+  overflow-wrap: anywhere;
+  padding-block: 4px;
+}
+.nearby-lobby strong {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.nearby-lobby bdi {
+  padding: 3px 7px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  letter-spacing: .12em;
+  font: 700 16px/1.25 monospace;
+}
+.card-room > .nearby-status {
+  flex: none;
+  padding: 6px max(12px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  max-height: 18vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font: 600 13px/1.35 var(--sans);
+  color: var(--paper);
+  background: var(--rail);
+  border-top: 1px solid var(--seam);
+}
+
+
+/* A parked table replaces the launcher hint. The sky and bubble field can
+   resize without buttons floating over the bottom row. */
+.atlas-home.has-live-table .atlas-title {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.atlas-home.has-live-table .atlas-stage {margin-bottom:0}
+.live-tables {order:3;position:relative;display:flex;flex:none;align-self:stretch;gap:12px;
+  padding:4px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.live-tables:empty {display:none}
+.live-table {display:flex;align-items:center;width:min(100%,390px);flex:none;
+  scroll-snap-align:center;overflow:hidden;border-radius:26px;
+  border:1px solid #e8f4ff4a;color:#f7fbff;background:#0f273ced;
+  backdrop-filter:blur(16px);box-shadow:0 3px 12px #04132740}
+.live-table:first-child {margin-inline-start:auto}
+.live-table:last-child {margin-inline-end:auto}
+.live-table button {border:0;min-height:44px;background:transparent;color:inherit;padding:0}
+.live-table button[data-resume] {flex:1;min-width:0;display:flex;align-items:center;
+  gap:12px;padding:9px 10px 9px 17px;text-align:start}
+.live-table i {width:9px;height:9px;background:#67e8b3;border-radius:50%;box-shadow:0 0 0 4px #67e8b31e;flex:none}
+.live-table[data-state=away] i {background:#ffc578;box-shadow:0 0 0 4px #ffc57824}
+.live-table [data-resume] span {display:grid;min-width:0;flex:1;gap:3px}
+.live-table b,.live-table small {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.live-table b {font-weight:655;font-size:15px;line-height:1.16}
+.live-table small {color:#cedeef;font:480 12px/1.26 var(--sans)}
+.live-table strong {display:flex;align-items:center;gap:3px;font-size:13px;font-weight:625;color:#aeebff}
+.live-table[data-state=turn] small {color:#a7f4ce}
+.live-table [data-end-table] {display:grid;place-items:center;flex:none;width:46px;color:#ffd9d9}
+.live-table [data-end-table] svg {box-sizing:content-box;padding:6px;border-radius:50%;background:#ff928519;border:1px solid #ffaaa742}
+.live-table button:focus-visible {outline-offset:-3px;border-radius:22px}
+[dir=rtl] .live-table strong svg {transform:rotate(180deg)}
+.live-confirm {display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.live-confirm button {flex:1 1 124px;min-height:48px;line-height:1.2;padding:8px 12px;border-radius:16px}
+.live-confirm [data-end] {background:#982c39;border:1px solid #e89c98;color:#fff4f4;font-weight:640}
+.live-question {text-wrap:balance;overflow-wrap:anywhere}
+@media (orientation:landscape) and (max-height:520px) {
+  .live-tables {position:absolute;inset:auto 0 max(4px,env(safe-area-inset-bottom)) 0;
+    padding-block:2px;pointer-events:none}
+  .live-table {pointer-events:auto}
+  .live-table button[data-resume]{padding-block:5px}
+  .atlas-home.has-live-table .atlas-stage{margin-bottom:55px}
+}
+@media(max-width:365px){
+  .live-table button[data-resume] {gap:9px;padding-inline:13px 2px}
+  .live-table strong {font-size:12px;max-width:38%;overflow-wrap:anywhere}
+}

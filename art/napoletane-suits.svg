@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="48" viewBox="0 0 192 48" stroke="#38251a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Four hand drawn 48 px emblems in the same order as the Neapolitan deck. -->
+  <defs>
+    <linearGradient id="gold" x2="1" y2="1">
+      <stop stop-color="#fff5a3"/><stop offset=".46" stop-color="#f8c943"/><stop offset="1" stop-color="#d47a0a"/>
+    </linearGradient>
+    <linearGradient id="green" x2="1" y2=".3">
+      <stop stop-color="#60a65e"/><stop offset=".6" stop-color="#147341"/><stop offset="1" stop-color="#0b4129"/>
+    </linearGradient>
+    <path id="ray" d="M24 7.3 28.1 14 19.9 14Z" fill="#613307" stroke="none"/>
+  </defs>
+  <g>
+    <circle cx="24" cy="24" r="20.7" fill="url(#gold)" stroke-width="2.1"/>
+    <circle cx="24" cy="24" r="17.8" fill="#ffdf53" stroke-width="1.1"/>
+    <use href="#ray"/><use href="#ray" transform="rotate(45 24 24)"/>
+    <use href="#ray" transform="rotate(90 24 24)"/><use href="#ray" transform="rotate(135 24 24)"/>
+    <use href="#ray" transform="rotate(180 24 24)"/><use href="#ray" transform="rotate(225 24 24)"/>
+    <use href="#ray" transform="rotate(270 24 24)"/><use href="#ray" transform="rotate(315 24 24)"/>
+    <circle cx="24" cy="24" r="10.6" fill="url(#gold)"/>
+    <path d="M18 21q2.4-2 4.3 0m3.3 0q1.9-2 4.3 0M24.4 22l-1.6 3.2h2.1m-4.1 2.7q3.2 2.4 6.4 0" fill="none" stroke-width="1.4"/>
+  </g>
+  <g transform="translate(48)">
+    <path d="M10 12C-2 5 1 27 15 26M38 12C50 5 47 27 33 26" fill="none" stroke-width="4.3"/>
+    <path d="M10 12C-2 5 1 27 15 26M38 12C50 5 47 27 33 26" fill="none" stroke="#ccd5cb" stroke-width="1.7"/>
+    <path d="M21 27h6v7l5 4H16l5-4Z" fill="url(#gold)"/>
+    <path d="M7.5 8C8 13 12 16 10.5 22 12 33 36 33 37.5 22 36 16 40 13 40.5 8Z" fill="url(#gold)"/>
+    <ellipse cx="24" cy="8" rx="16.5" ry="4.8" fill="#c61d31"/>
+    <path d="M11 18q3-5 6 0 3-5 7 0 4-5 7 0 3-5 6 0l.5 4C36 33 12 33 10.5 22Z" fill="url(#green)"/>
+    <path d="M17 18q-1 6 3 10m11-10q1 6-3 10m-4-10v11" fill="none" stroke-width="1.2"/>
+    <path d="M19 30q5 2 10 0v3q-5 2-10 0ZM15 38h18l3 5H12Z" fill="#c61d31"/>
+  </g>
+  <g transform="translate(96)">
+    <path d="M10 30 35 5 45 3 43 13 18 38Z" fill="#285ab7" stroke-width="2"/>
+    <path d="M14 31 37 8 42 6 16 33Z" fill="#a5e1fc" stroke="none"/>
+    <path d="m6 37 8-8 5 5-8 8Z" fill="#b62730"/>
+    <circle cx="7.5" cy="40" r="4.5" fill="url(#gold)"/>
+    <path d="M6 22q3-3 5 1l14 14q4 2 1 5t-5-1L7 27q-4-2-1-5Z" fill="url(#gold)"/>
+    <circle cx="16" cy="32" r="4.1" fill="#fadb59"/>
+    <path d="m23 19 6-1-1 6 6-1" fill="none" stroke="#b3252a" stroke-width="3"/>
+  </g>
+  <g transform="translate(144)">
+    <path d="M4.6 39C13 30 16 25 21 15S35-1 42 6c8 8-2 18-12 22S18 35 10 43q-6 3-5.4-4Z" fill="url(#green)" stroke-width="2.1"/>
+    <path d="M15 31l4-8 2 1 2-7 2 1 4-7 1 3 8-6-4 9 2 1-8 3 1 2-7 3 .3 2Z" fill="url(#gold)" stroke-width="1.1"/>
+    <path d="m13 26 9 7-4 4-8-7Z" fill="#db2634"/>
+    <path d="M19 35q4-6 11-2l-3 2 3 4q-5-3-11-2ZM12 29q4-6-2-12l-1 4-5-1q7 3 6 10Z" fill="#bd1e30" stroke-width="1.4"/>
+    <path d="m7 37 5 4" stroke="#ffd442" stroke-width="2.4"/>
+  </g>
+</svg>

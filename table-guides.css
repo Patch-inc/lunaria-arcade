@@ -1,0 +1,74 @@
+/* Interactive examples live only in the rules dialog. */
+#sheet:has(.tg-guide){width:min(510px,calc(100% - 24px))}
+#sheet:has(.tg-guide) #sheet-content{padding:clamp(13px,4vw,22px)}
+#sheet .tg-guide{container-type:inline-size;overflow-wrap:anywhere;line-height:1.45;--tg-gold:#ffdf92;--tg-soft:#c3e9e3}
+#sheet .tg-guide h2{color:var(--ink);font-size:clamp(1.42rem,6.6vw,1.9rem);line-height:1.1;letter-spacing:-.025em;margin:4px 0 15px}
+#sheet .tg-guide h3{display:flex;align-items:center;gap:9px;font-size:1.02rem;line-height:1.18;color:var(--ink);margin:22px 0 10px}
+#sheet .tg-guide h2+h3{margin-top:0}
+.tg-guide h3 span{flex:none;color:#153932;background:#aee3d6;border-radius:50%;font-weight:750;width:26px;height:26px;font-size:.86rem;display:grid;place-items:center}
+#sheet .tg-guide p{color:var(--ink);font-size:.94rem;line-height:1.46;margin:8px 0 12px}
+.tg-felt{--card-size:clamp(33px,15cqi,64px);background:radial-gradient(ellipse at 42% 0,#257367,#134c48 70%,#113d3d);border-radius:19px;border:1px solid #67968e6e;padding:13px 10px;color:#fcf9eb;box-shadow:inset 0 1px 3px #153d3f57;margin-block:12px}
+.tg-guide .tg-row,.tg-score,.tg-options,.tg-groups,.tg-eight{display:flex;align-items:center;justify-content:center;gap:clamp(3px,2.1cqi,11px);font-size:1rem;font-weight:650;font-variant-numeric:tabular-nums}
+.tg-row{padding-block:3px}
+.tg-caption{text-align:center;font-size:.88rem;font-weight:680;line-height:1.35;color:#fff4d8;margin:6px 0}
+#sheet .tg-guide button{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:.85rem;font-weight:680;letter-spacing:0;border-radius:14px;min-height:44px;background:#082a2c91;border:1px solid #bee2d643;color:#f8fffd;padding:6px 8px;line-height:1.15;box-shadow:none;overflow-wrap:anywhere;white-space:normal;transition:background .16s ease,color .16s ease}
+#sheet .tg-guide button[aria-pressed=true]{color:#122e2b;background:var(--tg-gold);border-color:#f8cc68}
+#sheet .tg-guide button:active{transform:scale(.97)}
+#sheet .tg-guide button:focus-visible{outline:2px solid #dc8aff;outline-offset:3px}
+#sheet .tg-guide .tg-options button{flex:1;flex-wrap:wrap;padding:6px 4px;min-width:0}
+#sheet .tg-guide .tg-scene button{display:flex;margin:9px auto 0;color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid var(--line);border-radius:24px;padding:8px 17px;gap:8px}
+.tg-palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}
+#sheet .tg-palette button{flex-direction:column;font-size:.8rem;border-radius:13px;padding-block:9px}
+.tg-palette button span:last-child{max-width:100%}
+.tg-score{padding:13px 0 0;gap:11px;font-size:1.12rem}
+.tg-ball{width:clamp(26px,11cqi,38px);aspect-ratio:1;border-radius:50%;background:radial-gradient(at 34% 20%,#fff9,transparent 32%),radial-gradient(at 44% 34%,transparent 42%,#04152973 86%),var(--felt-ball);box-shadow:inset 0 0 0 1px #fff3,0 3px 4px #071c1f77;display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:750;text-shadow:0 1px 3px #000b;flex-shrink:0}
+.tg-eight{flex-wrap:wrap;justify-content:space-evenly}
+.tg-groups{font-size:.87rem}
+.tg-groups:last-of-type .tg-ball{background:linear-gradient(#fff 20%,transparent 20% 80%,#fff 80%),var(--felt-ball)}
+.tg-pool,.tg-spin{width:100%;display:block}
+.tg-spin-felt{padding:6px 0}
+.tg-scene.tg-show .tg-sight{opacity:0}
+.tg-show :is(.tg-cue,.tg-cue-short,.tg-pot,.tg-one){animation:tg-travel 1.7s both}
+.tg-show .tg-cue{--travel:translate(141.68px,-42.5px);animation-duration:.78s}
+.tg-show .tg-cue-short{--travel:translate(85.68px,-25.7px);animation-duration:.53s}
+.tg-show .tg-one{--travel:translate(40.68px,-12.2px);animation-delay:.53s;animation-duration:.25s;animation-timing-function:linear}
+.tg-show .tg-pot{animation:tg-pot .84s .78s ease-out both}
+@keyframes tg-travel{from{transform:translate(0,0)}to{transform:var(--travel)}}
+@keyframes tg-pot{0%{transform:translate(0,0)}84%{opacity:1}100%{transform:translate(103px,-30.9px) scale(.5);opacity:0}}
+#sheet .tg-guide .du-card{position:relative;display:block;margin:0;padding:0;width:var(--card-size);height:auto;aspect-ratio:128/208;border-radius:5px;box-shadow:0 3px 5px #051f2652;flex:0 0 auto;transform:none}
+.tg-guide .du-card>i{font-size:clamp(9px,3.8cqi,13px)}
+.tg-guide .tg-tile{display:grid;gap:5px;justify-items:center;line-height:1.3}
+.tg-tile b{font-size:.91rem;color:var(--tg-gold)}
+.tg-split{display:block;width:1px;height:54px;background:#b8e4d169;margin:0 8px}
+.tg-practice .tg-row{margin-block:10px}
+.tg-practice .tg-options{margin-top:12px}
+.tg-practice .tg-row .tg-tile:nth-last-child(3){animation:tg-deal .32s ease-out both}
+.tg-wild{display:grid;grid-template-columns:1fr 1fr;--card-size:clamp(32px,11cqi,48px)}
+.tg-wild .tg-row{font-size:.97rem;gap:4px}
+.tg-wild .tg-row+.tg-row{border-inline-start:1px solid #b8e4d14d}
+.tg-capture{margin-top:13px}
+.tg-capture .tg-row{min-height:calc(var(--card-size) * 1.65 + 14px)}
+.tg-dim{opacity:.55}
+.tg-pick,.tg-show .tg-winner .du-card{outline:2px solid var(--tg-gold);outline-offset:1px;border-radius:6px}
+.tg-pick{animation:tg-deal .38s ease-out both}
+@keyframes tg-deal{from{transform:translateY(-8px);opacity:.2}to{transform:translateY(0);opacity:1}}
+.tg-scale{display:grid;gap:5px;grid-template-columns:repeat(4,1fr);font-size:.8rem;font-weight:600;text-align:center}
+.tg-scale span{border:1px solid var(--line);padding:7px 3px;border-radius:10px}
+.tg-trick{--card-size:clamp(60px,22cqi,80px)}
+.tg-trick .tg-row{gap:20px}
+.tg-sign{color:var(--tg-gold);font-size:1.5rem}
+.tg-show .tg-trick .tg-winner{animation:tg-reply 1.75s both}
+.tg-show .tg-trick .tg-tile:first-child{animation:tg-deal .43s both}
+.tg-show .tg-trick :is(.tg-caption,.tg-sign){animation:tg-deal .35s 1.22s both}
+@keyframes tg-reply{0%,32%{transform:translateX(12px);opacity:0}55%{transform:translateX(0);opacity:1}72%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.tg-rank{--card-size:clamp(29px,13cqi,54px)}
+.tg-rank .tg-row{gap:1.5cqi}
+@container(max-width:310px){
+  .tg-wild{grid-template-columns:1fr;--card-size:38px}
+  .tg-wild .tg-row{gap:10px}
+  .tg-wild .tg-row+.tg-row{border:0;border-top:1px solid #b8e4d14d;padding-top:10px;margin-top:8px}
+  .tg-scale{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  #sheet .tg-guide *,#sheet .tg-guide .tg-show *{animation-duration:1ms!important;animation-delay:0ms!important;transition:none!important}
+}
