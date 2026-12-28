@@ -14,11 +14,13 @@ Ho creato Lunaria Arcade con l’aiuto dell’intelligenza artificiale, usando *
 
 ## La prima partita
 
-Trascina il nido d’ape per portare al centro il gioco che ti interessa. Per cambiare lo zoom usa due dita. Con la tastiera puoi usare le frecce, **+**, **−** e **Home**. Tocca la bandiera per cambiare lingua. I dizionari di Wordle e i mazzi di Taboo sono disponibili in italiano e inglese.
+Trascina il nido d’ape per portare al centro il gioco che ti interessa. Per cambiare lo zoom usa due dita. Con la tastiera puoi usare le frecce, **+**, **−** e **Home**. Le schermate della guida sono in inglese. Tocca la bandiera in alto per scegliere la lingua del gioco. I dizionari di Wordle e i mazzi di Taboo sono disponibili in italiano e inglese.
 
 **Prova Backgammon con un amico.** Nella versione 1.21.1 scegli il colore del Giocatore 1 e tocca **In due sullo stesso telefono**. Chi tira il dado più alto inizia usando entrambi i dadi. Il tavoliere rimane fermo e il riquadro dorato con la freccia indica a chi tocca. Se hai una pedina sulla barra centrale, tocca la barra e scegli una delle punte evidenziate per rientrare.
 
 Per fare una pausa tocca il logo di Lunaria. Riapri Backgammon per riprendere la partita oppure entra in **Come si gioca** per provare le mosse nella guida illustrata. Per giocare in due così basta un telefono, anche in modalità aereo.
+
+[Scarica la guida di Backgammon in inglese](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.21.1/Lunaria-Arcade-1.21.1-preview.html). Le sei schermate illustrano il lancio iniziale, le mosse e il punteggio. Nella stessa release trovi anche [la guida in italiano](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.21.1/Lunaria-Arcade-1.21.1-anteprima.html).
 
 ## Quale versione scegliere
 

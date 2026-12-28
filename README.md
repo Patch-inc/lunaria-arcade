@@ -14,11 +14,13 @@ I built Lunaria Arcade with AI assistance from **ChatGPT and OpenAI Codex**. I w
 
 ## Play your first game
 
-Drag the honeycomb to bring a game into the center. Pinch to zoom, or use the arrow keys, **+**, **−** and **Home**. Tap the flag to switch languages. Wordle dictionaries and Taboo decks are available in Italian and English.
+Drag the honeycomb to bring a game into the center. Pinch to zoom, or use the arrow keys, **+**, **−** and **Home**. To match the screenshots, tap the flag in the top bar and select **English**. Wordle dictionaries and Taboo decks are available in Italian and English.
 
 **Try Backgammon with a friend.** In version 1.21.1, choose Player 1’s color and tap **Two on one phone**. The higher opening roll goes first and uses both dice. The board stays still. A gold frame and arrow show whose turn it is. If a checker gets hit, tap the center bar and choose a highlighted point to re-enter.
 
 Tap the Lunaria logo for a break. Open Backgammon again to resume, or use **How to play** to try moves in the illustrated guide. This mode works offline.
+
+[Download the six-screen Backgammon walkthrough in English](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.21.1/Lunaria-Arcade-1.21.1-preview.html). Open it in a browser to follow the opening roll, see which moves are available and learn how a gammon is scored.
 
 ## Choose an edition
 
