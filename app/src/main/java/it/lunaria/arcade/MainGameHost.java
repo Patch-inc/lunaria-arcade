@@ -35,6 +35,21 @@ public class MainGameHost extends Activity {
     private CardLanServer cardRooms;
     private NearbyBridge nearby;
     private boolean wifiActive, nearbyActive;
+    private java.util.Locale gameLanguage;
+
+    // Apply the language chosen in Lunaria to our own dialogs without
+    // changing Android's locale or restarting a running table.
+    static android.content.Context dialogContext(Activity owner) {
+        if (!(owner instanceof MainGameHost)) return owner;
+        java.util.Locale language = ((MainGameHost) owner).gameLanguage;
+        if (language == null) return owner;
+        android.content.res.Configuration config = new android.content.res.Configuration();
+        config.setLocale(language);
+        android.view.ContextThemeWrapper themed =
+                new android.view.ContextThemeWrapper(owner, R.style.ArcadeTheme);
+        themed.applyOverrideConfiguration(config);
+        return themed;
+    }
 
     private void updateWakeLock() {
         if (wifiActive || nearbyActive) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -146,6 +161,12 @@ public class MainGameHost extends Activity {
                         if (mainFrame && view.hasWindowFocus() && view.isShown()) {
                             haptic(view, message.getData());
                         }
+                    });
+            WebViewCompat.addWebMessageListener(web, "LunariaLanguage",
+                    Collections.singleton(GameAssets.ORIGIN), (view, message, origin, mainFrame, reply) -> {
+                        String code = message.getData();
+                        if (mainFrame && code != null && code.matches("[a-z]{2}"))
+                            gameLanguage = java.util.Locale.forLanguageTag(code);
                     });
             WebViewCompat.addWebMessageListener(web, "LunariaBars",
                     Collections.singleton(GameAssets.ORIGIN), (view, message, origin, mainFrame, reply) -> {
@@ -269,6 +290,7 @@ public class MainGameHost extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        if (nearby != null) nearby.onResume();
     }
 
     @Override
@@ -283,6 +305,7 @@ public class MainGameHost extends Activity {
             nearby.destroy();
             if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
                 WebViewCompat.removeWebMessageListener(web, "LunariaNearby");
+                WebViewCompat.removeWebMessageListener(web, "LunariaLanguage");
                 WebViewCompat.removeWebMessageListener(web, "LunariaBars");
                 WebViewCompat.removeWebMessageListener(web, "LunariaHaptics");
             }

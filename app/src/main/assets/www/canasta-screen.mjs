@@ -75,7 +75,7 @@ export function canastaScreen(){
     const rows=view.seats.map((p,i)=>{
       const label=`<span>${safe(p.name)}${p.bot?' · '+safe(c('bot')):p.online?'':' · '+safe(c('gone'))}</span>`;
       const partner=i!==self && i%2===self%2;
-      const badge=`<small>${safe(i===self?c('me'):partner?t('brPartner'):c('opponents'))}</small>`;
+      const badge=`<small>${safe(i===self?c('me'):partner?t('brPartner'):t('opponent'))}</small>`;
       return `<button type="button" class="br-seat-option" data-partner="${safe(p.id)}" aria-pressed="${partner}" ${disabled(!choose||!i)}>${label}${badge}</button>`;
     }).join('');
     let invitationBox='';
@@ -101,7 +101,7 @@ export function canastaScreen(){
       return `<div aria-label="${safe(name(id))}" data-seat="${i}" class="br-seat ${id===b.turn?'current':''} ${team?'ally':''}">
         <i class="seat-avatar" aria-hidden="true" style="--avatar-x:${(seat.avatar||0)%4*100/3}%;--avatar-y:${Math.floor((seat.avatar||0)/4)*100/3}%"></i>
         <span>${team?'✦ ':''}${safe(short)}</span>${closedHand(b.counts[i])}
-        <small>${safe(seat.left?c('bot'):!seat.online?c('gone'):team?t('brPartner'):c('opponents'))}</small></div>`;
+        <small>${safe(seat.left?c('bot'):!seat.online?c('gone'):team?t('brPartner'):t('opponent'))}</small></div>`;
     }).join('')}</div>`;
   }
   function side(b,team,targets){

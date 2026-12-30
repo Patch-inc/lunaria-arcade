@@ -20,8 +20,9 @@ final class NearbyDialogs {
 
     void scan(Consumer<String> select, Runnable cancel) {
         hidePicker();
-        rows = new ArrayAdapter<>(activity, android.R.layout.simple_list_item_1);
-        prompt = new AlertDialog.Builder(activity)
+        android.content.Context context = MainGameHost.dialogContext(activity);
+        rows = new ArrayAdapter<>(context, android.R.layout.simple_list_item_1);
+        prompt = new AlertDialog.Builder(context)
                 .setTitle(R.string.nearby_scan)
                 .setAdapter(rows, (dialog, index) -> {
                     if (index >= 0 && index < rooms.size()) {
@@ -37,14 +38,15 @@ final class NearbyDialogs {
         if (room == null) rooms.remove(endpoint);
         else rooms.put(endpoint, room);
         rows.clear();
-        for (String id : rooms.values()) rows.add(activity.getString(R.string.nearby_table, NearbyRoom.code(id)));
+        for (String id : rooms.values()) rows.add(rows.getContext().getString(R.string.nearby_table, NearbyRoom.code(id)));
         prompt.setTitle(rows.isEmpty() ? R.string.nearby_scan : R.string.nearby_pick);
     }
 
     void waitForHost(String room, Runnable cancel) {
         hidePicker();
-        prompt = new AlertDialog.Builder(activity)
-                .setMessage(activity.getString(R.string.nearby_wait, NearbyRoom.code(room)))
+        android.content.Context context = MainGameHost.dialogContext(activity);
+        prompt = new AlertDialog.Builder(context)
+                .setMessage(context.getString(R.string.nearby_wait, NearbyRoom.code(room)))
                 .setNegativeButton(android.R.string.cancel, (d, w) -> cancel.run())
                 .setOnCancelListener(d -> cancel.run()).show();
     }
@@ -57,9 +59,10 @@ final class NearbyDialogs {
     }
 
     void confirm(String room, String digits, Consumer<Boolean> decide) {
-        comparison = new AlertDialog.Builder(activity)
-                .setTitle(activity.getString(R.string.nearby_table, NearbyRoom.code(room)))
-                .setMessage(activity.getString(R.string.nearby_match, digits))
+        android.content.Context context = MainGameHost.dialogContext(activity);
+        comparison = new AlertDialog.Builder(context)
+                .setTitle(context.getString(R.string.nearby_table, NearbyRoom.code(room)))
+                .setMessage(context.getString(R.string.nearby_match, digits))
                 .setPositiveButton(R.string.nearby_yes, (d, w) -> decide.accept(true))
                 .setNegativeButton(R.string.nearby_no, (d, w) -> decide.accept(false))
                 .setOnCancelListener(d -> decide.accept(false)).show();

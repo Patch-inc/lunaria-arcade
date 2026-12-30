@@ -1,0 +1,9 @@
+<resources>
+    <string name="nearby_scan">Nearby · 테이블 검색 중…</string>
+    <string name="nearby_pick">근처 테이블 선택</string>
+    <string name="nearby_table">테이블 %1$s</string>
+    <string name="nearby_match">두 기기에 표시된 코드를 비교하세요. 두 코드가 일치할 때만 연결을 수락하세요.\n\n%1$s</string>
+    <string name="nearby_yes">코드 일치</string>
+    <string name="nearby_no">거절</string>
+    <string name="nearby_wait">Nearby · %1$s에 연결 중…</string>
+</resources>

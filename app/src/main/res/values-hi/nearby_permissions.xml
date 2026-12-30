@@ -1,0 +1,12 @@
+<resources>
+    <string name="nearby_access_title">आस-पास के लोगों के साथ खेलें</string>
+    <string name="nearby_access_settings">सेटिंग खोलें</string>
+    <string name="nearby_access_continue">जारी रखें</string>
+    <string name="nearby_access_try">फिर भी कोशिश करें</string>
+    <string name="nearby_access_legacy">Android के इस वर्शन में आस-पास के डिवाइस खोजने के लिए जगह की जानकारी ऐक्सेस करने की अनुमति ज़रूरी है। Lunaria ब्लूटूथ और वाई-फ़ाई से खिलाड़ियों को जोड़ता है और आपकी जगह का पता नहीं लगाता।</string>
+    <string name="nearby_access_precise">Android 12 में आस-पास के डिवाइस का ऐक्सेस दें और जगह की जानकारी माँगे जाने पर सटीक जगह चुनें। डिवाइस खोजने के लिए दोनों अनुमतियाँ चाहिए। Lunaria आपकी जगह का पता नहीं लगाता।</string>
+    <string name="nearby_access_denied">ऐप की सेटिंग में माँगी गई अनुमतियाँ दें और फिर से कोशिश करें। इनके बिना भी वाई-फ़ाई के न्योते काम करते हैं।</string>
+    <string name="nearby_access_services">आस-पास के लोगों के साथ खेलने के लिए Google Play सेवाएँ ज़रूरी हैं। देखें कि वे इंस्टॉल, चालू और अपडेट हैं। आप वाई-फ़ाई का न्योता भी इस्तेमाल कर सकते हैं।</string>
+    <string name="nearby_access_location">Android के इस वर्शन में आस-पास के डिवाइस खोजने के लिए सेटिंग में जगह की जानकारी चालू करें और फिर से कोशिश करें।</string>
+    <string name="nearby_access_radios">ब्लूटूथ और वाई-फ़ाई चालू करें और फिर से कोशिश करें। नेटवर्क से जुड़ने या हॉटस्पॉट बनाने की ज़रूरत नहीं है।</string>
+</resources>

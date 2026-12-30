@@ -1,0 +1,9 @@
+<resources>
+    <string name="nearby_scan">Nearby · Hledám stoly…</string>
+    <string name="nearby_pick">Vyber stůl v okolí</string>
+    <string name="nearby_table">Stůl %1$s</string>
+    <string name="nearby_match">Porovnej kódy na obou zařízeních. Připojení přijmi jen tehdy, když se shodují.\n\n%1$s</string>
+    <string name="nearby_yes">Kódy se shodují</string>
+    <string name="nearby_no">Odmítnout</string>
+    <string name="nearby_wait">Nearby · Připojuji se ke stolu %1$s…</string>
+</resources>

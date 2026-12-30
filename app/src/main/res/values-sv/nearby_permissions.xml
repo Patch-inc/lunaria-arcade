@@ -1,0 +1,12 @@
+<resources>
+    <string name="nearby_access_title">Spel i närheten</string>
+    <string name="nearby_access_settings">Öppna inställningar</string>
+    <string name="nearby_access_continue">Fortsätt</string>
+    <string name="nearby_access_try">Försök ändå</string>
+    <string name="nearby_access_legacy">Den här Android-versionen kräver platsbehörighet för att hitta enheter i närheten. Lunaria kopplar ihop spelarna via Bluetooth och wifi utan att fastställa din plats.</string>
+    <string name="nearby_access_precise">På Android 12 behöver du tillåta enheter i närheten och välja exakt plats när du får frågan. Android kräver båda för att hitta enheter. Lunaria fastställer inte din plats.</string>
+    <string name="nearby_access_denied">Ge de behörigheter som efterfrågas i appinställningarna och försök igen. Inbjudningar via wifi fungerar även utan dem.</string>
+    <string name="nearby_access_services">Spel i närheten kräver Google Play-tjänster. Kontrollera att de är installerade, aktiverade och uppdaterade. Du kan också använda en inbjudan via wifi.</string>
+    <string name="nearby_access_location">På den här Android-versionen måste du aktivera plats i inställningarna för att hitta enheter i närheten. Försök sedan igen.</string>
+    <string name="nearby_access_radios">Aktivera Bluetooth och wifi och försök igen. Du behöver inte ansluta till ett nätverk eller skapa en surfzon.</string>
+</resources>

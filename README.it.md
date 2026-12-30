@@ -1,10 +1,10 @@
 # Lunaria Arcade
 
-[English](README.md) · **Italiano** · Versione 1.21.1 · Android e web
+[English](README.md) · **Italiano** · Versione 1.22.0 · Android e web
 
 Ho creato Lunaria Arcade con l’aiuto dell’intelligenza artificiale, usando **ChatGPT e OpenAI Codex**. Volevo poter fare un Sudoku da solo, passare il telefono a un amico per una partita a Backgammon o riunire più persone per giocare a carte. Ho raccolto **28 giochi** in una sola schermata, con guide illustrate e un’interfaccia in **18 lingue**.
 
-[**Gioca online**](https://patch-inc.github.io/lunaria-arcade/) · [Scarica HTML](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.21.1/Lunaria-Arcade-1.21.1-offline.html) · [APK Android di prova](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.21.1/Lunaria-Arcade-1.21.1-prova.apk) · [Note e checksum](https://github.com/Patch-inc/lunaria-arcade/releases/tag/v1.21.1)
+[**Gioca online**](https://patch-inc.github.io/lunaria-arcade/) · [Scarica HTML](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.22.0/Lunaria-Arcade-1.22.0-offline.html) · [APK Android di prova](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.22.0/Lunaria-Arcade-1.22.0-prova.apk) · [Note e checksum](https://github.com/Patch-inc/lunaria-arcade/releases/tag/v1.22.0)
 
 <p align="center">
   <img src="screenshots/games.png" width="31%" alt="Sala giochi">
@@ -12,15 +12,32 @@ Ho creato Lunaria Arcade con l’aiuto dell’intelligenza artificiale, usando *
   <img src="screenshots/sudoku.png" width="31%" alt="Sudoku">
 </p>
 
+## Novità della 1.22.0
+
+**Nearby su Android.** Ho corretto un problema con il permesso Wi-Fi che su Android 16 poteva bloccare **Crea sala** anche dopo aver concesso tutte le autorizzazioni richieste. Aggiorna entrambi i telefoni prima di riprovare. Se l’avvio fallisce per un problema temporaneo, Lunaria riprova una volta e ti indica cosa controllare se il collegamento continua a non riuscire.
+
+**18 lingue offline.** Ho rivisto nomi dei giochi, punteggi, istruzioni e messaggi di risultato, comprese le guide illustrate. Ogni giocatore può scegliere la propria lingua. Le finestre di collegamento di Lunaria usano la lingua scelta nell’app. Le richieste di autorizzazione di Android seguono la lingua del sistema.
+
+[Scarica la guida in italiano](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.22.0/Lunaria-Arcade-1.22.0-anteprima.html) oppure [la versione inglese](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.22.0/Lunaria-Arcade-1.22.0-preview.html) e aprila nel browser. Per provare Nearby serve l’APK Android.
+
+<details>
+<summary>Quattro in fila in sette mosse nella prova Nearby su Android 16</summary>
+
+<img src="screenshots/nearby.png" width="300" alt="Quattro in fila in sette mosse nella prova Nearby su Android 16">
+
+Il risultato sul primo dei due emulatori Android. Google Play Services ha usato Wi-Fi Direct, con i dati mobili spenti e senza una rete Wi-Fi condivisa.
+
+</details>
+
 ## La prima partita
 
 Trascina il nido d’ape per portare al centro il gioco che ti interessa. Per cambiare lo zoom usa due dita. Con la tastiera puoi usare le frecce, **+**, **−** e **Home**. Le schermate della guida sono in inglese. Tocca la bandiera in alto per scegliere la lingua del gioco. I dizionari di Wordle e i mazzi di Taboo sono disponibili in italiano e inglese.
 
-**Prova Backgammon con un amico.** Nella versione 1.21.1 scegli il colore del Giocatore 1 e tocca **In due sullo stesso telefono**. Chi tira il dado più alto inizia usando entrambi i dadi. Il tavoliere rimane fermo e il riquadro dorato con la freccia indica a chi tocca. Se hai una pedina sulla barra centrale, tocca la barra e scegli una delle punte evidenziate per rientrare.
+**Prova Backgammon con un amico.** Scegli il colore del Giocatore 1 e tocca **In due sullo stesso telefono**. Chi tira il dado più alto inizia usando entrambi i dadi. Il tavoliere rimane fermo e il riquadro dorato con la freccia indica a chi tocca. Se hai una pedina sulla barra centrale, tocca la barra e scegli una delle punte evidenziate per rientrare.
 
 Per fare una pausa tocca il logo di Lunaria. Riapri Backgammon per riprendere la partita oppure entra in **Come si gioca** per provare le mosse nella guida illustrata. Per giocare in due così basta un telefono, anche in modalità aereo.
 
-[Scarica la guida di Backgammon in inglese](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.21.1/Lunaria-Arcade-1.21.1-preview.html). Le sei schermate illustrano il lancio iniziale, le mosse e il punteggio. Nella stessa release trovi anche [la guida in italiano](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.21.1/Lunaria-Arcade-1.21.1-anteprima.html).
+La [guida di Backgammon della versione 1.21.1](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.21.1/Lunaria-Arcade-1.21.1-preview.html), in inglese, illustra il lancio iniziale, le mosse e il punteggio del gammon. Alcuni pulsanti hanno cambiato nome da allora.
 
 ## Quale versione scegliere
 
@@ -30,7 +47,7 @@ Per fare una pausa tocca il logo di Lunaria. Riapri Backgammon per riprendere la
 | Su un telefono o tablet Android | Usa l’APK di prova su Android 9 o successivo con Android System WebView aggiornato. Puoi anche ospitare un tavolo Wi-Fi o collegarti tramite Nearby. |
 | Su più dispositivi collegati alla stessa rete locale | Ospita la partita dall’app Android o dal server Python descritto più avanti. Gli amici possono aprire l’invito nel browser, anche su iPhone. |
 
-L’APK fornito è una **versione di prova** (`it.lunaria.arcade.debug`, versione `1.21.1-debug`, codice 34). Per aggiornare un’installazione esistente servono lo stesso identificativo e la stessa firma. Una compilazione sul tuo computer può avere una firma diversa. I salvataggi rimangono nell’app o nel browser che li ha creati. Per ritrovarli sul web usa lo stesso browser e lo stesso indirizzo.
+L’APK fornito è una **versione di prova** (`it.lunaria.arcade.debug`, versione `1.22.0-debug`, codice 35). Se hai installato la 1.21.1 di prova, apri il nuovo APK e scegli **Aggiorna** per conservare i salvataggi. Se Android propone un’installazione separata, controlla prima l’edizione e la firma. Una compilazione sul tuo computer può avere una firma diversa. Per ritrovare i salvataggi sul web usa lo stesso browser e lo stesso indirizzo.
 
 ## Tutti i 28 giochi
 
@@ -54,9 +71,21 @@ Le fiches e i punti sono virtuali. Cards Against Humanity contiene materiale esp
 
 **Sala amici.** Tocca l’icona delle due persone nella schermata iniziale e scrivi il tuo nome. La sala supporta **23 giochi** e accoglie fino a **otto persone**. I tavoli proposti dipendono dal numero di partecipanti. In Biliardo si usano due dispositivi. In Taboo il secondo schermo è riservato all’arbitro.
 
-1. Su una rete locale fidata scegli **Wi-Fi**. Chi ospita tocca **Crea sala** e condivide l’invito con i partecipanti. Gli amici aprono il link nel browser o lo incollano nell’app. Per ospitare la sala serve l’app Android o il server locale, anche se hai già aperto l’HTML dal disco.
-2. Se tutti avete l’app Android, potete scegliere **Nearby**. Attivate Bluetooth e Wi-Fi, controllate che Google Play Services sia disponibile e concedete i permessi richiesti per i dispositivi vicini. Confrontate i codici di abbinamento prima di accettare. Durante la partita potete fare a meno di Internet e del router.
-3. Chi ospita tocca **Scegli un gioco**. Per passare a un altro tavolo torna alla schermata iniziale e usa **Cambia gioco**. La conferma termina la partita per tutti e tiene unito il gruppo.
+### Nearby su due telefoni Android
+
+1. Installa l’**APK 1.22.0** su entrambi i telefoni e controlla che Google Play Services sia disponibile. Attiva Bluetooth e Wi-Fi e consenti a Lunaria di accedere ai dispositivi nelle vicinanze. Si può giocare senza router, hotspot o dati mobili.
+2. Apri **Sala amici → Nearby** su entrambi i telefoni. Chi ospita tocca **Crea sala**. L’altra persona sceglie **Cerca partite vicine** e seleziona la sigla di sei caratteri che compare sul primo telefono.
+3. A questo punto compare un codice numerico diverso dalla sigla della sala. Confrontalo sui due schermi e conferma solo se i numeri coincidono. Quando la sala indica **2 / 8**, chi ospita tocca **Scegli un gioco**.
+
+Se la creazione o la ricerca si interrompe, leggi il messaggio in alto. Distingue fra autorizzazioni mancanti, Wi-Fi o Bluetooth disattivati, impostazioni di posizione e problemi con Google Play Services. Il permesso Wi-Fi corretto nella 1.22.0 è incluso nell’APK e non richiede un interruttore separato.
+
+### Wi-Fi su una rete condivisa
+
+Su una rete locale fidata scegli **Wi-Fi**. Chi ospita tocca **Crea sala** dall’app Android o dal server locale e condivide l’invito. Gli amici aprono il link nel browser o lo incollano nell’app. Il solo file HTML aperto dal disco non consente di ospitare la sala.
+
+### Cambiare gioco insieme
+
+Con entrambi i collegamenti, chi ospita può tornare alla schermata iniziale, aprire la sala e toccare **Cambia gioco**. La conferma termina la partita per tutti e tiene unito il gruppo.
 
 Lascia aperta la scheda o l’app che ospita la partita. Se il processo si chiude, la sala termina. Una rete ospiti che isola i dispositivi può impedire il collegamento Wi-Fi. Per passare da Wi-Fi a Nearby occorre una nuova sala. Nella [guida al multiplayer](MULTIPLAYER.md) trovi anche gli inviti diretti, i permessi e le istruzioni per ricollegarti.
 
@@ -102,7 +131,9 @@ Con Node.js 22 o successivo puoi eseguire i [test](tests/) dalla cartella princi
 node --test tests/*.test.mjs
 ```
 
-La versione 1.21.1 ha superato tutti i 408 test automatici. Il [resoconto delle verifiche](VERIFICHE.md) distingue i controlli nel browser, le prove sull’emulatore Android e le simulazioni Nearby. Rimangono da provare i collegamenti radio reali con [due, quattro e otto telefoni](COLLAUDO-NEARBY.md).
+Il [resoconto della 1.22.0](VERIFICHE.md) riporta **412 test Node.js superati** e una compilazione Android riuscita con 0 errori e 13 avvisi di Lint. Due emulatori Android 16 hanno completato una partita a Quattro in fila in sette mosse tramite Wi-Fi Direct, con dati mobili spenti e senza una rete Wi-Fi condivisa. Entrambi hanno poi aperto Backgammon nella stessa sala senza ricollegarsi.
+
+Le simulazioni hanno coperto gruppi di due, quattro e otto persone. Portata, latenza e stabilità nelle partite lunghe richiedono ancora [prove su telefoni fisici](COLLAUDO-NEARBY.md). I controlli di impaginazione nelle 18 lingue hanno riguardato lo spazio occupato dai testi nei menu, nelle guide e negli avvisi di connessione. Per valutare la naturalezza di ogni frase serve una revisione madrelingua.
 
 ## Come ho usato l’intelligenza artificiale
 

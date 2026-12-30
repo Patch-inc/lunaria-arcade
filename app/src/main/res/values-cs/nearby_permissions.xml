@@ -1,0 +1,12 @@
+<resources>
+    <string name="nearby_access_title">Hry v okolí</string>
+    <string name="nearby_access_settings">Otevřít nastavení</string>
+    <string name="nearby_access_continue">Pokračovat</string>
+    <string name="nearby_access_try">Přesto zkusit</string>
+    <string name="nearby_access_legacy">Tato verze Androidu vyžaduje k vyhledávání zařízení v okolí oprávnění k poloze. Lunaria propojuje hráče přes Bluetooth a Wi-Fi a nezjišťuje tvoji polohu.</string>
+    <string name="nearby_access_precise">V Androidu 12 povol přístup k zařízením v okolí a při žádosti o přístup k poloze zvol přesnou polohu. Android potřebuje pro vyhledávání obě oprávnění. Lunaria tvoji polohu nezjišťuje.</string>
+    <string name="nearby_access_denied">Uděl požadovaná oprávnění v nastavení aplikace a zkus to znovu. Pozvánky přes Wi-Fi fungují i bez těchto oprávnění.</string>
+    <string name="nearby_access_services">Ke hře se zařízeními v okolí jsou potřeba služby Google Play. Zkontroluj, zda jsou nainstalované, povolené a aktuální. Můžeš také použít pozvánku přes Wi-Fi.</string>
+    <string name="nearby_access_location">V této verzi Androidu zapni v nastavení polohu, aby bylo možné vyhledat zařízení v okolí. Pak to zkus znovu.</string>
+    <string name="nearby_access_radios">Zapni Bluetooth a Wi-Fi a zkus to znovu. Nemusíš se připojovat k síti ani vytvářet hotspot.</string>
+</resources>

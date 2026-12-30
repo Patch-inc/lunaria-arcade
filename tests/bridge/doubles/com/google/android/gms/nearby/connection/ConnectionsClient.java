@@ -12,6 +12,12 @@ public class ConnectionsClient {
  boolean scanning;
  final Map<String,Side> sides=new HashMap<>();
  public boolean dropNext=false;
+ public int failStarts, failureCode, starts;
+ private Task failStart(){
+   Task task=new Task();
+   task.failed=new com.google.android.gms.common.api.ApiException(failureCode);
+   return task;
+ }
  static class Side {
    ConnectionsClient me; String local;
    Side peer; ConnectionLifecycleCallback callback;
@@ -41,10 +47,12 @@ public class ConnectionsClient {
   public Task addOnFailureListener(Consumer<Exception> cb){if(failed!=null)Handler.after(1,()->cb.accept(failed));return this;}
  }
  public Task startAdvertising(String name,String service,ConnectionLifecycleCallback cb,AdvertisingOptions o){
+  if (++starts<=failStarts)return failStart();
   if(adv!=null)return new Task(true);
   this.name=name;this.service=service;adv=cb;return new Task();
  }
  public Task startDiscovery(String service,EndpointDiscoveryCallback cb,DiscoveryOptions o){
+  if (++starts<=failStarts)return failStart();
   if(scanning)return new Task(true);
   scanning=true;
   for(ConnectionsClient other:clients.values())if(other.adv!=null&&service.equals(other.service)){
@@ -73,7 +81,7 @@ public class ConnectionsClient {
  }
  public Task rejectConnection(String endpoint){
   Side self=sides.get(endpoint);
-  if(self!=null){self.cancel();self.peer.cancel();self.result(1);}
+  if(self!=null){self.cancel();self.peer.cancel();self.result(ConnectionsStatusCodes.STATUS_CONNECTION_REJECTED);}
   return new Task();
  }
  public Task sendPayload(String endpoint,Payload p){

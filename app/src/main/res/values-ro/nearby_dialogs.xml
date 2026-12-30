@@ -1,0 +1,9 @@
+<resources>
+    <string name="nearby_scan">Nearby · Se caută mese…</string>
+    <string name="nearby_pick">Alege o masă din apropiere</string>
+    <string name="nearby_table">Masa %1$s</string>
+    <string name="nearby_match">Compară codurile de pe cele două dispozitive. Acceptă doar dacă sunt identice.\n\n%1$s</string>
+    <string name="nearby_yes">Codurile coincid</string>
+    <string name="nearby_no">Refuză</string>
+    <string name="nearby_wait">Nearby · Conectare la masa %1$s…</string>
+</resources>

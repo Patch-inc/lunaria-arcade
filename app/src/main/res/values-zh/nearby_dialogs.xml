@@ -1,0 +1,9 @@
+<resources>
+    <string name="nearby_scan">Nearby · 正在搜索牌桌…</string>
+    <string name="nearby_pick">选择附近的牌桌</string>
+    <string name="nearby_table">牌桌 %1$s</string>
+    <string name="nearby_match">请核对两台设备上的验证码。只有两个验证码一致时，才接受连接。\n\n%1$s</string>
+    <string name="nearby_yes">验证码一致</string>
+    <string name="nearby_no">拒绝</string>
+    <string name="nearby_wait">Nearby · 正在连接到 %1$s…</string>
+</resources>

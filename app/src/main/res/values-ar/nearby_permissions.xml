@@ -1,0 +1,12 @@
+<resources>
+    <string name="nearby_access_title">اللعب مع أشخاص بالقرب منك</string>
+    <string name="nearby_access_settings">فتح الإعدادات</string>
+    <string name="nearby_access_continue">متابعة</string>
+    <string name="nearby_access_try">المحاولة على أي حال</string>
+    <string name="nearby_access_legacy">يتطلب هذا الإصدار من Android إذن الوصول إلى الموقع للعثور على الأجهزة القريبة. يستخدم Lunaria البلوتوث وشبكة Wi-Fi للربط بين اللاعبين دون تحديد موقعك.</string>
+    <string name="nearby_access_precise">في Android 12، اسمح بالوصول إلى الأجهزة القريبة واختر الموقع الدقيق عند طلب إذن الوصول إلى الموقع. يتطلب البحث كلا الإذنين. لا يحدّد Lunaria موقعك.</string>
+    <string name="nearby_access_denied">امنح الأذونات المطلوبة في إعدادات التطبيق ثم أعد المحاولة. يمكنك أيضًا استخدام دعوات Wi-Fi من دون هذه الأذونات.</string>
+    <string name="nearby_access_services">يتطلب اللعب مع الأشخاص القريبين خدمات Google Play. تأكد من تثبيتها وتفعيلها وتحديثها. يمكنك أيضًا استخدام دعوة عبر Wi-Fi.</string>
+    <string name="nearby_access_location">في هذا الإصدار من Android، فعّل الموقع في الإعدادات للعثور على الأجهزة القريبة ثم أعد المحاولة.</string>
+    <string name="nearby_access_radios">فعّل البلوتوث وشبكة Wi-Fi ثم أعد المحاولة. لا تحتاج إلى الاتصال بشبكة أو إنشاء نقطة اتصال.</string>
+</resources>

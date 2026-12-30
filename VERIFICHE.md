@@ -1,4 +1,29 @@
-# Verifiche di Lunaria Arcade 1.21.1
+# Verifiche di Lunaria Arcade 1.22.0
+
+## Diagnosi e verifica di Nearby
+
+Con la versione 1.21.1, su Android 16 con Google Play Services, **Crea sala** mostrava l’errore generico anche dopo aver concesso i permessi richiesti. Il registro del servizio segnalava la mancanza di `android.permission.CHANGE_WIFI_STATE` e l’interruzione di `startAdvertising()`. Il manifest limitava quel permesso all’API 32. Nella versione 1.22.0 il permesso è presente e concesso sull’API 36.
+
+| Prova | Risultato |
+| --- | --- |
+| Installazione | Verificati firma, nome del pacchetto e passaggio dal codice versione 34 al 35. Aggiornamento sugli emulatori senza disinstallare |
+| Due emulatori Android 16 con servizi Google | Avvio della sala, ricerca, selezione, verifica dello stesso codice sui due schermi e ingresso. Interfacce in inglese e in ceco |
+| Nearby con Wi-Fi virtuale condiviso | Partita completa a Quattro in fila su sette mosse, sincronizzate fino al risultato |
+| Nearby senza Internet e senza rete condivisa | Dati mobili disattivati e nessuna rete Wi-Fi associata su entrambi gli emulatori. Il servizio ha usato `ENCRYPTED_WIFI_DIRECT`. Sette mosse sincronizzate e vittoria sullo stesso lato. Passaggio a Backgammon e avvio su entrambi senza ricollegarsi. Ripetuto sull’APK finale |
+| Connessioni simulate da 2, 4 e 8 partecipanti | Pubblicazione e ricerca con un nuovo tentativo in caso di errore temporaneo, rifiuto, timeout, perdita della conferma di ricezione, riconnessione, sette ingressi simultanei e chiusura |
+| Wi-Fi locale | Server e due pagine Chrome. Apertura, ingresso, avvio di Quattro in fila e Backgammon nella stessa sala, chiusura. Superate anche le prove Java del server su interfaccia locale |
+| Lingue e layout | Controllate le chiavi e i parametri in tutte le 18 lingue. A 320 px verificati 828 stati di menu e schermate iniziali e 504 guide. Accorciate due diciture finlandesi e ripetuti i controlli in finlandese. Verificati 108 avvisi Nearby simulati, compresa la visibilità a schermo |
+| Compilazione e test | 412 test Node superati. Compilazione Android riuscita, Lint con 0 errori e 13 avvisi. Libreria Nearby 19.3.0 |
+
+Due prove iniziali con rendering software si sono interrotte per la chiusura del processo dell’emulatore. Dopo il riavvio con accelerazione grafica del PC e più memoria, le prove di gioco si sono concluse. Le prove su emulatori non certificano la ricezione, la latenza o la stabilità prolungata su telefoni fisici. Il difetto riprodotto è compatibile con la segnalazione su Pixel 8 e 8a. Non sono disponibili registri dei due Pixel. [Piano di prova per dispositivi reali](COLLAUDO-NEARBY.md)
+
+## Traduzioni
+
+Riviste 1.173 voci esistenti del catalogo principale. Aggiunti dodici testi delle guide illustrate per lingua. Aggiornati anche i cataloghi specifici dei giochi e delle sale, i messaggi di risultato e le finestre native di Lunaria. Le 18 lingue sono disponibili offline. I controlli di completezza e spaziatura non equivalgono a una revisione madrelingua di ogni frase. I mazzi testuali, i dizionari di gioco e i contenuti scritti dai giocatori conservano la propria lingua.
+
+---
+
+# Archivio delle verifiche di Lunaria Arcade 1.21.1
 
 ## Backgammon sullo stesso telefono
 

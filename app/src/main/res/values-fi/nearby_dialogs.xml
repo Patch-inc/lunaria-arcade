@@ -1,0 +1,9 @@
+<resources>
+    <string name="nearby_scan">Nearby · Etsitään pelipöytiä…</string>
+    <string name="nearby_pick">Valitse lähellä oleva pöytä</string>
+    <string name="nearby_table">Pöytä %1$s</string>
+    <string name="nearby_match">Vertaa molemmissa laitteissa näkyviä koodeja. Hyväksy vain, jos ne ovat samat.\n\n%1$s</string>
+    <string name="nearby_yes">Koodit täsmäävät</string>
+    <string name="nearby_no">Hylkää</string>
+    <string name="nearby_wait">Nearby · Yhdistetään pöytään %1$s…</string>
+</resources>

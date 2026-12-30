@@ -1,0 +1,9 @@
+<resources>
+    <string name="nearby_scan">Nearby · A procurar mesas…</string>
+    <string name="nearby_pick">Escolhe uma mesa próxima</string>
+    <string name="nearby_table">Mesa %1$s</string>
+    <string name="nearby_match">Compara o código nos dois dispositivos. Aceita apenas se os códigos forem iguais.\n\n%1$s</string>
+    <string name="nearby_yes">Códigos iguais</string>
+    <string name="nearby_no">Recusar</string>
+    <string name="nearby_wait">Nearby · A estabelecer ligação a %1$s…</string>
+</resources>

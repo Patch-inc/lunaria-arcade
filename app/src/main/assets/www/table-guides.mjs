@@ -7,7 +7,6 @@ import {shotTable,spinSurface} from './table-illustrations.mjs';
 import {snookerSteps,sevenHand,sevenChoices,playSeven,captureLesson,primeLesson} from './table-lessons.mjs';
 
 const c=k=>safe(cardText(locale,k)),label=k=>safe(t(k));
-const copy=(it,en)=>locale==='it'?it:locale==='en'?en:'';
 const p=s=>s?'<p>'+safe(s)+'</p>':'';
 const caption=s=>'<div class="tg-caption">'+s+'</div>';
 const number=(n,title)=>'<h3><span>'+n+'</span>'+safe(title)+'</h3>';
@@ -65,16 +64,12 @@ export function poolGuide(mode){
   const free=mode==='practice',eight=mode==='eight';
   const basics=t(free?'practiceText':eight?'rulesEight':'rulesNine');
   const aim=free?t('placeHint')+' '+t('aimHint'):eight?
-    copy('Dopo la spaccata, la prima imbucata regolare assegna i gruppi. Quando hai finito il tuo, tocca una buca e mira alla nera. Se entra prima, con fallo o nella buca sbagliata, perdi.',
-      'After the break, the first legal pot assigns the groups. Clear yours, then tap a pocket and aim for black. Pot the 8 early, with a foul or in the wrong pocket and you lose.'):
-    copy('Qui la 1 è la più bassa rimasta. La bianca colpisce la 1, la 1 spinge la 9 in buca e vinci. Se entra la 9 con un fallo, torna sul tavolo.',
-      'The 1 is the lowest ball left here. The cue ball hits the 1 and the 1 knocks the 9 in for the win. If the 9 goes in on a foul, it returns to the table.');
+    t('tgEight'):
+    t('tgNine');
   const symbols=eight?'<div class="tg-groups">'+chip('#eca52b',1)+label('solids')+' <bdi>1–7</bdi></div><div class="tg-groups">'+
       chip('#eca52b',9)+label('stripes')+' <bdi>9–15</bdi></div>':row(chip('#fff9ec','')+' → '+chip('#efb731',1)+' → '+chip('#efb731',9));
   const order=free?'':felt(symbols,eight?'tg-eight':'');
-  const common=free?'':number(2,t('breakReady'))+p(t('rulesClub'))+p(copy(
-    'Nei tiri successivi colpisci prima una bilia valida. Da quel contatto in poi devi imbucare o mandare almeno una bilia in sponda. Se imbuchi la bianca è fallo.',
-    'On later shots hit a legal ball first. Then pot a ball or send at least one ball to a rail. Potting the cue ball is a foul.')||t('foulRail'));
+  const common=free?'':number(2,t('breakReady'))+p(t('rulesClub'))+p(t('tgRail'));
   const guide=show('pool',t(mode),number(1,t('shoot'))+p(basics)+order+p(aim)+
     '<div class="tg-scene">'+shotTable(mode)+demo()+'</div>'+common+number(free?2:3,t('spin'))+spin());
   bindDemo(guide);
@@ -85,29 +80,26 @@ function amount(units){
 }
 const tile=(card,id,n='')=>'<div class="tg-tile">'+card(id)+(n!==''?'<b>'+math(n)+'</b>':'')+'</div>';
 function sevenLesson(title,rules,card){
-  const wild=copy('Il re di denari è la matta. Da solo vale ½. Con altre carte vale ½ oppure un numero intero da 1 a 7. Il gioco sceglie il valore più favorevole. Con un 3 vale 4, mai 4½.',
-    'The king of coins is wild. Alone it counts as ½. With other cards it takes the best value from ½ and whole numbers 1 to 7. It can count as 4, for instance, but never 4½.');
+  const wild=t('tgWild');
   const sample=(id)=>{
     const total=halfValue([id,9]),first=halfValue([id]);
     return row(tile(card,id,amount(first))+' + '+tile(card,9,amount(total-first))+' = '+math(amount(total)));
   };
-  const how=copy('Arriva il più vicino possibile a 7½ senza superarlo. Il banco si ferma a 6 e vince a parità. Prova a fermarti anche tu o scegli una delle due pescate di esempio.',
-    'Get as close to 7½ as you can without going over. The bank stands on 6 and wins ties. Try standing or choose either example draw.');
+  const how=t('tgBank');
   const guide=show('sette',title,
     number(1,cardText(locale,'hit')+' · '+cardText(locale,'stand'))+
-    p(how||rules)+felt('<div class="tg-practice"></div>')+
+    p(how)+felt('<div class="tg-practice"></div>')+
     number(2,t('duCards'))+
-    p(copy('L’asso vale 1. Dal 2 al 7 conta il numero sulla carta. Fante, cavallo e re valgono mezzo punto, con una sola eccezione.',
-      'An ace counts as 1. Cards from 2 to 7 count at face value. Jacks, knights and kings count as half a point, with one exception.'))+
+    p(t('tgFaces'))+
     felt(row(tile(card,10,1)+tile(card,6,7)+tile(card,27,'½')+tile(card,38,'½')+tile(card,19,'½')))+
     number(3,t('duKing')+' · '+t('duCoins'))+p(wild)+felt(sample(12)+sample(26),'tg-wild')+
-    (how?number(4,t('snFrame'))+p(rules):''));
+    number(4,t('snFrame'))+p(rules));
   const box=guide.querySelector('.tg-practice');
   let hand=sevenHand();
   function draw(){
     const total=halfValue(hand.hands[0]),end=hand.result;
     const headline=c('me')+' · '+math(amount(total))+' <span aria-hidden="true">/</span> '+c('dealer')+' · 6';
-    const result=end?(total>15?c('bust')+' · ':'')+(end.winner===0?c('me'):c('dealer'))+' +1':'';
+    const result=end?(total>15?c('sevenBust')+' · ':'')+(end.winner===0?c('me'):c('dealer'))+' +1':'';
     const buttons=end?btn('reset',label('prRestart')):sevenChoices(hand).map(id=>
       id===null?btn('hold',c('stand')):btn(id,c('hit')+' '+math('+'+amount(halfValue([id]))))).join('');
     box.innerHTML='<div role="status">'+caption(headline)+row(hand.hands[0].map(id=>tile(card,id)).join('')+
@@ -126,22 +118,18 @@ function sevenLesson(title,rules,card){
   draw();
 }
 function scopaLesson(title,rules,card,game,seats){
-  const example=copy('Giochi il 7 di bastoni. Se sul tavolo c’è un 7 devi prendere quello, anche se vedi un 3 e un 4. Prova poi senza il 7 sul tavolo.',
-    'You play the 7 of clubs. If a 7 is on the table, you must take it, even if a 3 and a 4 are also there. Then try without the 7 on the table.');
-  const deal=game==='scopa'&&seats===2?copy('Partite con 3 carte a testa e 4 scoperte sul tavolo. Finite le carte in mano, ne ricevete altre 3 finché il mazzo è esaurito.',
-    'Start with three cards each and four face up on the table. Whenever both hands are empty, deal three more each until the deck runs out.'):'';
-  const extra=game==='scopa'&&seats===2?copy('Se non puoi prendere, lasci la carta sul tavolo. Le carte rimaste alla fine vanno a chi ha fatto l’ultima presa.',
-    'If you cannot capture, leave the card on the table. Whoever made the last capture takes the leftovers.'):'';
+  const example=t('tgTake');
+  const deal=game==='scopa'&&seats===2?t('tgDeal'):'';
+  const extra=game==='scopa'&&seats===2?t('tgLast'):'';
   const prime=primeLesson();
   const values=prime.cards.map((id,i)=>tile(card,id,prime.values[i])).join(' + ');
-  const guide=show(game,title,number(1,t('duTable'))+p(deal||(!example?rules:''))+p(example)+
+  const guide=show(game,title,number(1,t('duTable'))+p(deal)+p(example)+
     felt('<div class="tg-options">'+btn('single','7 = 7','aria-pressed="true"')+btn('sum','7 = 3 + 4','aria-pressed="false"')+'</div>'+
       '<div class="tg-capture" role="status"></div>')+
-    (example?p(rules)+p(extra):'')+
+    p(rules)+p(extra)+
     number(2,t('snFrame'))+p(t('duPrimeHelp'))+
     number(3,t('duPrime'))+
-    p(copy('Prendi il valore migliore di ogni seme. Qui tre 7 e un 6 fanno 81. Se solo una squadra ha tutti e quattro i semi, vince la primiera.',
-      'Count the best card in each suit. Three sevens and a six give 81. If only one side has all four suits, that side wins the primiera.'))+
+    p(t('tgPrime'))+
     felt(row(values)+caption(label('duPrime')+' · '+math(prime.total)))+
     '<div class="tg-scale" dir="ltr">'+['7 = 21','6 = 18','1 = 16','5 = 15','4 = 14','3 = 13','2 = 12','8–10 = 10'].map(x=>'<span>'+x+'</span>').join('')+'</div>');
   const box=guide.querySelector('.tg-capture');
@@ -161,19 +149,17 @@ function scopaLesson(title,rules,card,game,seats){
 function trickLesson(title,rules,card,briscola){
   const strongest=briscola?[0,2,9,8,7]:[2,1,0,9,8,7];
   const values=briscola?[11,10,4,3,2]:['⅓','⅓',1,'⅓','⅓','⅓'];
-  const captionText=briscola?copy('La briscola è denari. L’altro giocatore apre con l’asso di coppe. Il tuo 2 di denari lo batte anche se il 2 non vale punti. Prendi gli 11 dell’asso.',
-    'Coins are trumps. The other player leads the ace of cups. Your 2 of coins beats it despite being worth no points. You collect 11 for the ace.'):
-    copy('L’altro giocatore apre con l’asso di coppe. Se hai coppe, devi giocare coppe. Il tuo 3 di coppe batte l’asso. Prendi 1 punto e ⅓.',
-      'The other player leads the ace of cups. Follow with cups if you can. Your 3 of cups beats the ace. You take 1⅓ points.');
+  const captionText=briscola?t('tgTrump'):
+    t('tgFollow');
   const subtitle=briscola?t('duTrump')+' · '+t('duCoins'):t('duCups');
   const lead=10,reply=briscola?1:12;
-  const guide=show(briscola?'briscola':'tressette',title,number(1,subtitle)+p(captionText||rules)+
+  const guide=show(briscola?'briscola':'tressette',title,number(1,subtitle)+p(captionText)+
     '<div class="tg-scene">'+felt(row(tile(card,lead,briscola?11:1)+' <span class="tg-sign">&lt;</span> '+
       '<div class="tg-winner">'+tile(card,reply,briscola?0:'⅓')+'</div>')+
       caption(c('me')+' · '+math(briscola?'+11':'+1⅓')),'tg-trick')+demo()+'</div>'+
     number(2,t('snFrame'))+felt(row(strongest.map((id,i)=>tile(card,id,values[i])).join(''))+
       caption(math(briscola?'7 › 6 › 5 › 4 › 2 = 0':'7 › 6 › 5 › 4 = 0')),'tg-rank')+
-    (captionText?p(rules):''));
+    p(rules));
   bindDemo(guide);
 }
 export function italianGuide(game,seats,card){

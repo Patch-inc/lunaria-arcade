@@ -1,0 +1,9 @@
+<resources>
+    <string name="nearby_scan">Nearby · Söker efter bord…</string>
+    <string name="nearby_pick">Välj ett bord i närheten</string>
+    <string name="nearby_table">Bord %1$s</string>
+    <string name="nearby_match">Jämför koden på båda enheterna. Godkänn bara om koderna är lika.\n\n%1$s</string>
+    <string name="nearby_yes">Koderna stämmer</string>
+    <string name="nearby_no">Avvisa</string>
+    <string name="nearby_wait">Nearby · Ansluter till %1$s…</string>
+</resources>

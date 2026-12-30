@@ -1,0 +1,9 @@
+<resources>
+    <string name="nearby_scan">Nearby · جارٍ البحث عن طاولات…</string>
+    <string name="nearby_pick">اختر طاولة قريبة</string>
+    <string name="nearby_table">الطاولة ⁦%1$s⁩</string>
+    <string name="nearby_match">قارن الرمزين على الجهازين. لا تقبل الاتصال إلا إذا كان الرمزان متطابقين.\n\n⁦%1$s⁩</string>
+    <string name="nearby_yes">الرمزان متطابقان</string>
+    <string name="nearby_no">رفض</string>
+    <string name="nearby_wait">Nearby · جارٍ الاتصال بالطاولة ⁦%1$s⁩…</string>
+</resources>

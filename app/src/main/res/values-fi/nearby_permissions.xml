@@ -1,0 +1,12 @@
+<resources>
+    <string name="nearby_access_title">Pelit lähistöllä</string>
+    <string name="nearby_access_settings">Avaa asetukset</string>
+    <string name="nearby_access_continue">Jatka</string>
+    <string name="nearby_access_try">Yritä silti</string>
+    <string name="nearby_access_legacy">Tämä Android-versio vaatii sijaintiluvan lähellä olevien laitteiden löytämiseen. Lunaria yhdistää pelaajat Bluetoothin ja Wi-Fin avulla eikä selvitä sijaintiasi.</string>
+    <string name="nearby_access_precise">Salli Android 12:ssa lähellä olevien laitteiden käyttö ja valitse pyydettäessä tarkka sijainti. Android vaatii molemmat luvat laitteiden hakuun. Lunaria ei selvitä sijaintiasi.</string>
+    <string name="nearby_access_denied">Anna pyydetyt luvat sovelluksen asetuksissa ja yritä uudelleen. Wi-Fi-kutsut toimivat myös ilman näitä lupia.</string>
+    <string name="nearby_access_services">Lähistöllä pelaamiseen tarvitaan Google Play ‑palvelut. Tarkista, että ne on asennettu ja otettu käyttöön ja että ne ovat ajan tasalla. Voit myös käyttää Wi-Fi-kutsua.</string>
+    <string name="nearby_access_location">Ota sijainti käyttöön asetuksissa, jotta tämä Android-versio löytää lähellä olevat laitteet. Yritä sitten uudelleen.</string>
+    <string name="nearby_access_radios">Ota Bluetooth ja Wi-Fi käyttöön ja yritä uudelleen. Sinun ei tarvitse liittyä verkkoon tai luoda yhteyspistettä.</string>
+</resources>

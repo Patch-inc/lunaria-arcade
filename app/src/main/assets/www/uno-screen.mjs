@@ -12,7 +12,7 @@ import {openUno,localUno} from './uno-session.mjs';
 
 const c=(key,p)=>cardText(locale,key,p),l=key=>cahText(locale,key),u=key=>unoText(locale,key);
 const colors=['#ff5556','#ffb309','#4dbe75','#7773ff'];
-const colorName=i=>locale==='it'?['Rosso','Giallo','Verde','Blu'][i]:t(['snRed','snYellow','snGreen','snBlue'][i]);
+const colorName=i=>u('colors')[i];
 const dot=i=>i<0?'':'<i class="un-dot" style="--s:'+colors[i]+'"></i>';
 const act=(id,label,style='',attrs='')=>'<button type="button" class="hu-button '+style+'" data-un="'+id+'" '+attrs+'>'+label+'</button>';
 const ico=(id,key,title)=>act(id,icon(key,21),'hu-icon','aria-label="'+safe(title)+'" title="'+safe(title)+'"');
@@ -133,7 +133,7 @@ export function unoScreen(){
       (p.hand.length?'<div class="un-strip" dir="ltr">'+p.hand.map(id=>'<span>'+face(id,b.options)+'<small>'+unoValue(id)+'</small></span>').join('')+
       '<b>= '+p.hand.reduce((a,id)=>a+unoValue(id),0)+'</b></div>':'')+'</section>';
     return '<div class="un-result">'+top(b.finished?l('ending'):c('showdown'))+
-      '<h2>'+(b.winners.length?b.winners.map(name).join(' + ')+' · +'+b.points:c('push'))+'</h2>'+
+      '<h2>'+(b.winners.length?b.winners.map(name).join(' + ')+' · +'+b.points:c('draw'))+'</h2>'+
       [...b.players.filter(p=>p.id!==view.me),b.players.find(p=>p.id===view.me)].map(summary).join('')+
       (view.host===view.me?act(b.finished?'again':'next',c(b.finished?'rematch':'next'),'hu-primary'):'<p>'+c('wait')+'…</p>')+'</div>';
   }

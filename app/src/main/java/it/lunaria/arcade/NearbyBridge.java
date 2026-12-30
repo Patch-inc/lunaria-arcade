@@ -6,6 +6,7 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.util.Log;
 
+import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.nearby.Nearby;
 import com.google.android.gms.nearby.connection.AdvertisingOptions;
 import com.google.android.gms.nearby.connection.ConnectionInfo;
@@ -58,6 +59,8 @@ final class NearbyBridge {
         dialogs = new NearbyDialogs(activity);
     }
 
+    void onResume() { if (!destroyed) access.onResume(); }
+
     void onRequestPermissionsResult(int code, String[] names, int[] results) {
         access.onRequestPermissionsResult(code, names, results);
     }
@@ -87,6 +90,7 @@ final class NearbyBridge {
                 timer.postDelayed(session::watch, 1000);
                 access.ensure(problem -> {
                     if (!session.live()) return;
+                    if (now()-session.started > OPEN_MS) { session.end(TIMEOUT); return; }
                     if (problem != null) session.end(problem);
                     else session.begin();
                 });
@@ -120,7 +124,7 @@ final class NearbyBridge {
         final Map<String, String> visible = new HashMap<>();
         final long started = now();
         long lastLocal = started, reconnectAt, nextScan, scanStarted;
-        int attempts, scanGeneration;
+        int attempts, scanGeneration, openingRetries;
         ConnectionsClient client;
         NearbyRoom relay;
         String room = "", target, guestId, guestToken;
@@ -148,30 +152,83 @@ final class NearbyBridge {
         void radio(Runnable action) {
             try { action.run(); }
             catch (SecurityException denied) { end("nearby-permission"); }
-            catch (IllegalStateException unavailable) { end(UNAVAILABLE); }
+            catch (RuntimeException unavailable) {
+                if (!hosting && room.isEmpty() && scanning) openFailed(unavailable);
+                else end(UNAVAILABLE);
+            }
+        }
+
+        // Never show raw exception messages, device names, or pairing data.
+        // Preserve the numeric Google status for reporting and localization.
+        String failure(Exception e) {
+            int code = e instanceof ApiException ? ((ApiException) e).getStatusCode() : -1;
+            return failure(code, e instanceof SecurityException);
+        }
+
+        String failure(int code, boolean denied) {
+            String cause;
+            if (denied || (code >= 8029 && code <= 8039)) cause = "nearby-permission";
+            else if (code == ConnectionsStatusCodes.MISSING_SETTING_LOCATION_MUST_BE_ON) cause = "nearby-location";
+            else if (code == ConnectionsStatusCodes.STATUS_RADIO_ERROR) cause = "nearby-radio";
+            else if (code == ConnectionsStatusCodes.STATUS_ALREADY_ADVERTISING ||
+                    code == ConnectionsStatusCodes.STATUS_ALREADY_DISCOVERING ||
+                    code == ConnectionsStatusCodes.STATUS_ALREADY_HAVE_ACTIVE_STRATEGY ||
+                    code == ConnectionsStatusCodes.API_CONNECTION_FAILED_ALREADY_IN_USE) cause = "nearby-busy";
+            else if (code == ConnectionsStatusCodes.STATUS_CONNECTION_REJECTED) cause = REJECTED;
+            else cause = hosting ? "nearby-advertise" : "nearby-scan";
+            return code < 0 ? cause : cause + ":" + code;
+        }
+
+        void openFailed(Exception e) {
+            if (!live() || ready) return;
+            String cause = failure(e);
+            if (BuildConfig.DEBUG) Log.w("LunariaNearby", "open " + cause + " " + e.getClass().getSimpleName());
+            if (cause.startsWith("nearby-permission") || cause.startsWith("nearby-location")
+                    || cause.startsWith(REJECTED) || openingRetries++ >= 1 || !peers.isEmpty()) {
+                end(cause);
+                return;
+            }
+            // A previous radio session can take time to close in Play services.
+            // Restart only an unopened table, preserving its room and credentials.
+            if (client != null) {
+                cleanup(client::stopAdvertising);
+                cleanup(client::stopDiscovery);
+                cleanup(client::stopAllEndpoints);
+            }
+            scanning = false;
+            visible.clear();
+            ++scanGeneration;
+            nextScan = Long.MAX_VALUE;
+            timer.postDelayed(() -> {
+                if (!live() || ready) return;
+                nextScan = 0;
+                begin();
+            }, 1200);
         }
 
         void begin() {
+            if (!live() || now()-started > OPEN_MS) { end(TIMEOUT); return; }
             try {
                 client = Nearby.getConnectionsClient(activity);
                 if (hosting) {
-                    relay = new NearbyRoom(initial);
+                    if (relay == null) relay = new NearbyRoom(initial);
                     room = relay.room;
                     client.startAdvertising(prefix + room, SERVICE, new Lifecycle(null),
                             new AdvertisingOptions.Builder().setStrategy(Strategy.P2P_STAR).build())
                             .addOnSuccessListener(v -> {
                                 if (!live()) return;
                                 try { opened(relay.opened()); }
-                                catch (JSONException e) { end(UNAVAILABLE); }
+                                catch (JSONException e) { end("nearby-advertise"); }
                             })
-                            .addOnFailureListener(e -> end(UNAVAILABLE));
+                            .addOnFailureListener(this::openFailed);
                 } else {
                     dialogs.scan(this::connect, () -> end(CANCEL));
                     scan();
                 }
-            } catch (RoomService.Fault | JSONException | RuntimeException e) { end(UNAVAILABLE); }
+            } catch (RoomService.Fault e) { end(e.getMessage()); }
+            catch (JSONException e) { end("nearby-advertise"); }
+            catch (RuntimeException e) { openFailed(e); }
         }
-
         void opened(JSONObject result) {
             if (BuildConfig.DEBUG && reconnectAt != 0 && opening == null) {
                 Log.d("LunariaNearby", "reconnected ms=" + (now() - reconnectAt));
@@ -246,7 +303,7 @@ final class NearbyBridge {
                     new DiscoveryOptions.Builder().setStrategy(Strategy.P2P_STAR).build())
                     .addOnFailureListener(e -> {
                         if (!live() || !scanning || generation != scanGeneration) return;
-                        if (room.isEmpty()) end(UNAVAILABLE);
+                        if (room.isEmpty()) openFailed(e);
                         else retry();
                     }));
         }
@@ -269,7 +326,13 @@ final class NearbyBridge {
             if (opening != null) dialogs.waitForHost(room, () -> end(CANCEL));
             // No nickname, seat, or token is advertised before mutual verification.
             radio(() -> client.requestConnection("L1.guest", endpoint, new Lifecycle(peer))
-                    .addOnFailureListener(e -> { if (peer.active()) retry(); }));
+                    .addOnFailureListener(e -> {
+                        if (!peer.active()) return;
+                        String cause = failure(e);
+                        if (cause.startsWith("nearby-permission") || cause.startsWith("nearby-location")
+                                || cause.startsWith(REJECTED)) end(cause);
+                        else retry();
+                    }));
         }
 
         void retry() {

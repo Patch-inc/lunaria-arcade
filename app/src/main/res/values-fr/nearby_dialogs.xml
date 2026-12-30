@@ -1,0 +1,9 @@
+<resources>
+    <string name="nearby_scan">Nearby · Recherche de tables…</string>
+    <string name="nearby_pick">Choisir une table à proximité</string>
+    <string name="nearby_table">Table %1$s</string>
+    <string name="nearby_match">Compare le code sur les deux appareils. Accepte uniquement si les codes sont identiques.\n\n%1$s</string>
+    <string name="nearby_yes">Codes identiques</string>
+    <string name="nearby_no">Refuser</string>
+    <string name="nearby_wait">Nearby · Connexion à %1$s…</string>
+</resources>

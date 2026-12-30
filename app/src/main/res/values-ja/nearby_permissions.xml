@@ -1,0 +1,12 @@
+<resources>
+    <string name="nearby_access_title">近くの人と遊ぶ</string>
+    <string name="nearby_access_settings">設定を開く</string>
+    <string name="nearby_access_continue">続ける</string>
+    <string name="nearby_access_try">このまま試す</string>
+    <string name="nearby_access_legacy">このバージョンの Android で付近のデバイスを探すには、位置情報へのアクセス許可が必要です。Lunaria は Bluetooth と Wi-Fi でプレイヤーをつなぎます。位置情報は取得しません。</string>
+    <string name="nearby_access_precise">Android 12 では「付近のデバイス」へのアクセスを許可し、位置情報を求められたら「正確」を選んでください。デバイスの検出には両方の許可が必要です。Lunaria は位置情報を取得しません。</string>
+    <string name="nearby_access_denied">アプリの設定で必要な権限を許可してから、もう一度お試しください。権限を許可しなくても Wi-Fi の招待は利用できます。</string>
+    <string name="nearby_access_services">近くの人と遊ぶには Google Play 開発者サービスが必要です。インストール済みで、有効かつ最新の状態か確認してください。Wi-Fi の招待も利用できます。</string>
+    <string name="nearby_access_location">このバージョンの Android で付近のデバイスを探すには、設定で位置情報をオンにしてから、もう一度お試しください。</string>
+    <string name="nearby_access_radios">Bluetooth と Wi-Fi をオンにしてから、もう一度お試しください。ネットワークへの接続やアクセスポイントの作成は不要です。</string>
+</resources>

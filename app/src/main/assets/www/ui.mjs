@@ -13,7 +13,11 @@ export async function initStrings() {
   const res=await fetch('./strings.json'); if(!res.ok) throw Error('languages');
   strings=await res.json(); applyDirection();
 }
-function applyDirection(){ document.documentElement.lang=locale; document.documentElement.dir=locale==='ar'?'rtl':'ltr'; }
+function applyDirection(){
+  document.documentElement.lang=locale;
+  document.documentElement.dir=locale==='ar'?'rtl':'ltr';
+  globalThis.LunariaLanguage?.postMessage(locale);
+}
 export function setLanguage(code){ if(!strings[code])return; locale=code;save('lang',code);applyDirection(); }
 export function t(key,params={}) {
   return (strings[locale]?.[key]??strings.it?.[key]??key).replace(/\{(\w+)\}/g,(_,k)=>String(params[k]??''));

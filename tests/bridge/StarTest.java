@@ -249,7 +249,26 @@ public class StarTest {
    g.shutdown();
    System.out.println("Discovery timeout, explicit leave, host crash and bounded reconnect passed");
  }
+ static void radioStartup(){
+   Device h=new Device(0);h.radio.failStarts=1;h.radio.failureCode=8001;
+   check(!h.open().has("error")&&h.radio.starts==2,"host retry");
+   Device g=new Device(1);g.radio.failStarts=1;g.radio.failureCode=8002;
+   check(!g.open().has("error")&&g.radio.starts==2,"guest retry");
+   g.shutdown();h.shutdown();
+   for(int code:new int[]{8033,8025,8007,13}){
+     Device d=new Device(0);d.radio.failStarts=5;d.radio.failureCode=code;
+     String expected=code==8033?"nearby-permission":code==8025?"nearby-location":code==8007?"nearby-radio":"nearby-advertise";
+     check((expected+":"+code).equals(d.open().optString("error")),"bad status "+code);
+     check(d.radio.starts==(code==8025||code==8033?1:2),"bad retry count "+code);
+     d.shutdown();
+   }
+   Device guest=new Device(1);guest.radio.failStarts=3;guest.radio.failureCode=13;
+   check("nearby-scan:13".equals(guest.open().optString("error"))&&guest.radio.starts==2,"scan limit");
+   guest.shutdown();
+   System.out.println("Startup retries, permanent failures and status codes passed");
+ }
  public static void main(String[] args){
+  radioStartup();
   for(int n:new int[]{2,4,8})run(n,true);
   simultaneous();
   cancelQueued();

@@ -4,7 +4,7 @@ Wordle, Taboo, UNO, Cards Against Humanity, Sudoku, Solitario classico, Spider, 
 
 ## Partite vicine su Android
 
-L’APK **Lunaria-Arcade-1.21.1-prova.apk** aggiorna la **1.21.0 di prova** con lo stesso identificativo `it.lunaria.arcade.debug` e la stessa firma. Aprilo e scegli **Aggiorna** senza disinstallare l’app. Se hai anche la prova Nearby 1.19.0, quella rimane separata e i suoi dati non vengono trasferiti. Se Android propone una nuova installazione, verifica quale edizione stai usando prima di procedere.
+L’APK **Lunaria-Arcade-1.22.0-prova.apk** aggiorna la **1.21.1 di prova** con lo stesso identificativo `it.lunaria.arcade.debug` e la stessa firma. Aprilo e scegli **Aggiorna** senza disinstallare l’app. Se hai anche la prova Nearby 1.19.0, quella rimane separata e i suoi dati non vengono trasferiti. Se Android propone una nuova installazione, verifica quale edizione stai usando prima di procedere.
 
 La [guida al multiplayer](MULTIPLAYER.md) descrive Nearby, Wi-Fi, permessi, compatibilità e tempi di recupero. Le [prove su telefoni](COLLAUDO-NEARBY.md) richiedono Google Play Services già disponibili.
 

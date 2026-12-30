@@ -1,0 +1,12 @@
+<resources>
+    <string name="nearby_access_title">Gry w pobliżu</string>
+    <string name="nearby_access_settings">Otwórz ustawienia</string>
+    <string name="nearby_access_continue">Dalej</string>
+    <string name="nearby_access_try">Spróbuj mimo to</string>
+    <string name="nearby_access_legacy">Ta wersja Androida wymaga dostępu do lokalizacji, aby wyszukać urządzenia w pobliżu. Lunaria łączy graczy przez Bluetooth i Wi-Fi i nie ustala Twojej lokalizacji.</string>
+    <string name="nearby_access_precise">Na Androidzie 12 zezwól na dostęp do urządzeń w pobliżu i wybierz dokładną lokalizację, gdy pojawi się prośba o dostęp do niej. Android wymaga obu uprawnień do wyszukiwania. Lunaria nie ustala Twojej lokalizacji.</string>
+    <string name="nearby_access_denied">Przyznaj wymagane uprawnienia w ustawieniach aplikacji i spróbuj ponownie. Zaproszenia przez Wi-Fi działają również bez tych uprawnień.</string>
+    <string name="nearby_access_services">Do gry w pobliżu potrzebne są Usługi Google Play. Sprawdź, czy są zainstalowane, włączone i aktualne. Możesz też skorzystać z zaproszenia przez Wi-Fi.</string>
+    <string name="nearby_access_location">W tej wersji Androida włącz lokalizację w ustawieniach, aby znaleźć urządzenia w pobliżu. Następnie spróbuj ponownie.</string>
+    <string name="nearby_access_radios">Włącz Bluetooth i Wi-Fi i spróbuj ponownie. Nie musisz łączyć się z siecią ani tworzyć hotspotu.</string>
+</resources>

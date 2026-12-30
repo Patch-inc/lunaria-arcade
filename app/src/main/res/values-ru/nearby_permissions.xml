@@ -1,0 +1,12 @@
+<resources>
+    <string name="nearby_access_title">Игры поблизости</string>
+    <string name="nearby_access_settings">Открыть настройки</string>
+    <string name="nearby_access_continue">Продолжить</string>
+    <string name="nearby_access_try">Всё равно попробовать</string>
+    <string name="nearby_access_legacy">В этой версии Android для поиска устройств поблизости нужен доступ к геоданным. Lunaria соединяет игроков по Bluetooth и Wi-Fi и не определяет твоё местоположение.</string>
+    <string name="nearby_access_precise">В Android 12 разреши доступ к устройствам поблизости и при запросе доступа к геоданным выбери точное местоположение. Для поиска Android нужны оба разрешения. Lunaria не определяет твоё местоположение.</string>
+    <string name="nearby_access_denied">Предоставь запрошенные разрешения в настройках приложения и повтори попытку. Приглашения по Wi-Fi работают и без этих разрешений.</string>
+    <string name="nearby_access_services">Для игры поблизости нужны сервисы Google Play. Убедись, что они установлены, включены и обновлены. Можно также использовать приглашение по Wi-Fi.</string>
+    <string name="nearby_access_location">В этой версии Android для поиска устройств поблизости включи геолокацию в настройках и повтори попытку.</string>
+    <string name="nearby_access_radios">Включи Bluetooth и Wi-Fi и повтори попытку. Подключаться к сети или создавать точку доступа не нужно.</string>
+</resources>

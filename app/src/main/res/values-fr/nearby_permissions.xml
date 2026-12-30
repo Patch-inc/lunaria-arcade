@@ -1,0 +1,12 @@
+<resources>
+    <string name="nearby_access_title">Parties à proximité</string>
+    <string name="nearby_access_settings">Ouvrir les paramètres</string>
+    <string name="nearby_access_continue">Continuer</string>
+    <string name="nearby_access_try">Essayer quand même</string>
+    <string name="nearby_access_legacy">Cette version d’Android exige l’autorisation d’accéder à la position pour détecter les appareils à proximité. Lunaria utilise le Bluetooth et le Wi-Fi pour relier les joueurs sans déterminer ta position.</string>
+    <string name="nearby_access_precise">Sous Android 12, autorise l’accès aux appareils à proximité et choisis la position précise. Android exige ces deux autorisations pour la détection. Lunaria ne détermine pas ta position.</string>
+    <string name="nearby_access_denied">Accorde les autorisations demandées dans les paramètres de l’application, puis réessaie. Les invitations Wi-Fi fonctionnent aussi sans ces autorisations.</string>
+    <string name="nearby_access_services">Les parties à proximité nécessitent les services Google Play. Vérifie qu’ils sont installés, activés et à jour. Tu peux aussi utiliser une invitation Wi-Fi.</string>
+    <string name="nearby_access_location">Avec cette version d’Android, active la localisation dans les paramètres pour détecter les appareils à proximité, puis réessaie.</string>
+    <string name="nearby_access_radios">Active le Bluetooth et le Wi-Fi, puis réessaie. Inutile de rejoindre un réseau ou de créer un point d’accès.</string>
+</resources>

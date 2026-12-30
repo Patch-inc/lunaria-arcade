@@ -1,53 +1,241 @@
 // UI locale is independent of the two offline card languages.
-const it={
-  intro:'Leggi la carta nera. Gioca la risposta più assurda. Il giudice sceglie al buio.',
-  adult:'Per adulti. Umorismo esplicito, provocatorio e a volte offensivo.',
-  enter:'Ho almeno 18 anni',local:'Un solo telefono',connect:'Più dispositivi',solo:'Gioca con i bot',
-  packs:'Mazzi',base:'Originale · 1.5',after:'Fuori copione',chat:'Chat di gruppo',custom:'Le mie carte',
-  packHelp:'Mescola i mazzi o gioca con una sola espansione. Le carte personali restano nella lingua in cui le hai scritte.',
-  save:'Salva',erase:'Rimuovi',choose:'Scegli un file .txt',paste:'Incolla o scrivi una carta per riga. Usa _ per ogni spazio da riempire, fino a tre. Tra parentesi quadre viene scelta la prima alternativa.',
-  limit:'File UTF-8 fino a 512 KB. Massimo 216 caratteri per domanda e 116 per risposta.',
-  white:'Risposte',black:'Domande',invalid:'Controlla le righe',duplicates:'Duplicati ignorati',tooBig:'File troppo grande o non leggibile.',empty:'Servono domande e risposte sufficienti. Aggiungi un mazzo o altre carte.',saved:'Carte salvate su questo dispositivo.',saveFail:'Spazio insufficiente. Copia il testo prima di chiudere.',
-  first:'Primo giudice',target:'Punti per vincere',extras:'Regole della casa',classic:'Giudice',vote:'Tutti votano',last:'Eliminazione',rank:'Podio',
-  heat:'Una carta in più con Scegli 2',trade:'Cambia carte per 1 punto',explain:'Non la conosco',happy:'Gran finale con haiku',gamble:'Punta un punto',rando:'Rando Cardrissian',
-  need:'Almeno 3 al tavolo, bot compresi.',people:'Persone',bots:'Bot',more:'Altre opzioni',round:'Mano',next:'Prossima mano',finale:'Ultimo haiku',finish:'Concludi partita',
-  pick:'Scegli',show:'Mostra la mia mano',hide:'Nascondi',pass:'Passa il telefono a',private:'Solo tu puoi guardare.',answer:'Gioca',judge:'Giudice',decide:'Premia',discard:'Elimina',read:'Leggi le risposte',bet:'2 risposte · −1 punto',exchange:'Cambia',report:'Dichiara',submitted:'Risposta inviata',waiting:'In attesa delle risposte',judgeWait:'Si sceglie la risposta',ending:'Partita conclusa',voteNow:'Vota',result:'Risposta vincente',votes:'Voti',rulesTitle:'Il tavolo',original:'Il mazzo originale',extraInfo:'Espansioni indipendenti di Lunaria',ante:'Puntata',hands:'Mani private',top3:'Ordina le risposte dalla migliore',cancelBet:'Una risposta',nextReader:'Tocca a',ok:'Continua',order:'Tocca le carte nell’ordine di lettura.',any:'Scegli le carte da cambiare.',free:'Mostra a tutti una carta che non capisci e pescane un’altra.',edit:'Modifica',unknown:'Non conosce',resumeAsk:'Sostituire la partita salvata?',active:'Partita sul dispositivo',startOver:'Nuova partita',
-  guide:[
-    ['10','Ogni persona riceve dieci carte bianche. Il regolamento assegna il primo turno di giudice a chi è andato in bagno più di recente. Scegliete il nome prima di iniziare. Il ruolo passa a sinistra a ogni mano.'],
-    ['1 · 2 · 3','Il giudice legge la carta nera e non risponde. Gli altri giocano in segreto il numero richiesto di bianche, nell’ordine in cui vanno lette. Con tre risposte si pescano prima due carte extra. Il testo in evidenza mostra l’abbinamento.'],
-    ['+1','Il giudice legge ad alta voce le combinazioni mescolate, sceglie la più divertente e assegna un punto. Solo ora appaiono i nomi. Si torna a dieci carte. Con ∞ decidete voi quando finire. Su un solo telefono passate il dispositivo solo a mano coperta.'],
-    ['Puntata','Con una risposta e il giudice classico puoi spendere un punto per giocare una seconda carta separata. Il vincitore della mano prende anche tutte le puntate, compresa la propria.'],
-    ['Regole della casa','Tutti votano esclude la propria risposta e sorteggia gli eventuali pari merito. In Eliminazione si scarta una combinazione a turno fino all’ultima. Con Podio il giudice assegna 3, 2 e 1 punto alle migliori risposte disponibili.'],
-    ['Carte extra','Puoi abilitare la pesca di una carta extra con Scegli 2. Prima di rispondere, Cambia permette di sostituire carte per un punto. Non la conosco rende pubblica una carta incomprensibile e ne dà un’altra, una volta per mano.'],
-    ['Rando e haiku','Rando pesca alla cieca e può vincere, senza fare il giudice. A differenza di Rando i bot scelgono fra le loro carte. Con Gran finale l’haiku del mazzo base viene riservato per l’ultima mano, da avviare nella schermata del risultato. Leggetelo con enfasi.']
-  ]
-};
-const en={
-  intro:'Read the black card. Play an outrageous answer. The judge picks a favorite anonymously.',
-  adult:'For adults. Contains explicit and potentially offensive humor.',
-  enter:'I’m 18 or older',local:'Pass the phone',connect:'Multiple devices',solo:'Play with bots',
-  packs:'Decks',base:'Original · 1.5',after:'Off Script',chat:'Group Chat',custom:'My cards',
-  packHelp:'Mix decks or play an expansion on its own. Personal cards stay in the language you wrote them in.',
-  save:'Save',erase:'Remove',choose:'Choose a .txt file',paste:'Paste or write one card per line. Use _ for each blank, up to three. Brackets use the first alternative.',
-  limit:'UTF-8 files up to 512 KB. Maximum 216 characters per prompt and 116 per answer.',
-  white:'Answers',black:'Prompts',invalid:'Check lines',duplicates:'Duplicates skipped',tooBig:'File too large or unreadable.',empty:'Not enough prompts or answers. Add a deck or more cards.',saved:'Cards saved on this device.',saveFail:'Storage full. Copy your text before closing.',
-  first:'First Card Czar',target:'Points to win',extras:'House rules',classic:'Card Czar',vote:'Everyone votes',last:'Elimination',rank:'Top three',
-  heat:'Draw an extra on Pick 2',trade:'Trade cards for 1 point',explain:'Never Have I Ever',happy:'Happy Ending · Haiku',gamble:'Gambling',rando:'Rando Cardrissian',
-  need:'At least 3 players including bots.',people:'People',bots:'Bots',more:'More options',round:'Round',next:'Next round',finale:'Final haiku',finish:'End game',
-  pick:'Pick',show:'Show my hand',hide:'Hide',pass:'Pass the phone to',private:'For your eyes only.',answer:'Submit',judge:'Card Czar',decide:'Award',discard:'Eliminate',read:'Read answers',bet:'2 answers · −1 point',exchange:'Trade',report:'Declare',submitted:'Answer sent',waiting:'Waiting for answers',judgeWait:'Choosing an answer',ending:'Game over',voteNow:'Vote',result:'Winning answer',votes:'Votes',rulesTitle:'The table',original:'Original deck',extraInfo:'Unofficial Lunaria expansions',ante:'Gambling',hands:'Private hands',top3:'Rank answers, best first',cancelBet:'One answer',nextReader:'Your turn',ok:'Continue',order:'Tap the cards in reading order.',any:'Pick cards to trade.',free:'Show everyone a card you don’t understand and draw another.',edit:'Edit',unknown:'Doesn’t know',resumeAsk:'Replace your saved game?',active:'Game on this device',startOver:'New game',
-  guide:[
-    ['10','Each player starts with ten white cards. The official first Card Czar is the person who most recently pooped. Select their name before starting. The role rotates every round.'],
-    ['1 · 2 · 3','The Card Czar reads the black card aloud and sits out. Everyone else secretly plays the required number of white cards in reading order. For Pick 3, draw two extra cards first. The highlighted text previews your entry.'],
-    ['+1','The Card Czar reads the shuffled combinations aloud and awards a point to the funniest one. Names are revealed and hands refill to ten. With ∞ you decide when to end. Sharing one phone? Hide each hand before passing it on.'],
-    ['Gambling','On single-pick cards in classic mode you may spend a point to enter a second independent answer. The winner also gets all the wagers, including their own.'],
-    ['House rules','In Everyone votes you cannot vote for yourself. Ties are settled randomly. With Elimination take turns removing one combination until one is left. In Top three the Card Czar gives 3, 2 and 1 point to the best available entries.'],
-    ['Extra cards','Packing Heat adds a card before Pick 2. Before you play, trade cards for a point or use Never Have I Ever to show everyone a card you don’t understand and replace it once per round.'],
-    ['Rando and haiku','Rando draws blindly, can win points and never judges. Other bots choose from their own hands. Happy Ending reserves the original haiku prompt for a final round you can start after a result. Read it dramatically.']
-  ]
-};
-const translated={
+const messages = {
+  "it": {
+    "intro": "Leggi la carta nera e gioca la risposta più assurda. Il giudice sceglie senza vedere i nomi.",
+    "adult": "Per adulti. Umorismo esplicito, provocatorio e a volte offensivo.",
+    "enter": "Ho almeno 18 anni",
+    "local": "Un solo telefono",
+    "connect": "Più dispositivi",
+    "solo": "Gioca con i bot",
+    "packs": "Mazzi",
+    "base": "Originale · 1.5",
+    "after": "Fuori copione",
+    "chat": "Chat di gruppo",
+    "custom": "Le mie carte",
+    "packHelp": "Mescola i mazzi o gioca con una sola espansione. Le carte personali restano nella lingua in cui le hai scritte.",
+    "save": "Salva",
+    "erase": "Rimuovi",
+    "choose": "Scegli un file .txt",
+    "paste": "Incolla o scrivi una carta per riga. Usa _ per ogni spazio da riempire, fino a tre. Tra parentesi quadre viene scelta la prima alternativa.",
+    "limit": "File UTF-8 fino a 512 KB. Massimo 216 caratteri per domanda e 116 per risposta.",
+    "white": "Risposte",
+    "black": "Domande",
+    "invalid": "Controlla le righe",
+    "duplicates": "Duplicati ignorati",
+    "tooBig": "File troppo grande o non leggibile.",
+    "empty": "Servono domande e risposte sufficienti. Aggiungi un mazzo o altre carte.",
+    "saved": "Carte salvate su questo dispositivo.",
+    "saveFail": "Spazio insufficiente. Copia il testo prima di chiudere.",
+    "first": "Primo giudice",
+    "target": "Punti per vincere",
+    "extras": "Regole della casa",
+    "classic": "Giudice",
+    "vote": "Tutti votano",
+    "last": "Eliminazione",
+    "rank": "Podio",
+    "heat": "Una carta in più con Scegli 2",
+    "trade": "Cambia carte per 1 punto",
+    "explain": "Non la conosco",
+    "happy": "Gran finale con haiku",
+    "gamble": "Scommetti 1 punto",
+    "rando": "Rando Cardrissian",
+    "need": "Almeno 3 al tavolo, bot compresi.",
+    "people": "Persone",
+    "bots": "Bot",
+    "more": "Altre opzioni",
+    "round": "Mano",
+    "next": "Prossima mano",
+    "finale": "Ultimo haiku",
+    "finish": "Concludi partita",
+    "pick": "Scegli",
+    "show": "Mostra la mia mano",
+    "hide": "Nascondi",
+    "pass": "Passa il telefono a",
+    "private": "Solo tu puoi guardare.",
+    "answer": "Gioca",
+    "judge": "Giudice",
+    "decide": "Premia",
+    "discard": "Elimina",
+    "read": "Leggi le risposte",
+    "bet": "2 risposte · −1 punto",
+    "exchange": "Cambia",
+    "report": "Dichiara",
+    "submitted": "Risposta inviata",
+    "waiting": "In attesa delle risposte",
+    "judgeWait": "Si sceglie la risposta",
+    "ending": "Partita conclusa",
+    "voteNow": "Vota",
+    "result": "Risposta vincente",
+    "votes": "Voti",
+    "rulesTitle": "Il tavolo",
+    "original": "Il mazzo originale",
+    "extraInfo": "Espansioni indipendenti di Lunaria",
+    "ante": "Puntata",
+    "hands": "Mani private",
+    "top3": "Ordina le risposte dalla migliore",
+    "cancelBet": "Una risposta",
+    "nextReader": "Tocca a",
+    "ok": "Continua",
+    "order": "Tocca le carte nell’ordine di lettura.",
+    "any": "Scegli le carte da cambiare.",
+    "free": "Mostra a tutti una carta che non capisci e pescane un’altra.",
+    "edit": "Modifica",
+    "unknown": "Non conosce",
+    "resumeAsk": "Sostituire la partita salvata?",
+    "active": "Partita sul dispositivo",
+    "startOver": "Nuova partita",
+    "guide": [
+      [
+        "10",
+        "Ogni persona riceve dieci carte bianche. Il regolamento assegna il primo turno di giudice a chi è andato in bagno più di recente. Scegliete il nome prima di iniziare. Il ruolo passa a sinistra a ogni mano."
+      ],
+      [
+        "1 · 2 · 3",
+        "Il giudice legge la carta nera e non risponde. Gli altri giocano in segreto il numero richiesto di bianche, nell’ordine in cui vanno lette. Con tre risposte si pescano prima due carte extra. Il testo in evidenza mostra l’abbinamento."
+      ],
+      [
+        "+1",
+        "Il giudice legge ad alta voce le combinazioni mescolate, sceglie la più divertente e assegna un punto. Solo ora appaiono i nomi. Si torna a dieci carte. Con ∞ decidete voi quando finire. Su un solo telefono passate il dispositivo solo a mano coperta."
+      ],
+      [
+        "Puntata",
+        "Con una risposta e il giudice classico puoi spendere un punto per giocare una seconda carta separata. Il vincitore della mano prende anche tutte le puntate, compresa la propria."
+      ],
+      [
+        "Regole della casa",
+        "Tutti votano esclude la propria risposta e sorteggia gli eventuali pari merito. In Eliminazione si scarta una combinazione a turno fino all’ultima. Con Podio il giudice assegna 3, 2 e 1 punto alle migliori risposte disponibili."
+      ],
+      [
+        "Carte extra",
+        "Puoi abilitare la pesca di una carta extra con Scegli 2. Prima di rispondere, Cambia permette di sostituire carte per un punto. Non la conosco rende pubblica una carta incomprensibile e ne dà un’altra, una volta per mano."
+      ],
+      [
+        "Rando e haiku",
+        "Rando pesca alla cieca e può vincere, senza fare il giudice. A differenza di Rando i bot scelgono fra le loro carte. Con Gran finale l’haiku del mazzo base viene riservato per l’ultima mano, da avviare nella schermata del risultato. Leggetelo con enfasi."
+      ]
+    ],
+    "promptExample": "Il mio segreto è _.",
+    "answerExample": "Una giraffa."
+  },
+  "en": {
+    "intro": "Read the black card and play your most outrageous answer. The Card Czar chooses without seeing any names.",
+    "adult": "For adults. Contains explicit and potentially offensive humor.",
+    "enter": "I’m 18 or older",
+    "local": "Pass the phone",
+    "connect": "Multiple devices",
+    "solo": "Play with bots",
+    "packs": "Decks",
+    "base": "Original · 1.5",
+    "after": "Off Script",
+    "chat": "Group Chat",
+    "custom": "My cards",
+    "packHelp": "Mix decks or play an expansion on its own. Personal cards stay in the language you wrote them in.",
+    "save": "Save",
+    "erase": "Remove",
+    "choose": "Choose a .txt file",
+    "paste": "Paste or write one card per line. Use _ for each blank, up to three. Brackets use the first alternative.",
+    "limit": "UTF-8 files up to 512 KB. Maximum 216 characters per prompt and 116 per answer.",
+    "white": "Answers",
+    "black": "Prompts",
+    "invalid": "Check lines",
+    "duplicates": "Duplicates skipped",
+    "tooBig": "File too large or unreadable.",
+    "empty": "Not enough prompts or answers. Add a deck or more cards.",
+    "saved": "Cards saved on this device.",
+    "saveFail": "Storage full. Copy your text before closing.",
+    "first": "First Card Czar",
+    "target": "Points to win",
+    "extras": "House rules",
+    "classic": "Card Czar",
+    "vote": "Everyone votes",
+    "last": "Elimination",
+    "rank": "Top three",
+    "heat": "Draw an extra on Pick 2",
+    "trade": "Trade cards for 1 point",
+    "explain": "Never Have I Ever",
+    "happy": "Happy Ending · Haiku",
+    "gamble": "Gambling",
+    "rando": "Rando Cardrissian",
+    "need": "At least 3 players including bots.",
+    "people": "People",
+    "bots": "Bots",
+    "more": "More options",
+    "round": "Round",
+    "next": "Next round",
+    "finale": "Final haiku",
+    "finish": "End game",
+    "pick": "Pick",
+    "show": "Show my hand",
+    "hide": "Hide",
+    "pass": "Pass the phone to",
+    "private": "For your eyes only.",
+    "answer": "Submit",
+    "judge": "Card Czar",
+    "decide": "Award",
+    "discard": "Eliminate",
+    "read": "Read answers",
+    "bet": "2 answers · −1 point",
+    "exchange": "Trade",
+    "report": "Declare",
+    "submitted": "Answer sent",
+    "waiting": "Waiting for answers",
+    "judgeWait": "Choosing an answer",
+    "ending": "Game over",
+    "voteNow": "Vote",
+    "result": "Winning answer",
+    "votes": "Votes",
+    "rulesTitle": "The table",
+    "original": "Original deck",
+    "extraInfo": "Unofficial Lunaria expansions",
+    "ante": "Gambling",
+    "hands": "Private hands",
+    "top3": "Rank answers, best first",
+    "cancelBet": "One answer",
+    "nextReader": "Your turn",
+    "ok": "Continue",
+    "order": "Tap the cards in reading order.",
+    "any": "Pick cards to trade.",
+    "free": "Show everyone a card you don’t understand and draw another.",
+    "edit": "Edit",
+    "unknown": "Doesn’t know",
+    "resumeAsk": "Replace your saved game?",
+    "active": "Game on this device",
+    "startOver": "New game",
+    "guide": [
+      [
+        "10",
+        "Each player starts with ten white cards. The official first Card Czar is the person who most recently pooped. Select their name before starting. The role rotates every round."
+      ],
+      [
+        "1 · 2 · 3",
+        "The Card Czar reads the black card aloud and sits out. Everyone else secretly plays the required number of white cards in reading order. For Pick 3, draw two extra cards first. The highlighted text previews your entry."
+      ],
+      [
+        "+1",
+        "The Card Czar reads the shuffled combinations aloud and awards a point to the funniest one. Names are revealed and hands refill to ten. With ∞ you decide when to end. Sharing one phone? Hide each hand before passing it on."
+      ],
+      [
+        "Gambling",
+        "On single-pick cards in classic mode you may spend a point to enter a second independent answer. The winner also gets all the wagers, including their own."
+      ],
+      [
+        "House rules",
+        "In Everyone votes you cannot vote for yourself. Ties are settled randomly. With Elimination take turns removing one combination until one is left. In Top three the Card Czar gives 3, 2 and 1 point to the best available entries."
+      ],
+      [
+        "Extra cards",
+        "Packing Heat adds a card before Pick 2. Before you play, trade cards for a point or use Never Have I Ever to show everyone a card you don’t understand and replace it once per round."
+      ],
+      [
+        "Rando and haiku",
+        "Rando draws blindly, can win points and never judges. Other bots choose from their own hands. Happy Ending reserves the original haiku prompt for a final round you can start after a result. Read it dramatically."
+      ]
+    ],
+    "promptExample": "My secret is _.",
+    "answerExample": "A giraffe."
+  },
   "de": {
-    "intro": "Schwarze Karte vorlesen, die lustigste Antwort spielen und anonym wählen.",
+    "intro": "Lies die schwarze Karte vor und spiele deine absurdeste Antwort. Die Namen bleiben bis zur Entscheidung verborgen.",
     "adult": "Nur für Erwachsene. Der Humor kann anstößig sein.",
     "enter": "Ich bin mindestens 18",
     "local": "Ein Gerät",
@@ -121,13 +309,50 @@ const translated={
     "free": "Zeige eine unbekannte Karte und ziehe eine neue.",
     "unknown": "Kennt diese Karte nicht",
     "extraInfo": "Inoffizielle Lunaria-Erweiterungen",
-    "deal": "Jeder erhält zehn weiße Karten. Der Richter liest die schwarze Karte vor und spielt nicht mit.",
-    "submit": "Alle anderen wählen verdeckt in Lesereihenfolge. Für drei Antworten vorher zwei Karten ziehen.",
-    "score": "Der Richter vergibt anonym einen Punkt. Danach auf zehn auffüllen und den Richter wechseln. Mit ∞ endet die Partie auf Wunsch.",
-    "variants": "Kein Votum für sich selbst. Gleichstand wird ausgelost. Bei Ausscheiden bleibt eine Kombination übrig. Die Top 3 erhalten 3, 2 und 1 Punkt."
+    "more": "Weitere Optionen",
+    "rulesTitle": "Am Tisch",
+    "original": "Originaldeck",
+    "ante": "Einsatz",
+    "hands": "Handkarten",
+    "nextReader": "Am Zug",
+    "edit": "Bearbeiten",
+    "active": "Spiel auf diesem Gerät",
+    "promptExample": "Mein Geheimnis ist _.",
+    "answerExample": "Eine Giraffe.",
+    "rando": "Rando Cardrissian",
+    "guide": [
+      [
+        "10",
+        "Jeder erhält zehn weiße Karten. Der Richter liest die schwarze Karte vor und spielt nicht mit."
+      ],
+      [
+        "1 · 2 · 3",
+        "Alle anderen wählen verdeckt in Lesereihenfolge. Für drei Antworten vorher zwei Karten ziehen."
+      ],
+      [
+        "+1",
+        "Der Richter wählt die lustigste Antwort, ohne die Namen zu sehen. Dafür gibt es einen Punkt. Füllt die Hände wieder auf zehn Karten auf und wechselt den Richter. Mit ∞ bestimmt ihr, wann die Partie endet."
+      ],
+      [
+        "Einsatz",
+        "Bei einer einzelnen Antwort kannst du im klassischen Modus für 1 Punkt eine zweite, separate Antwort abgeben. Wer gewinnt, erhält alle Einsätze."
+      ],
+      [
+        "Hausregeln",
+        "Kein Votum für sich selbst. Gleichstand wird ausgelost. Bei Ausscheiden bleibt eine Kombination übrig. Die Top 3 erhalten 3, 2 und 1 Punkt."
+      ],
+      [
+        "Kartensets",
+        "Bei zwei Karten eine nachziehen · Karten für 1 Punkt tauschen · Zeige eine unbekannte Karte und ziehe eine neue."
+      ],
+      [
+        "Haiku-Finale",
+        "Rando zieht blind, kann gewinnen und richtet nie. Beim Haiku-Finale bleibt die Haiku-Karte aus dem Grundspiel für die letzte Runde reserviert."
+      ]
+    ]
   },
   "fr": {
-    "intro": "Lisez la carte noire et jouez une réponse absurde. Le juge choisit à l’aveugle.",
+    "intro": "Lis la carte noire et joue ta réponse la plus absurde. Le juge choisit sans voir les noms.",
     "adult": "Pour adultes. Humour explicite et parfois offensant.",
     "enter": "J’ai au moins 18 ans",
     "local": "Un seul téléphone",
@@ -201,13 +426,50 @@ const translated={
     "free": "Montre une carte inconnue et pioches-en une autre.",
     "unknown": "Ne connaît pas",
     "extraInfo": "Extensions indépendantes de Lunaria",
-    "deal": "Chacun reçoit dix cartes blanches. Le juge lit la noire sans jouer.",
-    "submit": "Les autres répondent en secret dans l’ordre de lecture. Pour trois réponses, piochez deux cartes avant.",
-    "score": "Le juge attribue un point à la combinaison anonyme de son choix. Revenez à dix cartes et changez de juge. Avec ∞, vous choisissez quand arrêter.",
-    "variants": "Pas de vote pour soi-même. Les égalités sont tirées au sort. Éliminez les choix à tour de rôle ou donnez 3, 2 et 1 point au podium."
+    "more": "Plus d’options",
+    "rulesTitle": "La table",
+    "original": "Paquet d’origine",
+    "ante": "Mise",
+    "hands": "Mains cachées",
+    "nextReader": "Au tour de",
+    "edit": "Modifier",
+    "active": "Partie sur cet appareil",
+    "promptExample": "Mon secret, c’est _.",
+    "answerExample": "Une girafe.",
+    "rando": "Rando Cardrissian",
+    "guide": [
+      [
+        "10",
+        "Chacun reçoit dix cartes blanches. Le juge lit la noire sans jouer."
+      ],
+      [
+        "1 · 2 · 3",
+        "Les autres répondent en secret dans l’ordre de lecture. Pour trois réponses, piochez deux cartes avant."
+      ],
+      [
+        "+1",
+        "Le juge attribue un point à la combinaison anonyme de son choix. Revenez à dix cartes et changez de juge. Avec ∞, vous choisissez quand arrêter."
+      ],
+      [
+        "Mise",
+        "Avec le juge classique et une seule réponse demandée, mise 1 point pour proposer une seconde réponse distincte. La personne qui gagne remporte toutes les mises."
+      ],
+      [
+        "Règles maison",
+        "Pas de vote pour soi-même. Les égalités sont tirées au sort. Éliminez les choix à tour de rôle ou donnez 3, 2 et 1 point au podium."
+      ],
+      [
+        "Paquets",
+        "Une carte en plus pour deux réponses · Échanger pour 1 point · Montre une carte inconnue et pioches-en une autre."
+      ],
+      [
+        "Final en haïku",
+        "Rando pioche au hasard et peut gagner sans jamais être juge. Le final en haïku réserve la carte haïku du jeu de base pour la dernière manche."
+      ]
+    ]
   },
   "es": {
-    "intro": "Leed la carta negra y jugad la respuesta más absurda. El juez elige a ciegas.",
+    "intro": "Lee la carta negra y juega la respuesta más absurda. El juez elige sin ver los nombres.",
     "adult": "Solo para adultos. Humor explícito y a veces ofensivo.",
     "enter": "Tengo al menos 18 años",
     "local": "Un teléfono",
@@ -281,13 +543,50 @@ const translated={
     "free": "Enseña una carta que no entiendas y roba otra.",
     "unknown": "No conoce",
     "extraInfo": "Expansiones independientes de Lunaria",
-    "deal": "Cada persona recibe diez cartas blancas. El juez lee la negra sin jugar.",
-    "submit": "Los demás contestan en secreto en el orden de lectura. Para elegir tres, robad dos antes.",
-    "score": "El juez da un punto a la mejor respuesta anónima. Reponed hasta diez y cambiad de juez. Con ∞ decidís cuándo terminar.",
-    "variants": "No puedes votarte. Los empates se sortean. Eliminad por turnos hasta dejar una opción o dad 3, 2 y 1 punto al podio."
+    "more": "Más opciones",
+    "rulesTitle": "La mesa",
+    "original": "Mazo original",
+    "ante": "Apuesta",
+    "hands": "Manos ocultas",
+    "nextReader": "Turno de",
+    "edit": "Editar",
+    "active": "Partida en este dispositivo",
+    "promptExample": "Mi secreto es _.",
+    "answerExample": "Una jirafa.",
+    "rando": "Rando Cardrissian",
+    "guide": [
+      [
+        "10",
+        "Cada persona recibe diez cartas blancas. El juez lee la negra sin jugar."
+      ],
+      [
+        "1 · 2 · 3",
+        "Los demás contestan en secreto en el orden de lectura. Para elegir tres, robad dos antes."
+      ],
+      [
+        "+1",
+        "El juez da un punto a la mejor respuesta anónima. Reponed hasta diez y cambiad de juez. Con ∞ decidís cuándo terminar."
+      ],
+      [
+        "Apuesta",
+        "Con el juez clásico, si solo se pide una respuesta, puedes apostar 1 punto para enviar otra por separado. Quien gana se lleva todas las apuestas."
+      ],
+      [
+        "Reglas de la casa",
+        "No puedes votarte. Los empates se sortean. Eliminad por turnos hasta dejar una opción o dad 3, 2 y 1 punto al podio."
+      ],
+      [
+        "Mazos",
+        "Carta extra al elegir dos · Cambiar cartas por 1 punto · Enseña una carta que no entiendas y roba otra."
+      ],
+      [
+        "Final con haiku",
+        "Rando roba al azar y puede ganar, pero nunca hace de juez. El final con haiku reserva la carta de haiku del mazo original para la última ronda."
+      ]
+    ]
   },
   "pt": {
-    "intro": "Lê a carta preta e joga a resposta mais absurda. O juiz escolhe às cegas.",
+    "intro": "Lê a carta preta e joga a resposta mais absurda. O juiz escolhe sem ver os nomes.",
     "adult": "Só para adultos. Humor explícito e por vezes ofensivo.",
     "enter": "Tenho pelo menos 18 anos",
     "local": "Um telemóvel",
@@ -361,13 +660,50 @@ const translated={
     "free": "Mostra uma carta que não conheças e tira outra.",
     "unknown": "Não conhece",
     "extraInfo": "Expansões independentes de Lunaria",
-    "deal": "Cada pessoa recebe dez cartas brancas. O juiz lê a preta e não joga.",
-    "submit": "Os outros respondem em segredo e por ordem. Para escolher três, tira primeiro duas cartas.",
-    "score": "O juiz atribui um ponto à melhor resposta anónima. Reponham dez cartas e mudem de juiz. Com ∞ decidem quando terminar.",
-    "variants": "Não podes votar em ti. Desempate por sorteio. Eliminem uma opção à vez ou atribuam 3, 2 e 1 ponto ao pódio."
+    "more": "Mais opções",
+    "rulesTitle": "A mesa",
+    "original": "Baralho original",
+    "ante": "Aposta",
+    "hands": "Mãos ocultas",
+    "nextReader": "É a vez de",
+    "edit": "Editar",
+    "active": "Partida neste dispositivo",
+    "promptExample": "O meu segredo é _.",
+    "answerExample": "Uma girafa.",
+    "rando": "Rando Cardrissian",
+    "guide": [
+      [
+        "10",
+        "Cada pessoa recebe dez cartas brancas. O juiz lê a preta e não joga."
+      ],
+      [
+        "1 · 2 · 3",
+        "Os outros respondem em segredo e por ordem. Para escolher três, tira primeiro duas cartas."
+      ],
+      [
+        "+1",
+        "O juiz dá um ponto à melhor resposta sem ver os nomes. Voltem a ter dez cartas na mão e mudem de juiz. Com ∞ decidem quando terminar."
+      ],
+      [
+        "Aposta",
+        "Com o juiz clássico, se só for pedida uma resposta, podes apostar 1 ponto para dar outra em separado. Quem ganha recebe todas as apostas."
+      ],
+      [
+        "Regras da casa",
+        "Não podes votar em ti. Desempate por sorteio. Eliminem uma opção à vez ou atribuam 3, 2 e 1 ponto ao pódio."
+      ],
+      [
+        "Baralhos",
+        "Carta extra ao escolher duas · Trocar cartas por 1 ponto · Mostra uma carta que não conheças e tira outra."
+      ],
+      [
+        "Final com haiku",
+        "O Rando tira cartas ao acaso e pode ganhar, mas nunca é juiz. O final com haiku reserva a carta de haiku do baralho original para a última ronda."
+      ]
+    ]
   },
   "sv": {
-    "intro": "Läs det svarta kortet. Spela ditt galnaste svar. Domaren väljer anonymt.",
+    "intro": "Läs det svarta kortet och spela ditt galnaste svar. Domaren väljer utan att se namnen.",
     "adult": "För vuxna. Grov humor som kan uppfattas som stötande.",
     "enter": "Jag är minst 18 år",
     "local": "En telefon",
@@ -441,13 +777,50 @@ const translated={
     "free": "Visa ett okänt kort och dra ett nytt.",
     "unknown": "Känner inte till",
     "extraInfo": "Fristående Lunaria-tillägg",
-    "deal": "Alla får tio vita kort. Domaren läser det svarta kortet utan att spela.",
-    "submit": "Övriga svarar i hemlighet i läsordning. Dra två extra innan du väljer tre.",
-    "score": "Domaren ger det bästa anonyma svaret en poäng. Fyll på till tio och byt domare. Med ∞ väljer ni när ni slutar.",
-    "variants": "Rösta inte på dig själv. Oavgjort avgörs genom lottning. Slå ut ett svar i taget eller dela ut 3, 2 och 1 poäng."
+    "more": "Fler alternativ",
+    "rulesTitle": "Bordet",
+    "original": "Originallek",
+    "ante": "Insats",
+    "hands": "Dolda händer",
+    "nextReader": "På tur",
+    "edit": "Redigera",
+    "active": "Spel på den här enheten",
+    "promptExample": "Min hemlighet är _.",
+    "answerExample": "En giraff.",
+    "rando": "Rando Cardrissian",
+    "guide": [
+      [
+        "10",
+        "Alla får tio vita kort. Domaren läser det svarta kortet utan att spela."
+      ],
+      [
+        "1 · 2 · 3",
+        "Övriga svarar i hemlighet i läsordning. Dra två extra innan du väljer tre."
+      ],
+      [
+        "+1",
+        "Domaren ger det bästa anonyma svaret en poäng. Fyll på till tio och byt domare. Med ∞ väljer ni när ni slutar."
+      ],
+      [
+        "Insats",
+        "Med en vanlig domare och ett enda svar kan du satsa 1 poäng för att lämna ett separat svar till. Vinnaren får alla insatser."
+      ],
+      [
+        "Husregler",
+        "Rösta inte på dig själv. Oavgjort avgörs genom lottning. Slå ut ett svar i taget eller dela ut 3, 2 och 1 poäng."
+      ],
+      [
+        "Kortlekar",
+        "Extra kort vid två svar · Byt kort för 1 poäng · Visa ett okänt kort och dra ett nytt."
+      ],
+      [
+        "Haiku som avslutning",
+        "Rando drar kort på måfå och kan vinna men är aldrig domare. Med haiku som avslutning sparas haikukortet ur grundleken till sista rundan."
+      ]
+    ]
   },
   "fi": {
-    "intro": "Lue musta kortti ja valitse hauskin vastauksesi. Tuomari ei näe nimiä.",
+    "intro": "Lue musta kortti ja pelaa hauskin vastauksesi. Tuomari ei näe nimiä.",
     "adult": "Vain aikuisille. Huumori voi olla loukkaavaa.",
     "enter": "Olen vähintään 18-vuotias",
     "local": "Yksi puhelin",
@@ -521,13 +894,50 @@ const translated={
     "free": "Näytä tuntematon kortti ja nosta uusi.",
     "unknown": "Ei tunne",
     "extraInfo": "Lunarian omat lisäosat",
-    "deal": "Jokainen saa kymmenen valkoista korttia. Tuomari lukee mustan kortin eikä vastaa.",
-    "submit": "Muut valitsevat vastaukset salassa lukujärjestyksessä. Nosta kaksi ennen kolmen valintaa.",
-    "score": "Tuomari antaa pisteen parhaalle nimettömälle vastaukselle. Täydennä käsi kymmeneen ja vaihda tuomaria. ∞ sallii vapaan lopetuksen.",
-    "variants": "Itseä ei voi äänestää. Tasatilanne arvotaan. Pudottakaa yksi vastaus kerrallaan tai jakakaa 3, 2 ja 1 pistettä."
+    "more": "Lisää vaihtoehtoja",
+    "rulesTitle": "Pelipöytä",
+    "original": "Alkuperäinen pakka",
+    "ante": "Panos",
+    "hands": "Piilotetut käsikortit",
+    "nextReader": "Vuorossa",
+    "edit": "Muokkaa",
+    "active": "Peli tällä laitteella",
+    "promptExample": "Salaisuuteni on _.",
+    "answerExample": "Kirahvi.",
+    "rando": "Rando Cardrissian",
+    "guide": [
+      [
+        "10",
+        "Jokainen saa kymmenen valkoista korttia. Tuomari lukee mustan kortin eikä vastaa."
+      ],
+      [
+        "1 · 2 · 3",
+        "Muut valitsevat vastaukset salassa lukujärjestyksessä. Nosta kaksi ennen kolmen valintaa."
+      ],
+      [
+        "+1",
+        "Tuomari antaa pisteen parhaalle nimettömälle vastaukselle. Täydennä käsi kymmeneen ja vaihda tuomaria. ∞ sallii vapaan lopetuksen."
+      ],
+      [
+        "Panos",
+        "Kun pelissä on tavallinen tuomari ja vastauksia tarvitaan vain yksi, voit panostaa 1 pisteen ja antaa toisen erillisen vastauksen. Voittaja saa kaikki panokset."
+      ],
+      [
+        "Omat säännöt",
+        "Itseä ei voi äänestää. Tasatilanne arvotaan. Pudottakaa yksi vastaus kerrallaan tai jakakaa 3, 2 ja 1 pistettä."
+      ],
+      [
+        "Pakat",
+        "Lisäkortti kahden valinnassa · Vaihda kortit yhdellä pisteellä · Näytä tuntematon kortti ja nosta uusi."
+      ],
+      [
+        "Loppuhaiku",
+        "Rando nostaa kortit satunnaisesti ja voi voittaa, mutta ei toimi tuomarina. Loppuhaiku säästää peruspakan haikukortin viimeiselle kierrokselle."
+      ]
+    ]
   },
   "cs": {
-    "intro": "Přečti černou kartu a zahraj nejvtipnější odpověď. Soudce nevidí jména.",
+    "intro": "Přečti černou kartu a zahraj co nejvtipnější odpověď. Soudce nevidí jména hráčů.",
     "adult": "Jen pro dospělé. Otevřený humor může být urážlivý.",
     "enter": "Je mi alespoň 18 let",
     "local": "Jeden telefon",
@@ -570,7 +980,7 @@ const translated={
     "save": "Uložit",
     "erase": "Vymazat",
     "choose": "Vybrat soubor .txt",
-    "paste": "Jedna karta na řádek, _ pro každou mezeru, nejvýše tři. Použije se první možnost v závorkách.",
+    "paste": "Napiš jednu kartu na každý řádek. Pro každé prázdné místo použij _ (nejvýše třikrát). Z hranatých závorek se použije první možnost.",
     "limit": "UTF-8 do 512 kB. Nejvýše 216 znaků pro otázku a 116 pro odpověď.",
     "white": "Odpovědi",
     "black": "Otázky",
@@ -601,13 +1011,50 @@ const translated={
     "free": "Ukaž neznámou kartu a vezmi si jinou.",
     "unknown": "Nezná",
     "extraInfo": "Neoficiální rozšíření Lunaria",
-    "deal": "Každý dostane deset bílých karet. Soudce čte černou kartu a neodpovídá.",
-    "submit": "Ostatní odpovídají tajně v pořadí čtení. Před výběrem tří si vezmi dvě navíc.",
-    "score": "Soudce dá nejlepší anonymní odpovědi bod. Doplňte do deseti a vystřídejte soudce. S ∞ určíte konec vy.",
-    "variants": "Nelze hlasovat pro sebe. Při shodě rozhodne los. Vyřazujte po jedné odpovědi nebo udělte 3, 2 a 1 bod."
+    "more": "Další možnosti",
+    "rulesTitle": "U stolu",
+    "original": "Původní balíček",
+    "ante": "Sázka",
+    "hands": "Skryté karty",
+    "nextReader": "Na řadě je",
+    "edit": "Upravit",
+    "active": "Hra na tomto zařízení",
+    "promptExample": "Moje tajemství je _.",
+    "answerExample": "Žirafa.",
+    "rando": "Rando Cardrissian",
+    "guide": [
+      [
+        "10",
+        "Každý dostane deset bílých karet. Soudce čte černou kartu a neodpovídá."
+      ],
+      [
+        "1 · 2 · 3",
+        "Ostatní tajně vyberou požadovaný počet bílých karet v pořadí, v jakém se mají přečíst. Při výběru tří karet si nejdřív vezmi dvě navíc."
+      ],
+      [
+        "+1",
+        "Soudce přidělí bod nejvtipnější odpovědi. Pak se ukážou jména, všichni si doplní karty do deseti a soudce se vystřídá. Při volbě ∞ rozhodujete o konci hry sami."
+      ],
+      [
+        "Sázka",
+        "V klasickém režimu se soudcem můžeš u karty s jednou odpovědí vsadit 1 bod a zahrát druhou samostatnou odpověď. Vítěz získá všechny sázky."
+      ],
+      [
+        "Vlastní pravidla",
+        "Nelze hlasovat pro sebe. Při shodě rozhodne los. Vyřazujte po jedné odpovědi nebo udělte 3, 2 a 1 bod."
+      ],
+      [
+        "Balíčky",
+        "Karta navíc při výběru dvou · Výměna karet za 1 bod · Ukaž neznámou kartu a vezmi si jinou."
+      ],
+      [
+        "Závěrečné haiku",
+        "Rando tahá naslepo a může vyhrát, ale nikdy není soudcem. Při hře se závěrečným haiku se karta haiku ze základního balíčku odloží na poslední kolo."
+      ]
+    ]
   },
   "pl": {
-    "intro": "Przeczytaj czarną kartę i zagraj najzabawniejszą odpowiedź. Sędzia wybiera anonimowo.",
+    "intro": "Przeczytaj czarną kartę i zagraj najzabawniejszą odpowiedź. Sędzia wybiera, nie widząc imion graczy.",
     "adult": "Tylko dla dorosłych. Humor może być obraźliwy.",
     "enter": "Mam co najmniej 18 lat",
     "local": "Jeden telefon",
@@ -681,10 +1128,47 @@ const translated={
     "free": "Pokaż nieznaną kartę i dobierz inną.",
     "unknown": "Nie zna",
     "extraInfo": "Niezależne dodatki Lunarii",
-    "deal": "Każdy dostaje dziesięć białych kart. Sędzia czyta czarną kartę i nie odpowiada.",
-    "submit": "Pozostali odpowiadają w tajemnicy w kolejności czytania. Przed wybraniem trzech dobierz dwie karty.",
-    "score": "Sędzia daje punkt najlepszej anonimowej odpowiedzi. Uzupełnijcie do dziesięciu i zmieńcie sędziego. ∞ oznacza dowolny koniec.",
-    "variants": "Nie można głosować na siebie. Remisy rozstrzyga los. Odrzucajcie po jednej odpowiedzi lub przyznajcie 3, 2 i 1 punkt."
+    "more": "Więcej opcji",
+    "rulesTitle": "Przy stole",
+    "original": "Oryginalna talia",
+    "ante": "Stawka",
+    "hands": "Zakryte karty",
+    "nextReader": "Teraz gra",
+    "edit": "Edytuj",
+    "active": "Gra na tym urządzeniu",
+    "promptExample": "Mój sekret to _.",
+    "answerExample": "Żyrafa.",
+    "rando": "Rando Cardrissian",
+    "guide": [
+      [
+        "10",
+        "Każdy dostaje dziesięć białych kart. Sędzia czyta czarną kartę i nie odpowiada."
+      ],
+      [
+        "1 · 2 · 3",
+        "Pozostali odpowiadają w tajemnicy w kolejności czytania. Przed wybraniem trzech dobierz dwie karty."
+      ],
+      [
+        "+1",
+        "Sędzia daje punkt najlepszej anonimowej odpowiedzi. Uzupełnijcie do dziesięciu i zmieńcie sędziego. ∞ oznacza dowolny koniec."
+      ],
+      [
+        "Stawka",
+        "W trybie klasycznym z sędzią, gdy wymagana jest jedna odpowiedź, możesz postawić 1 punkt i zagrać drugą odpowiedź osobno. Zwycięzca zgarnia wszystkie stawki."
+      ],
+      [
+        "Zasady domowe",
+        "Nie można głosować na siebie. Remisy rozstrzyga los. Odrzucajcie po jednej odpowiedzi lub przyznajcie 3, 2 i 1 punkt."
+      ],
+      [
+        "Talie",
+        "Dodatkowa karta przy dwóch · Wymień karty za 1 punkt · Pokaż nieznaną kartę i dobierz inną."
+      ],
+      [
+        "Haiku na koniec",
+        "Rando dobiera w ciemno i może wygrać, ale nigdy nie sędziuje. W finale z haiku karta z haiku z podstawowej talii czeka do ostatniej rundy."
+      ]
+    ]
   },
   "ro": {
     "intro": "Citește cartea neagră și joacă răspunsul cel mai absurd. Arbitrul alege fără să vadă numele.",
@@ -761,10 +1245,47 @@ const translated={
     "free": "Arată o carte necunoscută și extrage alta.",
     "unknown": "Nu cunoaște",
     "extraInfo": "Extensii independente Lunaria",
-    "deal": "Fiecare primește zece cărți albe. Arbitrul citește cartea neagră și nu răspunde.",
-    "submit": "Ceilalți răspund în secret, în ordinea citirii. Ia două cărți înainte să alegi trei.",
-    "score": "Arbitrul dă un punct celui mai bun răspuns anonim. Refaceți mâna de zece și schimbați arbitrul. Cu ∞ decideți voi finalul.",
-    "variants": "Nu te poți vota. Egalitatea se decide prin tragere la sorți. Eliminați pe rând sau acordați 3, 2 și 1 punct pe podium."
+    "more": "Alte opțiuni",
+    "rulesTitle": "La masă",
+    "original": "Pachetul original",
+    "ante": "Miză",
+    "hands": "Cărți ascunse",
+    "nextReader": "Urmează",
+    "edit": "Editează",
+    "active": "Partidă pe acest dispozitiv",
+    "promptExample": "Secretul meu este _.",
+    "answerExample": "O girafă.",
+    "rando": "Rando Cardrissian",
+    "guide": [
+      [
+        "10",
+        "Fiecare primește zece cărți albe. Arbitrul citește cartea neagră și nu răspunde."
+      ],
+      [
+        "1 · 2 · 3",
+        "Ceilalți răspund în secret, în ordinea citirii. Ia două cărți înainte să alegi trei."
+      ],
+      [
+        "+1",
+        "Arbitrul dă un punct celui mai bun răspuns anonim. Refaceți mâna de zece și schimbați arbitrul. Cu ∞ decideți voi finalul."
+      ],
+      [
+        "Miză",
+        "În modul clasic cu arbitru, dacă se cere un singur răspuns, poți paria 1 punct pentru un al doilea răspuns separat. Câștigătorul ia toate mizele."
+      ],
+      [
+        "Reguli de casă",
+        "Nu te poți vota. Egalitatea se decide prin tragere la sorți. Eliminați pe rând sau acordați 3, 2 și 1 punct pe podium."
+      ],
+      [
+        "Pachete",
+        "O carte în plus la două răspunsuri · Schimbă cărți pentru 1 punct · Arată o carte necunoscută și extrage alta."
+      ],
+      [
+        "Final cu haiku",
+        "Rando trage la întâmplare și poate câștiga, dar nu este niciodată arbitru. Finalul cu haiku păstrează cartea cu haiku din pachetul de bază pentru ultima rundă."
+      ]
+    ]
   },
   "uk": {
     "intro": "Прочитай чорну картку й подай найкумеднішу відповідь. Суддя не бачить імен.",
@@ -782,7 +1303,7 @@ const translated={
     "classic": "Суддя",
     "vote": "Голосують усі",
     "last": "Вибування",
-    "rank": "Трійка кращих",
+    "rank": "Трійка найкращих",
     "people": "Люди",
     "bots": "Боти",
     "round": "Раунд",
@@ -841,13 +1362,50 @@ const translated={
     "free": "Покажи незрозумілу картку й візьми іншу.",
     "unknown": "Не знає",
     "extraInfo": "Незалежні доповнення Lunaria",
-    "deal": "Кожен отримує десять білих карток. Суддя читає чорну й не відповідає.",
-    "submit": "Інші таємно відповідають у порядку читання. Перед вибором трьох візьми дві додаткові картки.",
-    "score": "Суддя дає бал найкращій анонімній відповіді. Доберіть до десяти та змініть суддю. З ∞ ви обираєте, коли завершити.",
-    "variants": "За себе голосувати не можна. Нічия вирішується жеребом. Прибирайте відповіді по одній або дайте 3, 2 та 1 бал."
+    "more": "Інші налаштування",
+    "rulesTitle": "За столом",
+    "original": "Оригінальна колода",
+    "ante": "Ставка",
+    "hands": "Приховані картки",
+    "nextReader": "Зараз грає",
+    "edit": "Редагувати",
+    "active": "Гра на цьому пристрої",
+    "promptExample": "Моя таємниця — _.",
+    "answerExample": "Жирафа.",
+    "rando": "Rando Cardrissian",
+    "guide": [
+      [
+        "10",
+        "Кожен отримує десять білих карток. Суддя читає чорну й не відповідає."
+      ],
+      [
+        "1 · 2 · 3",
+        "Інші таємно відповідають у порядку читання. Перед вибором трьох візьми дві додаткові картки."
+      ],
+      [
+        "+1",
+        "Суддя дає бал найкращій анонімній відповіді. Доберіть до десяти та змініть суддю. З ∞ ви обираєте, коли завершити."
+      ],
+      [
+        "Ставка",
+        "У класичному режимі із суддею, якщо потрібна лише одна відповідь, можна поставити 1 бал і подати другу окрему відповідь. Переможець отримує всі ставки."
+      ],
+      [
+        "Власні правила",
+        "За себе голосувати не можна. Нічия вирішується жеребом. Прибирайте відповіді по одній або дайте 3, 2 та 1 бал."
+      ],
+      [
+        "Колоди",
+        "Додаткова картка для двох відповідей · Обмін карток за 1 бал · Покажи незрозумілу картку й візьми іншу."
+      ],
+      [
+        "Фінальне хайку",
+        "Rando бере картки навмання й може виграти, але ніколи не судить. У режимі з фінальним хайку картка з хайку з основної колоди залишається на останній раунд."
+      ]
+    ]
   },
   "ru": {
-    "intro": "Прочитай чёрную карточку и сыграй самый смешной ответ. Судья не видит имён.",
+    "intro": "Прочитай чёрную карту и сыграй самый смешной ответ. Судья не видит имён.",
     "adult": "Для взрослых. Откровенный юмор может оскорбить.",
     "enter": "Мне уже есть 18",
     "local": "Один телефон",
@@ -921,13 +1479,50 @@ const translated={
     "free": "Покажи незнакомую карту и возьми другую.",
     "unknown": "Не знает",
     "extraInfo": "Независимые дополнения Lunaria",
-    "deal": "Каждый получает десять белых карт. Судья зачитывает чёрную и не отвечает.",
-    "submit": "Остальные отвечают тайно в порядке чтения. Перед выбором трёх возьми две дополнительные карты.",
-    "score": "Судья даёт очко за лучший анонимный ответ. Доберите до десяти и смените судью. С ∞ вы сами выбираете конец игры.",
-    "variants": "За себя голосовать нельзя. Ничья решается жребием. Убирайте ответы по одному или присудите 3, 2 и 1 очко."
+    "more": "Другие настройки",
+    "rulesTitle": "За столом",
+    "original": "Оригинальная колода",
+    "ante": "Ставка",
+    "hands": "Скрытые карты",
+    "nextReader": "Сейчас играет",
+    "edit": "Изменить",
+    "active": "Игра на этом устройстве",
+    "promptExample": "Мой секрет — _.",
+    "answerExample": "Жираф.",
+    "rando": "Rando Cardrissian",
+    "guide": [
+      [
+        "10",
+        "Каждый получает десять белых карт. Судья зачитывает чёрную и не отвечает."
+      ],
+      [
+        "1 · 2 · 3",
+        "Остальные отвечают тайно в порядке чтения. Перед выбором трёх возьми две дополнительные карты."
+      ],
+      [
+        "+1",
+        "Судья даёт очко за лучший анонимный ответ. Доберите до десяти и смените судью. С ∞ вы сами выбираете конец игры."
+      ],
+      [
+        "Ставка",
+        "В классическом режиме с судьёй, если нужен один ответ, можно поставить 1 очко и дать второй независимый ответ. Победитель забирает все ставки."
+      ],
+      [
+        "Домашние правила",
+        "За себя голосовать нельзя. Ничья решается жребием. Убирайте ответы по одному или присудите 3, 2 и 1 очко."
+      ],
+      [
+        "Колоды",
+        "Лишняя карта для двух ответов · Обмен карт за 1 очко · Покажи незнакомую карту и возьми другую."
+      ],
+      [
+        "Финальное хайку",
+        "Rando тянет карты вслепую и может выиграть, но никогда не судит. В режиме с финальным хайку карта с хайку из базовой колоды откладывается до последнего раунда."
+      ]
+    ]
   },
   "zh": {
-    "intro": "朗读黑卡，打出最荒诞的回答。裁判匿名评选。",
+    "intro": "朗读黑卡，打出最荒诞的回答。裁判评选时看不到玩家姓名。",
     "adult": "仅限成人，可能包含露骨、冒犯性的幽默。",
     "enter": "我已年满 18 岁",
     "local": "共用一部手机",
@@ -1001,13 +1596,50 @@ const translated={
     "free": "展示一张不理解的牌，再抽一张。",
     "unknown": "不认识",
     "extraInfo": "Lunaria 独立扩展包",
-    "deal": "每人十张白卡。裁判朗读黑卡，不参加作答。",
-    "submit": "其余玩家按朗读顺序秘密出牌。选三张时先多抽两张。",
-    "score": "裁判匿名评选，获胜者得一分。手牌补到十张，轮换裁判。选择 ∞ 可自行决定何时结束。",
-    "variants": "不可投自己。平票时随机决定。轮流淘汰到最后一个答案，或给前三名分别加3、2、1分。"
+    "more": "更多选项",
+    "rulesTitle": "牌桌",
+    "original": "原版牌组",
+    "ante": "押注",
+    "hands": "隐藏手牌",
+    "nextReader": "轮到",
+    "edit": "编辑",
+    "active": "本机对局",
+    "promptExample": "我的秘密是_。",
+    "answerExample": "一只长颈鹿。",
+    "rando": "Rando Cardrissian",
+    "guide": [
+      [
+        "10",
+        "每人十张白卡。裁判朗读黑卡，不参加作答。"
+      ],
+      [
+        "1 · 2 · 3",
+        "其余玩家按朗读顺序秘密出牌。选三张时先多抽两张。"
+      ],
+      [
+        "+1",
+        "裁判匿名评选，获胜者得一分。手牌补到十张，轮换裁判。选择 ∞ 可自行决定何时结束。"
+      ],
+      [
+        "押注",
+        "在经典裁判模式下，如果只需提交一个回答，你可以押 1 分，再单独提交一个回答。赢家获得所有押分。"
+      ],
+      [
+        "自定义规则",
+        "不可投自己。平票时随机决定。轮流淘汰到最后一个答案，或给前三名分别加3、2、1分。"
+      ],
+      [
+        "牌组",
+        "选两张时多抽一张 · 用一分换牌 · 展示一张不理解的牌，再抽一张。"
+      ],
+      [
+        "俳句终局",
+        "Rando 随机抽牌，可以获胜，但不担任裁判。启用俳句终局后，基础牌组中的俳句牌会留到最后一轮。"
+      ]
+    ]
   },
   "ja": {
-    "intro": "黒いカードを読み、一番面白い答えを出そう。審判には名前が見えません。",
+    "intro": "黒いカードを読み、一番面白い答えを出しましょう。審判には名前が見えません。",
     "adult": "成人向けです。露骨で不快に感じる表現があります。",
     "enter": "18歳以上です",
     "local": "1台で遊ぶ",
@@ -1022,7 +1654,7 @@ const translated={
     "classic": "審判",
     "vote": "全員投票",
     "last": "勝ち残り",
-    "rank": "上位3位",
+    "rank": "上位3つ",
     "people": "人数",
     "bots": "ボット",
     "round": "ラウンド",
@@ -1081,10 +1713,47 @@ const translated={
     "free": "分からないカードを公開して1枚引きます。",
     "unknown": "分からないカード",
     "extraInfo": "Lunaria 非公式拡張",
-    "deal": "全員に白いカードを10枚配ります。審判は黒いカードを読み、自分は回答しません。",
-    "submit": "他の人は読む順番に、秘密で回答します。3枚選ぶ場合は先に2枚引きます。",
-    "score": "審判は匿名の回答を選び、1点を与えます。10枚に補充して審判を交代します。∞では自由に終了できます。",
-    "variants": "自分には投票できません。同票は抽選です。順番に1つずつ除外するか、上位に3、2、1点を与えます。"
+    "more": "その他の設定",
+    "rulesTitle": "テーブル",
+    "original": "オリジナルデッキ",
+    "ante": "賭け点",
+    "hands": "非公開の手札",
+    "nextReader": "次のプレイヤー",
+    "edit": "編集",
+    "active": "この端末のゲーム",
+    "promptExample": "私の秘密は_です。",
+    "answerExample": "キリン。",
+    "rando": "Rando Cardrissian",
+    "guide": [
+      [
+        "10",
+        "全員に白いカードを10枚配ります。審判は黒いカードを読み、自分は回答しません。"
+      ],
+      [
+        "1 · 2 · 3",
+        "他の人は読む順番に、秘密で回答します。3枚選ぶ場合は先に2枚引きます。"
+      ],
+      [
+        "+1",
+        "審判は匿名の回答を選び、1点を与えます。10枚に補充して審判を交代します。∞では自由に終了できます。"
+      ],
+      [
+        "賭け点",
+        "通常の審判制で回答が1つのときは、1点を賭けると別の回答をもう1つ出せます。勝者は全員の賭け点を獲得します。"
+      ],
+      [
+        "ハウスルール",
+        "自分には投票できません。同票は抽選です。順番に1つずつ除外するか、上位に3、2、1点を与えます。"
+      ],
+      [
+        "デッキ",
+        "2枚選ぶとき1枚追加 · 1点で手札を交換 · 分からないカードを公開して1枚引きます。"
+      ],
+      [
+        "俳句で締める",
+        "Rando は無作為にカードを引きます。得点できますが、審判にはなりません。「俳句で締める」では基本デッキの俳句カードを最終ラウンドまで取っておきます。"
+      ]
+    ]
   },
   "ko": {
     "intro": "검은 카드를 읽고 가장 엉뚱한 답을 내세요. 심판은 이름을 볼 수 없어요.",
@@ -1102,7 +1771,7 @@ const translated={
     "classic": "심판",
     "vote": "전원 투표",
     "last": "탈락 방식",
-    "rank": "상위 3명",
+    "rank": "상위 답변 3개",
     "people": "인원",
     "bots": "봇",
     "round": "라운드",
@@ -1161,10 +1830,47 @@ const translated={
     "free": "모르는 카드 한 장을 공개하고 새 카드를 뽑으세요.",
     "unknown": "모르는 카드",
     "extraInfo": "Lunaria 독립 확장팩",
-    "deal": "각자 흰 카드 열 장을 받습니다. 심판은 검은 카드를 읽고 답하지 않아요.",
-    "submit": "다른 사람은 읽을 순서대로 몰래 답합니다. 세 장을 고를 때는 먼저 두 장 더 받습니다.",
-    "score": "심판이 익명 답변 하나에 1점을 줍니다. 다시 열 장을 채우고 심판을 바꿉니다. ∞는 원할 때 끝냅니다.",
-    "variants": "자신에게 투표할 수 없어요. 동점은 추첨합니다. 한 장씩 탈락시키거나 상위 세 답변에 3점, 2점, 1점을 줍니다."
+    "more": "추가 설정",
+    "rulesTitle": "테이블",
+    "original": "기본 덱",
+    "ante": "건 점수",
+    "hands": "비공개 손패",
+    "nextReader": "다음 차례",
+    "edit": "편집",
+    "active": "이 기기의 게임",
+    "promptExample": "내 비밀은 _입니다.",
+    "answerExample": "기린.",
+    "rando": "Rando Cardrissian",
+    "guide": [
+      [
+        "10",
+        "각자 흰 카드 열 장을 받습니다. 심판은 검은 카드를 읽고 답하지 않아요."
+      ],
+      [
+        "1 · 2 · 3",
+        "다른 사람은 읽을 순서대로 몰래 답합니다. 세 장을 고를 때는 먼저 두 장 더 받습니다."
+      ],
+      [
+        "+1",
+        "심판이 익명 답변 하나에 1점을 줍니다. 다시 열 장을 채우고 심판을 바꿉니다. ∞는 원할 때 끝냅니다."
+      ],
+      [
+        "건 점수",
+        "기본 심판 방식에서 답을 하나만 내는 경우 1점을 걸고 두 번째 답을 따로 낼 수 있어요. 승자가 모두가 건 점수를 가져가요."
+      ],
+      [
+        "추가 규칙",
+        "자신에게 투표할 수 없어요. 동점은 추첨합니다. 한 장씩 탈락시키거나 상위 세 답변에 3점, 2점, 1점을 줍니다."
+      ],
+      [
+        "카드 덱",
+        "두 장 선택 시 한 장 더 받기 · 1점으로 카드 교환 · 모르는 카드 한 장을 공개하고 새 카드를 뽑으세요."
+      ],
+      [
+        "하이쿠로 마무리",
+        "Rando는 무작위로 카드를 뽑고 이길 수도 있지만 심판은 맡지 않아요. 하이쿠로 마무리하면 기본 덱의 하이쿠 카드를 마지막 라운드까지 남겨 둬요."
+      ]
+    ]
   },
   "ar": {
     "intro": "اقرأ البطاقة السوداء والعب أطرف إجابة. يختار الحكم دون رؤية الأسماء.",
@@ -1241,10 +1947,47 @@ const translated={
     "free": "اعرض بطاقة لا تفهمها واسحب بديلًا.",
     "unknown": "لا يعرف",
     "extraInfo": "إضافات مستقلة من Lunaria",
-    "deal": "يحصل كل لاعب على عشر بطاقات بيضاء. يقرأ الحكم البطاقة السوداء ولا يجيب.",
-    "submit": "يختار الآخرون إجاباتهم سرًا بترتيب القراءة. اسحب بطاقتين إضافيتين قبل اختيار ثلاث.",
-    "score": "يمنح الحكم نقطة لأفضل إجابة مجهولة. أكمل يدك إلى عشر بطاقات ثم يتغير الحكم. مع ∞ تحددون وقت النهاية.",
-    "variants": "لا تصوّت لنفسك. يحسم التعادل بالقرعة. استبعدوا إجابة بالتناوب حتى تبقى واحدة أو امنحوا ثلاث نقاط ثم نقطتين ثم نقطة."
+    "more": "خيارات أخرى",
+    "rulesTitle": "الطاولة",
+    "original": "المجموعة الأصلية",
+    "ante": "الرهان",
+    "hands": "الأوراق المخفية",
+    "nextReader": "الدور على",
+    "edit": "تعديل",
+    "active": "مباراة على هذا الجهاز",
+    "promptExample": "سرّي هو _.",
+    "answerExample": "زرافة.",
+    "rando": "Rando Cardrissian",
+    "guide": [
+      [
+        "10",
+        "يحصل كل لاعب على عشر بطاقات بيضاء. يقرأ الحكم البطاقة السوداء ولا يجيب."
+      ],
+      [
+        "1 · 2 · 3",
+        "يختار الآخرون إجاباتهم سرًا بترتيب القراءة. اسحب بطاقتين إضافيتين قبل اختيار ثلاث."
+      ],
+      [
+        "+1",
+        "يمنح الحكم نقطة لأفضل إجابة مجهولة. أكمل يدك إلى عشر بطاقات ثم يتغير الحكم. مع ∞ تحددون وقت النهاية."
+      ],
+      [
+        "الرهان",
+        "في الوضع التقليدي مع حكم، إذا كانت البطاقة تتطلب إجابة واحدة فيمكنك الرهان بنقطة لتقديم إجابة ثانية مستقلة. يحصل الفائز على جميع الرهانات."
+      ],
+      [
+        "قواعد خاصة",
+        "لا تصوّت لنفسك. يحسم التعادل بالقرعة. استبعدوا إجابة بالتناوب حتى تبقى واحدة أو امنحوا ثلاث نقاط ثم نقطتين ثم نقطة."
+      ],
+      [
+        "الرزم",
+        "بطاقة إضافية عند اختيار بطاقتين · تبديل البطاقات بنقطة · اعرض بطاقة لا تفهمها واسحب بديلًا."
+      ],
+      [
+        "نهاية بقصيدة هايكو",
+        "يسحب Rando بطاقاته عشوائيًا ويمكنه الفوز لكنه لا يتولى التحكيم. عند اختيار نهاية بقصيدة هايكو تُحفظ بطاقة الهايكو من المجموعة الأساسية للجولة الأخيرة."
+      ]
+    ]
   },
   "hi": {
     "intro": "काला कार्ड पढ़ें और सबसे मज़ेदार जवाब दें। जज को नाम नहीं दिखते।",
@@ -1321,17 +2064,51 @@ const translated={
     "free": "जो कार्ड नहीं समझ आया उसे दिखाएँ और नया लें।",
     "unknown": "नहीं जानते",
     "extraInfo": "Lunaria के स्वतंत्र विस्तार",
-    "deal": "सबको दस सफ़ेद कार्ड मिलते हैं। जज काला कार्ड पढ़ता है और जवाब नहीं देता।",
-    "submit": "बाकी खिलाड़ी पढ़ने के क्रम में गुप्त जवाब देते हैं। तीन चुनने से पहले दो और कार्ड लें।",
-    "score": "जज बिना नाम देखे सबसे अच्छे जवाब को एक अंक देता है। फिर दस कार्ड पूरे करें और जज बदलें। ∞ में जब चाहें रोकें।",
-    "variants": "खुद को वोट नहीं दे सकते। बराबरी पर लकी ड्रॉ होता है। बारी-बारी से एक जवाब हटाएँ या पहले तीन को 3, 2 और 1 अंक दें।"
+    "more": "और विकल्प",
+    "rulesTitle": "टेबल",
+    "original": "मूल डेक",
+    "ante": "दाँव",
+    "hands": "छिपे हुए कार्ड",
+    "nextReader": "अगली बारी",
+    "edit": "बदलें",
+    "active": "इस डिवाइस पर गेम",
+    "promptExample": "मेरा राज़ है _।",
+    "answerExample": "एक जिराफ़।",
+    "rando": "Rando Cardrissian",
+    "guide": [
+      [
+        "10",
+        "सबको दस सफ़ेद कार्ड मिलते हैं। जज काला कार्ड पढ़ता है और जवाब नहीं देता।"
+      ],
+      [
+        "1 · 2 · 3",
+        "बाकी खिलाड़ी पढ़ने के क्रम में गुप्त जवाब देते हैं। तीन चुनने से पहले दो और कार्ड लें।"
+      ],
+      [
+        "+1",
+        "जज बिना नाम देखे सबसे अच्छे जवाब को एक अंक देता है। फिर दस कार्ड पूरे करें और जज बदलें। ∞ में जब चाहें रोकें।"
+      ],
+      [
+        "दाँव",
+        "जज वाले क्लासिक मोड में अगर एक जवाब माँगा जाए, तो 1 अंक दाँव पर लगाकर एक और जवाब अलग से दे सकते हैं। विजेता को दाँव पर लगाए गए सभी अंक मिलते हैं।"
+      ],
+      [
+        "अपने नियम",
+        "खुद को वोट नहीं दे सकते। बराबरी पर लकी ड्रॉ होता है। बारी-बारी से एक जवाब हटाएँ या पहले तीन को 3, 2 और 1 अंक दें।"
+      ],
+      [
+        "डेक",
+        "दो चुनने पर एक और कार्ड · 1 अंक देकर कार्ड बदलें · जो कार्ड नहीं समझ आया उसे दिखाएँ और नया लें।"
+      ],
+      [
+        "अंतिम हाइकु",
+        "Rando बिना देखे कार्ड उठाता है और जीत सकता है, लेकिन जज नहीं बनता। अंतिम हाइकु चुनने पर मूल डेक का हाइकु कार्ड आखिरी दौर के लिए बचा रहता है।"
+      ]
+    ]
   }
 };
 export function cahText(locale,key){
-  const words=locale==='it'?it:translated[locale]||en;
-  if(key==='guide'&&words!==it&&words!==en)return [
-    ['10',words.deal],['1 · 2 · 3',words.submit],['+1',words.score],[words.extras,words.variants],
-    [words.happy,words.heat+' · '+words.trade+' · '+words.free]
-  ];
-  return words[key]??en[key]??key;
+  const code=String(locale??'en').toLowerCase().split(/[-_]/)[0];
+  const words=Object.hasOwn(messages,code)?messages[code]:messages.en;
+  return words[key]??messages.en[key]??key;
 }

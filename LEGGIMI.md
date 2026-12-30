@@ -1,6 +1,11 @@
-# Lunaria Arcade 1.21.1
+# Lunaria Arcade 1.22.0
 
 Genera la pagina per gli ospiti Wi-Fi con `python3 Esporta-web.py` oppure `py -3 Esporta-web.py` su Windows. Apri la cartella che contiene `settings.gradle` in Android Studio per compilare l’app. Tutti e ventotto i giochi, il sito e la versione HTML offline condividono i sorgenti in `app/src/main/assets/www/`.
+
+## Novità della 1.22.0
+
+- **Nearby su Android**. Corretto il permesso Wi-Fi che impediva a Google Play Services di pubblicare alcune sale. Aggiorna entrambi i telefoni. Apri **Sala amici → Nearby**. Una persona crea la sala, le altre cercano le partite vicine. [Come collegarsi](MULTIPLAYER.md)
+- **Interfaccia in 18 lingue**. Rivisti nomi, azioni, punteggi, messaggi di vittoria e istruzioni di gioco. Le finestre di Lunaria per il collegamento seguono la lingua scelta nell’app. Le finestre dei permessi di Android seguono la lingua di sistema. I dizionari e i mazzi di parole conservano le proprie lingue.
 
 ## Novità della 1.21.1
 
@@ -24,9 +29,9 @@ Ogni guida riporta l’icona e il titolo del gioco in alto, con il pulsante di c
 
 Nelle 19 bolle trovi 28 giochi. Apri **UNO** per giocare contro il computer, sullo stesso telefono o con più dispositivi. **Cards Against Humanity** è riservato ai maggiorenni. Entrambi funzionano anche senza Internet. Trovi le varianti, le istruzioni per importare le carte, le guide illustrate e i riepiloghi in [Novità](NOVITA-1.20.0.md).
 
-## Partite vicine · 1.21.1
+## Partite vicine · 1.22.0
 
-L’APK **Lunaria-Arcade-1.21.1-prova.apk** aggiorna la **1.21.0 di prova** con lo stesso identificativo `it.lunaria.arcade.debug` e la stessa firma. Aprilo e scegli **Aggiorna** senza disinstallare l’app. Se hai anche la prova Nearby 1.19.0, quella rimane separata e i suoi dati non vengono trasferiti. Se Android propone una nuova installazione, verifica quale edizione stai usando prima di procedere.
+L’APK **Lunaria-Arcade-1.22.0-prova.apk** aggiorna la **1.21.1 di prova** con lo stesso identificativo `it.lunaria.arcade.debug` e la stessa firma. Aprilo e scegli **Aggiorna** senza disinstallare l’app. Se hai anche la prova Nearby 1.19.0, quella rimane separata e i suoi dati non vengono trasferiti. Se Android propone una nuova installazione, verifica quale edizione stai usando prima di procedere.
 
 Su Android apri Texas Hold’em e scegli **Wi-Fi · Nearby → Nearby**. Un giocatore ospita e gli altri cercano il tavolo. Confrontate i codici di abbinamento sui due schermi prima di accettare. È possibile giocare senza Internet, router o hotspot manuale. Occorrono Google Play Services e Bluetooth e Wi-Fi accesi. Per un invito da aprire nel browser scegli **Wi-Fi**.
 

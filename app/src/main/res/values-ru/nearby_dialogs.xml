@@ -1,0 +1,9 @@
+<resources>
+    <string name="nearby_scan">Nearby · Поиск столов…</string>
+    <string name="nearby_pick">Выбери стол поблизости</string>
+    <string name="nearby_table">Стол %1$s</string>
+    <string name="nearby_match">Сравни коды на обоих устройствах. Принимай запрос, только если коды совпадают.\n\n%1$s</string>
+    <string name="nearby_yes">Коды совпадают</string>
+    <string name="nearby_no">Отклонить</string>
+    <string name="nearby_wait">Nearby · Подключение к столу %1$s…</string>
+</resources>

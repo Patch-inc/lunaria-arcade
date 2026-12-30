@@ -29,10 +29,10 @@ const abbr=lang=>lang==='it'?'Italiano':'English';
 const ruleIcon=()=>ico('guide','info',t('rules'));
 function guide(){
   openGuide('cah',null,'<div class="hu-guide">'+l('guide').map(([title,desc])=>'<section><h3>'+safe(title)+'</h3><p>'+safe(desc)+'</p></section>').join('')+
-    '<p class="hu-credit">Cards Against Humanity LLC · v1.5<br>Creative Commons BY-NC-SA 2.0<br>'+safe(l('extraInfo'))+' · Lunaria Arcade</p></div>');
+    '<p class="hu-credit">Cards Against Humanity LLC · v1.5<br>Creative Commons BY-NC-SA 2.0<br>'+safe(l('extraInfo'))+'</p></div>');
 }
 function editPersonal(custom,updated){
-  const area=kind=>'<section><label for="hu-'+kind+'">'+l(kind)+'</label><textarea rows="4" dir="auto" id="hu-'+kind+'" spellcheck="false" placeholder="'+safe(kind==='black'?(locale==='it'?'Il mio segreto è _.':'My secret is _.'):(locale==='it'?'Una giraffa.':'A giraffe.'))+'">'+
+  const area=kind=>'<section><label for="hu-'+kind+'">'+l(kind)+'</label><textarea rows="4" dir="auto" id="hu-'+kind+'" spellcheck="false" placeholder="'+safe(l(kind==='black'?'promptExample':'answerExample'))+'">'+
     safe(custom[kind].join('\n'))+'</textarea><div class="hu-file"><label>'+icon('download',17)+l('choose')+'<input type="file" accept=".txt,text/plain" data-file="'+kind+'"></label><output id="hu-preview-'+kind+'"></output></div></section>';
   const sheet=box(l('custom'),'<div class="hu-editor"><p>'+l('paste')+'</p>'+area('black')+area('white')+
     '<small>'+l('limit')+'</small><p data-error role="status"></p><div class="hu-actions">'+act('empty',l('erase'),'hu-danger')+act('store',l('save'),'hu-primary')+'</div></div>');
@@ -285,7 +285,7 @@ export function cahScreen(){
     const b=view.board,mine=b.turn===view.me,play=b.phase==='play',result=b.phase==='result';
     const hidden=handoff()&&mine&&revealed!==stamp();
     const meta=b.czar?l('judge')+' · '+name(b.czar):l(view.options.judge);
-    const title=l('round')+' '+b.round+' <small> · '+(view.options.target||'∞')+' '+c('points').toLowerCase()+'</small>';
+    const title=l('round')+' '+b.round+' <small> · '+c('points')+' '+(view.options.target||'∞')+'</small>';
     if(hidden)return top(title)+'<div class="hu-cover"><div class="hu-stack">'+icon('hand',58)+'</div><p>'+l('pass')+'</p><h2>'+name(view.me)+'</h2><p>'+l('private')+'</p>'+act('reveal',play?l('show'):l('read'),'hu-primary')+'</div>';
     let body;
     if(result)body=resultBar(b)+judge(b);

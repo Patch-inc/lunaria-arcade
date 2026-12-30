@@ -1,0 +1,9 @@
+<resources>
+    <string name="nearby_scan">Nearby · テーブルを検索中…</string>
+    <string name="nearby_pick">近くのテーブルを選択</string>
+    <string name="nearby_table">テーブル %1$s</string>
+    <string name="nearby_match">両方の端末に表示されたコードを見比べてください。一致した場合のみ接続を承認してください。\n\n%1$s</string>
+    <string name="nearby_yes">コードが一致</string>
+    <string name="nearby_no">拒否</string>
+    <string name="nearby_wait">Nearby · %1$s に接続中…</string>
+</resources>

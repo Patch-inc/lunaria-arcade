@@ -103,7 +103,7 @@ function prefs(){
    '<div class="pref-themes" role="group" aria-labelledby="appearance-label">'+appearance+'</div><p class="schedule" '+(selected==='auto'?'':'hidden')+'>'+safe(t('schedule'))+'</p>'+
    '<div class="pref-group">'+sound+extra+'<details class="pref-mixer"><summary class="settings-item">'+icon('mixer',21)+safe(t('mixerTitle'))+'<span class="pref-end">'+icon('down',19)+'</span></summary>'+soundMixer()+'</details></div>'+
    '<div class="pref-group">'+language+fullscreen+browser+'<button class="settings-item" id="credits">'+icon('info',21)+safe(t('credits'))+'<span class="pref-end">'+icon('next',16)+'</span></button></div>'+
-   '<p class="edition-number" dir="ltr">Lunaria Arcade · 1.21.1</p></div>');
+   '<p class="edition-number" dir="ltr">Lunaria Arcade · 1.22.0</p></div>');
  box.querySelectorAll('[data-theme-mode]').forEach(b=>b.onclick=()=>{const mode=b.dataset.themeMode;save('theme',mode);theme(mode);box.querySelector('.schedule').hidden=mode!=='auto';box.querySelectorAll('[data-theme-mode]').forEach(el=>el.setAttribute('aria-pressed',String(mode===el.dataset.themeMode)));});
  const mixer=box.querySelector('.sound-mixer');
  const ambience=box.querySelector('#sound-ambience'),touch=box.querySelector('#sound-touch');
@@ -186,4 +186,4 @@ try{
    }).catch(()=>{});
    if(document.readyState==='complete')register();else window.addEventListener('load',register,{once:true});
  }
-}catch{root.innerHTML='<p class="error">Lunaria Arcade · <button class="secondary" id="reload-app">Ricarica / Reload</button></p>';document.querySelector('#reload-app').onclick=()=>location.reload();}
+}catch{root.innerHTML='<p class="error">Lunaria Arcade · <button class="secondary" id="reload-app">'+safe(t('retry')==='retry'?'Ricarica / Reload':t('retry'))+'</button></p>';document.querySelector('#reload-app').onclick=()=>location.reload();}

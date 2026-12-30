@@ -1,6 +1,16 @@
-# Lunaria Arcade 1.21.1 · Multiplayer
+# Lunaria Arcade 1.22.0 · Multiplayer
 
-L’APK **Lunaria-Arcade-1.21.1-prova.apk** aggiorna la **1.21.0 di prova** con lo stesso identificativo `it.lunaria.arcade.debug` e la stessa firma. Aprilo e scegli **Aggiorna** senza disinstallare l’app. Se hai anche la prova Nearby 1.19.0, quella rimane separata e i suoi dati non vengono trasferiti. Se Android propone una nuova installazione, verifica quale edizione stai usando prima di procedere.
+L’APK **Lunaria-Arcade-1.22.0-prova.apk** aggiorna la **1.21.1 di prova** con lo stesso identificativo `it.lunaria.arcade.debug` e la stessa firma. Aprilo e scegli **Aggiorna** senza disinstallare l’app. Se hai anche la prova Nearby 1.19.0, quella rimane separata e i suoi dati non vengono trasferiti. Se Android propone una nuova installazione, verifica quale edizione stai usando prima di procedere.
+
+## Nearby su due telefoni Android
+
+1. Aggiorna entrambi alla **1.22.0**. Attiva Bluetooth e Wi-Fi e consenti a Lunaria l’accesso ai **Dispositivi nelle vicinanze**. Non occorre abbinare i telefoni nelle impostazioni, usare i dati mobili, configurare un hotspot o collegarsi allo stesso router.
+2. Sulla home apri **Sala amici → Nearby** su entrambi i telefoni. Una persona sceglie **Crea sala**, l’altra **Cerca partite vicine**. Seleziona la sigla di sei caratteri che vedi sul primo telefono.
+3. Controlla che il nuovo codice numerico sia identico sui due schermi. Solo in quel caso conferma su entrambi. Quando la sala indica **2 / 8**, chi ospita può scegliere il gioco.
+
+Se **Crea sala** si interrompe subito, controlla il messaggio in alto. L’app distingue i problemi di permessi, radio, posizione, servizi Google, pubblicazione e ricerca. Se apri le impostazioni dal messaggio di Lunaria, torna nell’app dopo aver corretto il problema. Se ricompare l’errore, annota il testo e l’eventuale numero finale, il modello di telefono e quale pulsante hai premuto. Evita di condividere codici di conferma e inviti attivi.
+
+La versione 1.22.0 dichiara `CHANGE_WIFI_STATE` anche oltre Android 12L. È un permesso normale del pacchetto. Non occorre cercare un interruttore separato. Per un errore temporaneo all’avvio, Lunaria riprova una sola volta. [Dettagli sul collaudo](VERIFICHE.md)
 
 ## Backgammon sullo stesso telefono
 
@@ -46,7 +56,7 @@ UNO richiede almeno due posti e quattro per la modalità a coppie. Per Cards Aga
 
 ## Architettura e compatibilità
 
-La versione 1.21.1 contiene un progetto Android Java e una versione web. Il gioco si esegue nella WebView locale servita da GameAssets. Il browser dell’invitato Wi-Fi resta isolato in GuestActivity, privo dei collegamenti nativi. La logica di gioco, l’ordine dei turni, le proiezioni private delle carte e la gestione dei bot restano nel codice JavaScript dell’host. Non occorre una seconda implementazione delle regole in Java.
+La versione 1.22.0 contiene un progetto Android Java e una versione web. Il gioco si esegue nella WebView locale servita da GameAssets. Il browser dell’invitato Wi-Fi resta isolato in GuestActivity, privo dei collegamenti nativi. La logica di gioco, l’ordine dei turni, le proiezioni private delle carte e la gestione dei bot restano nel codice JavaScript dell’host. Non occorre una seconda implementazione delle regole in Java.
 
 | Parte | Responsabilità |
 | --- | --- |
@@ -90,7 +100,7 @@ Fino ad Android 12L può servire la posizione attiva per la ricerca. Il gioco no
 
 ## Build e verifiche ripetibili
 
-La build debug usa il codice versione 34. Per un aggiornamento in sede serve anche la chiave di firma originale, che rimane fuori dallo ZIP. La versione 1.19.0 separata usava `it.lunaria.arcade.nearby.preview`.
+La build debug usa il codice versione 35. Per un aggiornamento in sede serve anche la chiave di firma originale, che rimane fuori dallo ZIP. La versione 1.19.0 separata usava `it.lunaria.arcade.nearby.preview`.
 
 Dalla radice del progetto, con Android SDK 36, JDK 17, Node 22 o successivo e Python 3, eseguire i comandi seguenti. Il primo scaricamento di dipendenze e strumenti richiede Internet. Genera i file HTML per gli ospiti e per il gioco offline prima della prima compilazione e dopo ogni modifica alle risorse web.
 
