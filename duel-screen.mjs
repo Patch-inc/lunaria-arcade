@@ -101,7 +101,7 @@ export function duelScreen(game) {
     const self=v.seats.findIndex(p=>p.id===v.me);
     const list=v.seats.map((p,i)=>{
       const ours=i===self,partner=partners&&i===(self+2)%4;
-      const role=ours?c('me'):partner?t('brPartner'):c('opponents');
+      const role=ours?c('me'):partner?t('brPartner'):t('opponent');
       const selectable=partners&&host&&!ours;
       const status=p.bot?c('bot'):!p.online?c('gone'):'';
       return `<button type="button" class="it-lobby-seat" data-it-partner="${safe(p.id)}" ${selectable?'':'disabled'} ${partners?'aria-pressed="'+partner+'"':''}>
@@ -142,7 +142,7 @@ export function duelScreen(game) {
     const fan=n=>{
       const backs=Array.from({length:n},(_,i)=>
         '<i style="--tilt:'+((i-(n-1)/2)*Math.min(5,20/n))+'deg"></i>').join('');
-      return '<span class="it-count" role="img" aria-label="'+safe(n+' '+t('duCards').toLowerCase())+'">'+
+      return '<span class="it-count" role="img" aria-label="'+safe(t('duCards')+' · '+format.format(n))+'">'+
         '<span class="it-backs" dir="ltr" aria-hidden="true">'+backs+'</span><b>'+n+'</b></span>';
     };
     function badge(i){
@@ -161,7 +161,7 @@ export function duelScreen(game) {
       let rack,role='';
       if(seven){
         const cards=b.visibleHands[i];
-        const state=b.bust[i]?c('bust'):i===b.dealer?c('dealer'):b.stands[i]?'✓':'';
+        const state=b.bust[i]?c('sevenBust'):i===b.dealer?c('dealer'):b.stands[i]?'✓':'';
         role='<span class="it-role">'+safe(state)+'</span><b class="it-balance">'+b.totals[i]+'</b>';
         rack='<div class="du-cards it-shown" data-pile="seat-'+i+'" dir="ltr" style="--held:'+cards.length+'">'+cards.map(x=>card(x)).join('')+'</div>'+sevenScore(cards);
       }else{

@@ -3,6 +3,7 @@ import {gameTitles} from './game-titles.mjs';
 import {cardText} from './cards-i18n.mjs';
 import {cahText} from './cah-i18n.mjs';
 import {hasNearby,hasLan} from './room-transport.mjs';
+import {nearbyText} from './nearby-i18n.mjs';
 import {networkHelp,nearbyError,joinLabel} from './nearby-ui.mjs';
 import {shareInvite,pasteInvite} from './wifi-invite.mjs';
 import {activeTables} from './table-presence.mjs';
@@ -36,14 +37,15 @@ function versions(g,n){
 
 let route,transport='wifi',canHost=false,mode='',pick='',variant='',name='',busy=false,problem='',lastRound='',checked='',
   previous,connecting=false,handle;
-const intro=()=>'<div class="lg-intro"><span>'+icon('people',28)+'</span><p>'+safe(l('intro'))+'</p></div>';
+const intro=(near=false)=>'<div class="lg-intro"><span>'+icon('people',28)+'</span><p>'+safe(near?nearbyText(locale,'lounge'):l('intro'))+'</p></div>';
+const alertMessage=()=>problem?'<p role="alert">'+safe(problem)+'</p>':'';
 function entrance(){
   const url=urlRoom(),near=transport==='nearby';
   let controls='';
   if(url)controls=btn('join',l('join'),'enter','lg-key');
   else if(near||canHost)controls=btn('create',l('host'),'plus','lg-key')+btn(near?'join':'paste',near?joinLabel(transport):l('join'),'enter');
   else controls='<p>'+safe(c('localHelp'))+'</p>'+btn('paste',l('join'),'enter','lg-key');
-  return intro()+'<label class="lg-name">'+safe(c('name'))+'<input autocomplete="nickname" dir="auto" maxlength="24" value="'+safe(name)+'" placeholder="Luna" id="lg-name"></label>'+
+  return (alertMessage()||intro(!url&&near))+'<label class="lg-name">'+safe(c('name'))+'<input autocomplete="nickname" dir="auto" maxlength="24" value="'+safe(name)+'" placeholder="Luna" id="lg-name"></label>'+
     (!url&&hasNearby()?'<div class="lg-options">'+['wifi','nearby'].map(k=>btn('via',k==='wifi'?'Wi-Fi':'Nearby',k==='wifi'?'wifi':'center','',
       'data-value="'+k+'" aria-pressed="'+(k===transport)+'"')).join('')+'</div>':'')+
     (url?'':'<p class="lg-hint">'+safe(near?networkHelp(transport):t('wifiLinkHelp').replace(t('join'),l('join')))+'</p>')+controls;
@@ -98,7 +100,8 @@ function draw(open=false){
   }
   const panel=active();
   panel.innerHTML=(connecting?'<div class="lg-status"><b><i></i>'+safe(c('pending'))+'</b></div>':s?inside(s):entrance())+
-    (problem?'<p role="alert">'+safe(problem)+'</p>':'');
+    (s?alertMessage():'');
+  if(problem&&!s)dialog.scrollTop=0;
   if(busy)for(const button of panel.querySelectorAll('button'))button.disabled=true;
 }
 export async function showLounge(){

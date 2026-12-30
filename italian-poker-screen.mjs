@@ -120,7 +120,7 @@ export function italianPokerScreen(){
     const stack=n=>Array.from({length:n},()=>'<i></i>').join('');
     return '<div class="ip-chips" aria-hidden="true"><div>'+stack(Math.ceil(count/2))+'</div><div>'+stack(Math.floor(count/2))+'</div></div>';
   }
-  const dealer=()=>'<i class="ip-dealer" role="img" aria-label="'+safe(c('dealer'))+'" title="'+safe(c('dealer'))+'">D</i>';
+  const dealer=()=>'<i class="ip-dealer" role="img" aria-label="'+safe(c('pokerDealer'))+'" title="'+safe(c('pokerDealer'))+'">D</i>';
   function board(v){
     const b=v.board,me=b.players[b.me];
     // Walk the actual playing order from the local seat, including on guests.

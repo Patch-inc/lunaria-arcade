@@ -3,24 +3,96 @@ import {sideResult,winnerText} from './cards-i18n.mjs';
 import {italianHandRows,rankItalian} from './italian-cards.mjs';
 
 const terms={
-  it:['Fine partita','Primiera incompleta','Punti interi'],
-  en:['Match over','Incomplete primiera','Whole points'],
-  de:['Spielende','Unvollständige Primiera','Ganze Punkte'],
-  fr:['Fin de partie','Primiera incomplète','Points entiers'],
-  es:['Fin de la partida','Primiera incompleta','Puntos enteros'],
-  pt:['Fim da partida','Primiera incompleta','Pontos inteiros'],
-  sv:['Spelet är slut','Ofullständig primiera','Hela poäng'],
-  fi:['Peli päättyi','Vajaa primiera','Kokonaiset pisteet'],
-  cs:['Konec hry','Neúplná primiera','Celé body'],
-  pl:['Koniec gry','Niepełna primiera','Pełne punkty'],
-  ro:['Sfârșitul partidei','Primiera incompletă','Puncte întregi'],
-  uk:['Кінець гри','Неповна прим’єра','Цілі очки'],
-  ru:['Конец игры','Неполная примьера','Целые очки'],
-  zh:['比赛结束','Primiera 缺少花色','完整分数'],
-  ja:['対局終了','プリミエラ未完成','整数得点'],
-  ko:['경기 종료','프리미에라 미완성','정수 점수'],
-  ar:['انتهت المباراة','بريميرا غير مكتملة','النقاط الكاملة'],
-  hi:['खेल समाप्त','अधूरी प्रिमिएरा','पूर्ण अंक']
+  "it": [
+    "Fine partita",
+    "Primiera incompleta",
+    "Punti interi"
+  ],
+  "en": [
+    "Match over",
+    "Incomplete primiera",
+    "Whole points"
+  ],
+  "de": [
+    "Spielende",
+    "Unvollständige Primiera",
+    "Ganze Punkte"
+  ],
+  "fr": [
+    "Fin de partie",
+    "Primiera incomplète",
+    "Points entiers"
+  ],
+  "es": [
+    "Fin de la partida",
+    "Primiera incompleta",
+    "Puntos enteros"
+  ],
+  "pt": [
+    "Fim da partida",
+    "Primiera incompleta",
+    "Pontos inteiros"
+  ],
+  "sv": [
+    "Spelet är slut",
+    "Ofullständig primiera",
+    "Hela poäng"
+  ],
+  "fi": [
+    "Peli päättyi",
+    "Vajaa primiera",
+    "Kokonaiset pisteet"
+  ],
+  "cs": [
+    "Konec hry",
+    "Neúplná primiera",
+    "Celé body"
+  ],
+  "pl": [
+    "Koniec gry",
+    "Niepełna primiera",
+    "Pełne punkty"
+  ],
+  "ro": [
+    "Sfârșitul partidei",
+    "Primiera incompletă",
+    "Puncte întregi"
+  ],
+  "uk": [
+    "Кінець гри",
+    "Неповна прим’єра",
+    "Цілі очки"
+  ],
+  "ru": [
+    "Конец игры",
+    "Неполная примьера",
+    "Целые очки"
+  ],
+  "zh": [
+    "比赛结束",
+    "Primiera 缺少花色",
+    "整数部分"
+  ],
+  "ja": [
+    "対局終了",
+    "プリミエラ未完成",
+    "端数切り捨て後"
+  ],
+  "ko": [
+    "경기 종료",
+    "프리미에라 미완성",
+    "소수점 이하 버림"
+  ],
+  "ar": [
+    "انتهت المباراة",
+    "بريميرا غير مكتملة",
+    "النقاط بعد حذف الكسور"
+  ],
+  "hi": [
+    "खेल समाप्त",
+    "अधूरी प्रिमिएरा",
+    "भिन्न हटाकर अंक"
+  ]
 };
 const labels={cards:'duCards',coins:'duCoins',seven:'duSeven',prime:'duPrime',sweep:'duSweep'};
 const suits=['duCoins','duCups','duBlades','duClubs'];
@@ -71,7 +143,7 @@ function sevenPanel(row,c,card,format){
   const value=units=>units===null?'—':format.format(units/2);
   return `<div class="it-seven-count">
     <div class="it-seven-spread" dir="ltr">${row.cards.map(x=>`<span>${card(x.id)}<b>${value(x.units)}</b></span>`).join('')}</div>
-    <div class="it-seven-sum"><strong>${value(row.value)}</strong>${row.bust?`<span>${safe(c('bust'))}</span>`:''}</div></div>`;
+    <div class="it-seven-sum"><strong>${value(row.value)}</strong>${row.bust?`<span>${safe(c('sevenBust'))}</span>`:''}</div></div>`;
 }
 
 export function italianSummary(view,{c,name,card,cardMark,again}){

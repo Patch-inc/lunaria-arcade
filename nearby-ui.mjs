@@ -14,7 +14,10 @@ export const joinLabel=transport=>transport==='nearby'?label('search'):t('join')
 export const hostLabel=(transport,original)=>transport==='nearby'?label('host'):original;
 export function nearbyError(code) {
   if(code==='nearby-cancelled')return '';
-  if(code?.startsWith('nearby-'))return label(code)??label('nearby-unavailable');
+  if(typeof code==='string'&&code.startsWith('nearby-')){
+    const [,name,status]=/^(nearby-[a-z-]+)(?::(\d{1,5}))?$/.exec(code)||[];
+    return (label(name)??label('nearby-unavailable'))+(status?' · '+status:'');
+  }
 }
 
 export function nearbyLobby(view) {
