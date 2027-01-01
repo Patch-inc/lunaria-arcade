@@ -1,3 +1,4 @@
+import {secureUnit,randomIndex} from './deck.mjs';
 // Scores use the same base-15 order for betting simulations and showdown.
 function straightHigh(mask){
   if(mask&(1<<14))mask|=1<<1;
@@ -55,8 +56,13 @@ function estimate(hole,board,opponents,rng,level){
     return {equity:share/trials,unbeaten};
   }
   // Draw only from unseen cards, independently of the actual deal.
-  let seed=(Math.floor(rng()*0x100000000)^0x6d2b79f5)>>>0;
-  const sample=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)};
+  // Production simulations use fresh integer draws. Preserve deterministic
+  // trials only in the explicit replay/test interface.
+  let sample=randomIndex;
+  if(rng!==secureUnit){
+    let seed=(Math.floor(rng()*0x100000000)^0x6d2b79f5)>>>0;
+    sample=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)};
+  }
   const missing=5-board.length,draws=missing+2*opponents;
   const samples=[42,140,320][level];
   for(let t=0;t<samples;t++){
@@ -75,7 +81,7 @@ function estimate(hole,board,opponents,rng,level){
   }
   return {equity:share/samples,unbeaten:false};
 }
-export function pokerBot(view,rng=Math.random,level=2){
+export function pokerBot(view,rng=secureUnit,level=2){
   const a=view.actions,me=view.players.find(p=>p.id===view.turn);
   if(!a||!me||me.hole.length!==2||me.hole.some(c=>!Number.isInteger(c)))throw Error('bot turn');
   const villains=view.players.filter(p=>p.id!==me.id&&p.inHand&&!p.folded);

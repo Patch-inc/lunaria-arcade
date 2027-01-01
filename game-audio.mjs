@@ -1,17 +1,20 @@
 // The waveform holds short recorded takes, separated by silence. Each entry in
 // foley-cues specifies its offset and length in seconds at the original sample rate.
+import {musicFor,openMusic} from './table-music.mjs';
 import {takes} from './foley-cues.mjs';
 import {atmosphereFor,mixerGroup,openField} from './table-atmosphere.mjs';
 import {sampleRate, variations, renderMaterial} from './sound-materials.mjs';
 
 const waveURL = new URL('./audio/tabletop.wav', import.meta.url);
-const defaults = {uno:.56,cah:.53,pool: .72, prisma: .56, sudoku: .62, patience: .78, battleship: .53, chess: .54, backgammon: .52, napoletane: .57, burraco: .56, giri: .55, ramino:.54, scala40:.54, machiavelli:.54, canasta:.56, italianpoker:.56, four:.5, tris:.5, word:.54, poker:.72, blackjack:.72};
+const defaults = {mahjong:.58,uno:.56,cah:.53,pool: .72, prisma: .56, sudoku: .62, patience: .78, battleship: .53, chess: .54, backgammon: .52, napoletane: .57, burraco: .56, giri: .55, ramino:.54, scala40:.54, machiavelli:.54, canasta:.56, italianpoker:.56, four:.5, tris:.5, word:.54, poker:.72, blackjack:.72};
 const levels = {...defaults};
 const groups = Object.keys(defaults);
 const clamp = x => Math.max(0, Math.min(1,x));
-let enabled = true, ambience=true, tactile=true;
+let enabled = true, ambience=true, tactile=true, music=.35;
 try {
   enabled = localStorage.getItem('lunaria.audio.enabled') !== 'off';
+  const persisted=localStorage.getItem('lunaria.audio.music');
+  if(persisted?.trim()&&Number.isFinite(Number(persisted)))music=clamp(Number(persisted));
   ambience=localStorage.getItem('lunaria.audio.ambience')!=='off';
   tactile=localStorage.getItem('lunaria.haptics')!=='off';
   for (const group of groups) {
@@ -31,11 +34,55 @@ export const ambienceEnabled=()=>ambience;
 export const hapticsEnabled=()=>tactile;
 export const hapticsAvailable=()=>typeof globalThis.LunariaHaptics?.postMessage==='function';
 
+let soundtrack=null,sample=null;
+export const musicLevel=()=>music;
+function stopMusic(fade){
+  soundtrack?.close(fade);soundtrack=null;
+  sample?.close(fade);sample=null;
+}
+function syncMusic(){
+  if(!enabled||!music||document.hidden||ctx?.state!=='running'){
+    stopMusic(.06);return;
+  }
+  if(soundtrack||sample)return;
+  const group=mixerGroup(screen);
+  if(levels[group]&&musicFor(screen).length)
+    soundtrack=openMusic(ctx,buses[group],screen,music);
+}
+export function setMusicLevel(value){
+  if(!Number.isFinite(value))return;
+  music=clamp(value);
+  try{localStorage.setItem('lunaria.audio.music',String(music));}catch{}
+  if(!music){stopMusic(.09);return;}
+  soundtrack?.setLevel(music);sample?.setLevel(music);
+  syncMusic();
+}
+let auditionIndex=0;
+export function previewMusic(onEnd=()=>{}){
+  if(!enabled||!music||document.hidden||screen!=='home'){onEnd();return ()=>{};}
+  sample?.close(.08);
+  unlockAudio();
+  if(!ctx||!master){onEnd();return ()=>{};}
+  const options=[['poker'],['battleship'],['sudoku'],['scopa'],['chess'],['prisma'],['uno'],['italianpoker'],['battleship',1],['mahjong']];
+  const [game,track=0]=options[auditionIndex++%options.length];
+  const audition=ctx.createGain();
+  audition.gain.value=defaults[mixerGroup(game)];
+  audition.connect(master);
+  const player=openMusic(ctx,audition,game,music,()=>{
+    if(sample===player)sample=null;
+    // Keep the output connected during a manual fade.
+    setTimeout(()=>audition.disconnect(),330);
+    onEnd();
+  },track);
+  sample=player;
+  return ()=>player.close(.12);
+}
 function silenceField(fade){
   stopField?.(fade);
   stopField=null;
 }
 function syncField(){
+  syncMusic();
   const group=mixerGroup(screen),field=atmosphereFor(screen);
   if(!enabled||!ambience||document.hidden||!field||!levels[group]||ctx?.state!=='running'){
     silenceField();return;
@@ -44,7 +91,7 @@ function syncField(){
 }
 export function setAudioScene(game){
   if(screen===game)return;
-  silenceField();clearTouch();
+  silenceField();stopMusic();clearTouch();
   screen=game;
   syncField();
 }
@@ -169,7 +216,7 @@ export function stopGameSounds(group) {
   }
 }
 function quiet(){
-  silenceField(.015);
+  silenceField(.015);stopMusic(.015);
   cardSessions.get(undefined)?.abort();
   cardSessions.delete(undefined);
   if(ctx){fadeGain(master,0,.006);faded=true;}
@@ -191,7 +238,10 @@ export function setGameVolume(group,value){
   try{localStorage.setItem('lunaria.audio.'+group,String(levels[group]));}catch{}
   if(ctx)fadeGain(buses[group],levels[group]);
   if(levels[group]===0)stopGameSounds(group);
-  if(group===mixerGroup(screen))syncField();
+  if(group===mixerGroup(screen)){
+    if(!levels[group])stopMusic(.03);
+    syncField();
+  }
 }
 
 export function chooseTake(kind,clips){
@@ -476,7 +526,23 @@ export function playGiri(kind){
     else phrase('giri',notes,kind==='fault' ? .39 : .49,kind==='guess' ? .065 : .105,1+scatter(.009));
   });
 }
+export function playMahjong(kind){
+  const pair=kind==='place'||kind==='win';
+  if(kind!=='other')touchCue('mahjong',kind==='reject'?'reject':pair?'confirm':'tick');
+  onGesture('mahjong',()=>{
+    if(!admit('mahjong-'+kind,.055))return;
+    if(kind==='shuffle'){
+      for(let i=0;i<7;i++)playMaterial('mahjong',i%2?'porcelain':'ivory',.19+Math.random()*.1,i*.061,.9+Math.random()*.17,scatter(.25));
+    }else if(kind==='reject')playMaterial('mahjong','felt',.28,0,.92);
+    else{
+      playMaterial('mahjong',pair?'porcelain':kind==='pick'?'ivory':'checker',kind==='other' ? .21 : .44,0,1+scatter(.068),scatter(.09));
+      if(pair)playMaterial('mahjong','ivory',.34,.073,1.14+scatter(.038),.08);
+      if(kind==='win')phrase('mahjong',[392,493.88,587.33,783.99],.38,.096);
+    }
+  });
+}
 export function audition(group){
+  if(group==='mahjong'){playMahjong('place');return;}
   if(group==='giri'){playGiri('guess');return;}
   if(group==='word'){playWord('guess');return;}
   if(!['pool','prisma','sudoku','battleship','backgammon','chess'].includes(group))return;

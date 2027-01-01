@@ -1,3 +1,5 @@
+import {mahjongStart,mahjongMove,mahjongView,mahjongBot} from './mahjong-core.mjs';
+import {randomIndex} from './deck.mjs';
 import {currentRound} from './lounge.mjs';
 import {attachTable} from './table-presence.mjs';
 import {roomRequest} from './room-transport.mjs';
@@ -20,6 +22,7 @@ const rummyRules=kind=>({
 });
 // A table publishes a separate view per seat. Bot turns use that same view.
 const cardRules={
+  mahjong:{start:(ids,s)=>mahjongStart(ids,s.state),move:mahjongMove,view:mahjongView,bot:mahjongBot,capacity:4},
   burraco:{start:(ids,s)=>startBurraco(ids,s.variant,s.state),move:burracoMove,view:burracoView,bot:burracoBot,teams:true},
   canasta:{start:(ids,s)=>canastaStart(ids,s.state),move:canastaMove,view:canastaView,bot:canastaBot,teams:true},
   italianpoker:{start:(ids,s)=>italianPokerStart(ids,s.state),move:italianPokerMove,view:italianPokerView,bot:italianPokerBot,capacity:6},
@@ -75,9 +78,9 @@ function networkInfo(s){return s.transport?{transport:s.transport,roomCode:s.roo
 function projection(s,id){
   const board=s.state ? (cardRules[s.game]?cardRules[s.game].view(s.state,id):DUELS.includes(s.game)?duelView(s.state,id):s.game==='blackjack'?viewBJ(s.state,id):pokerView(s.state,id)) : null;
   const hostSide=s.black?1:0;
-  return {game:s.game,mode:s.mode,me:id,...networkInfo(s),...(sized(s.game)?{variant:s.variant,players:s.players??2}:{}),
+  return {game:s.game,mode:s.mode==='host'&&id!=='p0'?'guest':s.mode,me:id,...networkInfo(s),...(sized(s.game)?{variant:s.variant,players:s.players??2}:{}),
     ...(s.game==='backgammon'?{bgSide:board?.you??(id==='p0'?hostSide:1-hostSide)}:{}),
-    host:'p0',rev:s.rev,phase:s.phase,board,...(s.mode==='host' && id!=='p0'?{ack:s.ack}:{}),seats:s.seats.map(p=>({...p})),invite:s.invite||''};
+    host:'p0',rev:s.rev,phase:s.phase,board,...(s.mode==='host' && id!=='p0'?{ack:s.ack}:{}),seats:s.seats.map(p=>({...p})),...(id==='p0'?{invite:s.invite||''}:{})};
 }
 // Do not lock a disconnected guest into a new hand before they reconnect.
 // Preserve the existing option to start a LAN table using bots.
@@ -129,8 +132,7 @@ function assignAvatars(seats) {
     if(index>=0)available.splice(index,1);else missing.push(p);
   }
   for(const p of missing){
-    const u=crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
-    p.avatar=available.splice(Math.floor(u*available.length),1)[0];
+    p.avatar=available.splice(randomIndex(available.length),1)[0];
   }
 }
 function roster(s,guests) {
@@ -222,7 +224,7 @@ function startSession(game,joinRoom,onChange){
         s.pending.seq=ack.seq;remember();
       }
       const r=await request({op:'sync',room:s.room,id:s.id,token:s.token});
-      if(r.view){
+      if(r.view?.me===s.id&&r.view.game===game){
         s.view=r.view;
         if(s.pending && (r.view.ack>=s.pending.seq || r.view.rev!==s.pending.command.rev))delete s.pending;
       }
@@ -235,7 +237,7 @@ function startSession(game,joinRoom,onChange){
       const botDelay=LINES.includes(game)?540:game==='battleship' && s.state.table.ready.every(Boolean)?1800:1450;
       if(cardRules[game]||italianFour(s)){
         const elapsed=Date.now()-s.turnAt;
-        const think=italianFour(s)?(game==='sette'?1150:1350):game==='burraco'?(s.state.phase==='draw'?600:420):game==='italianpoker'?940:650;
+        const think=italianFour(s)?(game==='sette'?1150:1350):game==='burraco'?(s.state.phase==='draw'?600:420):game==='italianpoker'?940:game==='mahjong'?920:650;
         // The relay already gives a guest 35 seconds before marking them offline.
         // Do not wait again on each draw, meld and discard. Reconnection
         // hands control back at the following server snapshot.
@@ -249,7 +251,7 @@ function startSession(game,joinRoom,onChange){
         }
       }else if(p && ((p.bot && Date.now()-s.turnAt>=botDelay)||(!DUELS.includes(game) && ((!p.online && Date.now()-s.turnAt>35000)||p.left)))){
         const board=projection(s,id).board;
-        const move=p.bot?(DUELS.includes(game)?duelBot(board,s.level):game==='blackjack'?blackjackBot(board,s.level):pokerBot(board,Math.random,s.level)):{type:game==='blackjack'?'stand':!p.left&&board.actions?.check?'check':'fold'};
+        const move=p.bot?(DUELS.includes(game)?duelBot(board,s.level):game==='blackjack'?blackjackBot(board,s.level):pokerBot(board,undefined,s.level)):{type:game==='blackjack'?'stand':!p.left&&board.actions?.check?'check':'fold'};
         if(makeMove(s,id,{rev:s.rev,move}))remember();
       }
     }
@@ -276,7 +278,7 @@ function startSession(game,joinRoom,onChange){
       if(mode==='host'&&transport)props.transport=transport;
       s={...props,game,mode,ack:0,rev:0,phase:'waiting',turnAt:0,seats:[{id:'p0',name,online:true}],state:null};
       const requested=Math.max(0,Math.min(7,Math.trunc(Number(bots))||0));
-      s.botCount=DUELS.includes(game)?Number(mode==='solo'):mode==='solo'&&(game==='poker'||cardRules[game])?Math.max(1,requested):requested;
+      s.botCount=game==='mahjong'?3:DUELS.includes(game)?Number(mode==='solo'):mode==='solo'&&(game==='poker'||cardRules[game])?Math.max(1,requested):requested;
       if(sized(game)){
         if(game==='burraco')s.variant=options?.variant==='international'?'international':'classic';
         s.players=players;
@@ -312,7 +314,7 @@ function startSession(game,joinRoom,onChange){
       if(kind==='partner'&&partnered(game)&&s.mode==='host'&&s.phase==='waiting'&&s.players===4){
         if(!s.seats.slice(1).some(p=>p.id===move?.id))return;
         s.partner=move.id;arrangeTeams(s);s.rev++;
-      }else if(kind==='bots'&&!sized(game)&&s.mode==='host'&&s.phase==='waiting'){
+      }else if(kind==='bots'&&game!=='mahjong'&&!sized(game)&&s.mode==='host'&&s.phase==='waiting'){
         const humans=s.seats.filter(p=>!p.bot);
         s.botCount=Math.max(0,Math.min(capacity(s)-humans.length,Math.trunc(Number(move?.count))||0));
         roster(s,humans.slice(1));s.rev++;
@@ -323,7 +325,8 @@ function startSession(game,joinRoom,onChange){
           await request({op:'publish',room:s.room,hostToken:s.hostToken,locked:true,views:{}});
           await syncHost();
         }
-        if(((game==='poker'||game==='blackjack') && !casinoReady(game,s.seats)) ||
+        if((game==='mahjong'&&(s.seats.length!==4||!casinoReady(game,s.seats))) ||
+           ((game==='poker'||game==='blackjack') && !casinoReady(game,s.seats)) ||
            (persistent(game) && s.seats.length<2)){
           await publish();throw Error('minSeats');
         }

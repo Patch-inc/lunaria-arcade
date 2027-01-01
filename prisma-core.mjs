@@ -1,3 +1,5 @@
+import {randomIndex} from './deck.mjs';
+import {BALANCE} from './prisma-balance.mjs';
 // Board coordinates start in the upper left. A form's row pattern is its stable save ID.
 export const SIZE = 8;
 export const COLORS = 7;
@@ -22,42 +24,83 @@ function orientations(pattern) {
   return [...forms];
 }
 
-// Family weights belong to the silhouette, not to the number of rotations.
-// The old cross and five-cell staircase stay readable in unfinished games.
+// A family is counted once, then its distinct rotations are equiprobable.
+// Historical forms remain playable only in saved trays.
 for (const legacy of ['010/111/010','110/010/011']) orientations(legacy);
-const catalogue = [
-  {'1':1,'11':2,'111':1.4,'10/11':1.6},
-  {'11/11':1,'1111':1,'010/111':1,'011/110':1,'110/011':1,'100/111':1,'001/111':1},
-  {'11111':1.4,'111/111':1.1,'111/111/111':.65,'100/100/111':1.25,'11/11/10':.8,'11/11/01':.8}
-].flatMap((weights,tier)=>{
-  const total=Object.values(weights).reduce((a,b)=>a+b,0);
-  return Object.entries(weights).flatMap(([family,weight])=>{
-    const ids=orientations(family);
-    return ids.map(id=>({family,tier,shape:SHAPES.get(id),weight:weight/total/ids.length}));
+const families=Object.keys(BALANCE.families).map(family=>({
+  family,tier:BALANCE.families[family][0],ids:orientations(family)
+}));
+export const catalogue=families.flatMap(({family,tier,ids})=>
+  ids.map(id=>({family,tier,shape:SHAPES.get(id)})));
+const tiers=MODES.map((_,m)=>[0,1,2].map(tier=>{
+  let total=0;
+  const pool=families.filter(f=>f.tier===tier).map(f=>{
+    const weight=BALANCE.families[f.family][1+m];
+    if(!Number.isSafeInteger(weight)||weight<=0)throw new RangeError('Bad Prisma family weight');
+    return {...f,weight,upper:total+=weight};
   });
-});
+  return {pool,total};
+}));
 
-function generator(seed) {
-  let state = seed >>> 0;
+// A native bounded integer is used for every draw of every new game. An
+// explicit 32-bit seed keeps historical v1 saves and simulations reproducible.
+// Its isolated Mulberry32 stream uses integer rejection, never rounded floats.
+function seeded(seed) {
+  let state=seed>>>0;
   return {
-    get state() { return state; },
-    next() {
-      state = (state + 0x6D2B79F5) >>> 0;
-      let z = Math.imul(state ^ (state >>> 15), state | 1);
-      z ^= z + Math.imul(z ^ (z >>> 7), z | 61);
-      return ((z ^ (z >>> 14)) >>> 0) / 4294967296;
+    get state(){return state;},
+    index(n){
+      const size=4294967296, cut=size-size%n;
+      let word;
+      do{
+        state=(state+0x6D2B79F5)>>>0;
+        let z=Math.imul(state^(state>>>15),state|1);
+        z^=z+Math.imul(z^(z>>>7),z|61);
+        word=(z^(z>>>14))>>>0;
+      }while(word>=cut);
+      return word%n;
     }
   };
 }
-const pick = (list,rng) => list[Math.floor(rng.next()*list.length)];
+const native={state:null,index:randomIndex};
+const SCALE=1000000;
+function weights(mode,moves){
+  const cfg=BALANCE.curves[mode], p=-Math.expm1(-moves/cfg.time);
+  const pair=(a,b)=>Math.round((a+(b-a)*p)*(SCALE/100));
+  const small=pair(cfg.start[0],cfg.end[0]),large=pair(cfg.start[1],cfg.end[1]);
+  return [small,SCALE-small-large,large];
+}
+export function pieceOdds(mode,moves){
+  const [small,medium,large]=weights(mode,moves);
+  return {small:small/SCALE,medium:medium/SCALE,large:large/SCALE};
+}
+export function pieceDistribution(mode,moves){
+  const odds=weights(mode,moves), out={};
+  for(const {pool,total} of tiers[MODES.indexOf(mode)]){
+    for(const {tier,ids,weight} of pool){
+      const p=odds[tier]/SCALE*weight/total/ids.length;
+      for(const id of ids)out[id]=p;
+    }
+  }
+  return out;
+}
 
-export function pieceOdds(mode,moves) {
-  const start = {easy:.05, normal:.34, hard:.63}[mode];
-  // Half the increase takes about 153 placed shapes; pressure stays bounded in long runs.
-  const pressure = start + .30 * (1 - Math.exp(-moves/220));
-  const small = .56 - .43*pressure;
-  const large = .065 + .33*pressure;
-  return {small, medium:1-small-large, large};
+// Draws with replacement, independent of board, score, combo, last tray and
+// player choices. Only the colors are drawn without replacement, for contrast.
+export function deal(mode,moves,seed=null){
+  const rng=seed===null?native:seeded(seed);
+  const [small,medium]=weights(mode,moves), pools=tiers[MODES.indexOf(mode)];
+  const hand=[], colors=Array.from({length:COLORS},(_,i)=>i+1);
+  while(hand.length<3){
+    const roll=rng.index(SCALE);
+    const {pool,total}=pools[roll<small?0:roll<small+medium?1:2];
+    const familyRoll=rng.index(total);
+    const {ids}=pool.find(f=>familyRoll<f.upper);
+    const shape=ids[rng.index(ids.length)];
+    const color=colors.splice(rng.index(colors.length),1)[0];
+    hand.push({shape,color});
+  }
+  return {hand,seed:rng.state,lastDeal:hand.map(p=>p.shape)};
 }
 
 export function fits(board,shape,x,y) {
@@ -112,63 +155,10 @@ export function project(board,piece,x,y) {
   return {board:next,placed,removed,lines:rows.length+cols.length};
 }
 
-function deal(board,mode,moves,seed,previous=[]) {
-  const rng=generator(seed);
-  const {small,medium,large}=pieceOdds(mode,moves);
-  const odds=[small,medium,large], colors=Array.from({length:COLORS},(_,i)=>i+1);
-  // Tight fits or a required line clear are less common at gentler settings.
-  const tightWeight={easy:.25,normal:.45,hard:.7}[mode];
-  const hand=[],families=new Set(),initial=new Set();
-  let simulated=board,area=0,blocked=false;
-  // Build one full solution, including any lines it clears. At every step
-  // draw from legal orientations only, with no blind retry limit.
-  while(hand.length<3){
-    // Leave room for a cell per remaining slot. A 3x3 can no longer be
-    // followed by another huge slab. A single always fits after clearing.
-    const capacity=15-area-(2-hand.length);
-    let total=0,best=-1;
-    const pool=[];
-    for(const {shape,family,tier,weight} of catalogue){
-      // At most one piece can depend on clearing a line to become available.
-      if(shape.cells.length>capacity || (blocked&&!initial.has(shape.id)))continue;
-      // Prefer a new silhouette, then a different rotation before a repeat.
-      const priority=!families.has(family)?2:hand.some(p=>p.shape===shape.id)?0:1;
-      if(priority<best)continue;
-      // Only count up to two fits until the actual draw (especially on open boards).
-      const count=positions(simulated,shape,2).length;
-      if(!count)continue;
-      if(!hand.length)initial.add(shape.id);
-      if(priority>best){best=priority;total=0;pool.length=0;}
-      const fresh=previous.includes(shape.id) ? .28 : 1;
-      const room=count===1 ? tightWeight : 1;
-      const unlocked=initial.has(shape.id) ? 1 : tightWeight;
-      total+=odds[tier]*weight*fresh*room*unlocked;
-      pool.push({shape,family,total});
-    }
-    const roll=rng.next()*total;
-    const {shape,family}=pool.find(p=>p.total>roll);
-    const spot=pick(positions(simulated,shape),rng);
-    const color=colors.splice(Math.floor(rng.next()*colors.length),1)[0];
-    const piece={shape:shape.id,color};
-    simulated=project(simulated,piece,spot.x,spot.y).board;
-    if(!initial.has(shape.id))blocked=true;
-    families.add(family);
-    area+=shape.cells.length;
-    hand.push(piece);
-  }
-  for(let i=hand.length-1;i>0;i--){
-    const j=Math.floor(rng.next()*(i+1));
-    [hand[i],hand[j]]=[hand[j],hand[i]];
-  }
-  // Keep the three IDs even as slots are consumed. Older v1 saves omit this.
-  return {hand,seed:rng.state,lastDeal:hand.map(p=>p.shape)};
-}
-
 export function newRound(mode='normal',seed) {
   if (!MODES.includes(mode)) throw new RangeError('Unknown difficulty');
   const board=Array(SIZE*SIZE).fill(0);
-  const start=seed===undefined?globalThis.crypto.getRandomValues(new Uint32Array(1))[0]:seed;
-  return {v:1,mode,board,score:0,moves:0,lines:0,combo:0,misses:0,...deal(board,mode,0,start)};
+  return {v:1,mode,board,score:0,moves:0,lines:0,combo:0,misses:0,...deal(mode,0,seed)};
 }
 
 export function isOver(round) {
@@ -191,7 +181,7 @@ export function play(round,slot,x,y) {
   const next={...round,board:result.board,hand:round.hand.slice(),moves:round.moves+1,
     score:round.score+gain,lines:round.lines+result.lines,combo,misses};
   next.hand[slot]=null;
-  if (next.hand.every(p=>p===null)) Object.assign(next,deal(next.board,next.mode,next.moves,next.seed,next.lastDeal));
+  if (next.hand.every(p=>p===null)) Object.assign(next,deal(next.mode,next.moves,next.seed));
   return {next, ...result, gain};
 }
 
@@ -204,6 +194,7 @@ export function validRound(round,mode) {
       !Array.isArray(round.hand) || round.hand.length!==3 || !round.hand.some(Boolean) ||
       !round.hand.every(p=>p===null || (p && SHAPES.has(p.shape) &&
         Number.isInteger(p.color) && p.color>=1 && p.color<=COLORS))) return false;
-  return ['score','moves','lines','combo','misses','seed'].every(k=>nonnegative(round[k])) &&
-    round.seed<=0xffffffff && round.misses<=2 && round.combo<=round.lines && (round.combo>0||round.misses===0);
+  return ['score','moves','lines','combo','misses'].every(k=>nonnegative(round[k])) &&
+    (round.seed===null || (nonnegative(round.seed) && round.seed<=0xffffffff)) && round.misses<=2 && round.combo<=round.lines && (round.combo>0||round.misses===0);
 }
+

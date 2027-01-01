@@ -1,6 +1,6 @@
 import {installLounge,refreshLoungeButton} from './lounge-ui.mjs';
 import {loungeText} from './lounge-text.mjs';
-import {setAudioScene,ambienceEnabled,setAmbienceEnabled,hapticsEnabled,setHapticsEnabled,hapticsAvailable} from './game-audio.mjs';
+import {setAudioScene,musicLevel,setMusicLevel,previewMusic,ambienceEnabled,setAmbienceEnabled,hapticsEnabled,setHapticsEnabled,hapticsAvailable} from './game-audio.mjs';
 import {connectPickerGuides,restorePicker,syncPickerGuide} from './arcade-covers.mjs';
 import {openQuickGuide} from './guide-shell.mjs';
 import {connectBotPicker} from './bot-picker.mjs';
@@ -17,6 +17,7 @@ import {italianPokerScreen} from './italian-poker-screen.mjs';
 import {rummyScreen} from './rummy-screen.mjs';
 import {canastaScreen} from './canasta-screen.mjs';
 import {cardScreen} from './cards-screen.mjs';
+import {mahjongScreen} from './mahjong-screen.mjs';
 import {wordScreen} from './word.mjs';
 import {poolScreen} from './pool-ui.mjs';
 import {prismaScreen,prismaMenu,preferredPrismaMode} from './prisma.mjs';
@@ -32,7 +33,7 @@ import {playCard} from './card-audio.mjs';
 
 for(const event of ['pointerup','keydown','click'])document.addEventListener(event,unlockAudio,{capture:true,passive:true});
 const screens={home:'home',...gameTitles};
-const tableScreens={four:linesScreen,tris:linesScreen,megatris:linesScreen,ramino:rummyScreen,scala40:rummyScreen,machiavelli:rummyScreen,italianpoker:italianPokerScreen,canasta:canastaScreen,
+const tableScreens={mahjong:mahjongScreen,four:linesScreen,tris:linesScreen,megatris:linesScreen,ramino:rummyScreen,scala40:rummyScreen,machiavelli:rummyScreen,italianpoker:italianPokerScreen,canasta:canastaScreen,
   burraco:burracoScreen,poker:cardScreen,blackjack:cardScreen,giri:giriScreen,cah:cahScreen,uno:unoScreen};
 let cleanup=null,promptInstall=null,current='',shownMenu='';
 function locationState(){
@@ -72,7 +73,7 @@ dialog.addEventListener('close',()=>{
  if(!dialog.open&&shownMenu&&locationState().menu===shownMenu){shownMenu='';dismissMenu();}
 });
 function soundMixer(){
- const parts = ['word','pool','blackjack','poker','prisma','sudoku','patience','battleship','chess','backgammon','napoletane','burraco','giri','ramino','scala40','machiavelli','canasta','italianpoker','four','tris','cah','uno'];
+ const parts = ['word','pool','blackjack','poker','prisma','sudoku','patience','battleship','chess','backgammon','napoletane','burraco','giri','ramino','scala40','machiavelli','canasta','italianpoker','four','tris','cah','uno','mahjong'];
  const rows=parts.map(group=>{
    const title=group==='tris'?'trisGroup':gameTitles[group]??bubbleTitles[group];
    const name=safe(t(title)),value=Math.round(gameVolume(group)*100);
@@ -83,6 +84,55 @@ function soundMixer(){
      '<button type="button" class="secondary" data-listen="'+group+'" aria-label="'+safe(t('listen'))+' · '+name+'" '+(value?'':'disabled')+'>'+icon('play',22)+'</button></div>';
  });
  return '<fieldset class="sound-mixer" aria-label="'+safe(t('gameSounds'))+'" '+(audioEnabled()?'':'disabled')+'>'+rows.join('')+'</fieldset>';
+}
+function musicRow(){
+ const name=safe(t('music')),value=Math.round(musicLevel()*100);
+ const listen=current==='home'?'<button type="button" id="listen-music" aria-pressed="false" aria-label="'+safe(t('listen'))+' · '+name+'">'+icon('play',22)+'</button>':'';
+ return '<div class="settings-item pref-music">'+icon('music',21)+'<label for="volume-music">'+name+'</label>'+
+   '<output for="volume-music" dir="ltr" aria-hidden="true">'+value+'%</output>'+
+   '<input type="range" id="volume-music" min="0" max="100" value="'+value+'" aria-valuetext="'+value+'%">'+listen+'</div>';
+}
+function bindMusic(box){
+ const slider=box.querySelector('#volume-music'),label=box.querySelector('output[for=volume-music]'),listen=box.querySelector('#listen-music');
+ let stop;
+ function refresh(){
+   slider.disabled=!audioEnabled();
+   if(listen){
+     listen.disabled=slider.disabled||slider.valueAsNumber===0;
+     if(listen.disabled)stop?.();
+   }
+ }
+ slider.oninput=()=>{
+   const percent=slider.value+'%';
+   label.value=percent;
+   slider.setAttribute('aria-valuetext',percent);
+   setMusicLevel(slider.valueAsNumber/100);
+   refresh();
+ };
+ // At a table the live track follows the slider. Home stays silent until Play.
+ if(listen)listen.onclick=()=>{
+   if(stop){stop();return;}
+   const events=new AbortController(),{signal}=events;
+   // Other sheets (e.g. languages) may replace Preferences in the same dialog.
+   const changes=new MutationObserver(()=>{if(!listen.isConnected)stop?.();});
+   changes.observe(box,{childList:true});
+   const end=()=>{
+     if(signal.aborted)return;
+     events.abort();changes.disconnect();stop=null;
+     listen.setAttribute('aria-pressed','false');
+     listen.innerHTML=icon('play',22);
+   };
+   listen.setAttribute('aria-pressed','true');
+   listen.innerHTML=icon('musicStop',22);
+   const cancel=previewMusic(end);
+   if(signal.aborted)return;
+   stop=()=>{end();cancel();};
+   dialog.addEventListener('close',stop,{signal});
+   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop?.();},{signal});
+   window.addEventListener('pagehide',stop,{signal});
+ };
+ refresh();
+ return refresh;
 }
 function prefs(){
  const selected=theme();
@@ -100,15 +150,15 @@ function prefs(){
  const box=openSheet(t('settings'),'<div class="preferences">'+
    '<div class="settings-label" id="appearance-label">'+safe(t('appearance'))+'</div>'+
    '<div class="pref-themes" role="group" aria-labelledby="appearance-label">'+appearance+'</div><p class="schedule" '+(selected==='auto'?'':'hidden')+'>'+safe(t('schedule'))+'</p>'+
-   '<div class="pref-group">'+sound+extra+'<details class="pref-mixer"><summary class="settings-item">'+icon('mixer',21)+safe(t('mixerTitle'))+'<span class="pref-end">'+icon('down',19)+'</span></summary>'+soundMixer()+'</details></div>'+
+   '<div class="pref-group">'+sound+musicRow()+extra+'<details class="pref-mixer"><summary class="settings-item">'+icon('mixer',21)+safe(t('mixerTitle'))+'<span class="pref-end">'+icon('down',19)+'</span></summary>'+soundMixer()+'</details></div>'+
    '<div class="pref-group">'+language+fullscreen+browser+'<button class="settings-item" id="credits">'+icon('info',21)+safe(t('credits'))+'<span class="pref-end">'+icon('next',16)+'</span></button></div>'+
-   '<p class="edition-number" dir="ltr">Lunaria Arcade · 1.22.0</p></div>');
+   '<p class="edition-number" dir="ltr">Lunaria Arcade · 1.24.0</p></div>');
  box.querySelectorAll('[data-theme-mode]').forEach(b=>b.onclick=()=>{const mode=b.dataset.themeMode;save('theme',mode);theme(mode);box.querySelector('.schedule').hidden=mode!=='auto';box.querySelectorAll('[data-theme-mode]').forEach(el=>el.setAttribute('aria-pressed',String(mode===el.dataset.themeMode)));});
- const mixer=box.querySelector('.sound-mixer');
+ const mixer=box.querySelector('.sound-mixer'),refreshMusic=bindMusic(box);
  const ambience=box.querySelector('#sound-ambience'),touch=box.querySelector('#sound-touch');
  ambience.onchange=e=>setAmbienceEnabled(e.target.checked);
  if(touch)touch.onchange=e=>setHapticsEnabled(e.target.checked);
- box.querySelector('#game-sound').onchange=e=>{setAudioEnabled(e.target.checked);mixer.disabled=ambience.disabled=!e.target.checked;};
+ box.querySelector('#game-sound').onchange=e=>{setAudioEnabled(e.target.checked);mixer.disabled=ambience.disabled=!e.target.checked;refreshMusic();};
  for(const slider of mixer.querySelectorAll('[data-volume]')){
    const row=slider.closest('.mix-row'),group=slider.dataset.volume,listen=row.querySelector('button');
    slider.oninput=()=>{

@@ -1,3 +1,4 @@
+import {secureUnit,indexFrom,shuffleWith} from './deck.mjs';
 // A physical card has the index of its cell in the supplied 14 × 8 sheet.
 // The two copies of a number have distinct IDs, including after a redraw.
 export const unoColor=id=>id%14===13||id>=56&&id%14===0?-1:Math.floor(id/14)%4;
@@ -5,11 +6,8 @@ export const unoKind=id=>id%14===13?(id<56?13:14):id>=56&&id%14===0?(id===56?15:
 export const unoValue=id=>{const k=unoKind(id);return k<10?k:k<=12?20:k<=14?50:40};
 const colorOK=n=>Number.isInteger(n)&&n>=0&&n<=3;
 const stamp=b=>[b.match,b.round,b.steps].join('.');
-const randomIndex=(b,n)=>Math.floor(b.random()*n);
-function shuffle(b,cards){
-  for(let i=cards.length-1;i>0;i--){const j=randomIndex(b,i+1);[cards[i],cards[j]]=[cards[j],cards[i]]}
-  return cards;
-}
+const randomIndex=(b,n)=>indexFrom(n,b.random);
+const shuffle=(b,cards)=>shuffleWith(cards,b.random);
 const player=(b,id)=>b.players.find(p=>p.id===id);
 const partner=(b,id)=>b.options.teams?b.players[(b.players.indexOf(player(b,id))+2)%4].id:null;
 function after(b,id,steps=1){
@@ -36,9 +34,9 @@ function rules(cfg,n){
 export function unoDeck(options={}){
   return Array.from({length:112},(_,i)=>i).filter(i=>unoKind(i)<15||(i===56?!!options.wild:(options.extra?.length||0)>=i/14-4));
 }
-export function startUno(seats,options={},unused=null,random=Math.random,previous=null){
+export function startUno(seats,options={},unused=null,random=secureUnit,previous=null){
   const b={players:seats.map(p=>({id:p.id,hand:[],score:0,miss:null})),options:rules(options,seats.length),
-    match:(previous?.match||0)+1,round:0,random,dealer:Math.floor(random()*seats.length)};
+    match:(previous?.match||0)+1,round:0,random,dealer:indexFrom(seats.length,random)};
   if(new Set(seats.map(p=>p.id)).size!==seats.length)throw Error('seats');
   begin(b);
   return b;

@@ -6,8 +6,9 @@ import {openCards} from './card-session.mjs';
 import {tableNetwork,nearbyLobby,nearbyError} from './nearby-ui.mjs';
 import {cardText,winnerText} from './cards-i18n.mjs';
 import {cardFace} from './card-faces.mjs';
-import {prepareCardAudio,playCard} from './card-audio.mjs';
-import {stopGameSounds} from './game-audio.mjs';
+import {prepareCardAudio,playCard,playPokerFoley} from './card-audio.mjs';
+import {pokerAudioRouter} from './poker-audio-events.mjs';
+import {stopGameSounds,playMaterial} from './game-audio.mjs';
 import {pasteInvite,shareInvite} from './wifi-invite.mjs';
 
 const game='italianpoker';
@@ -23,6 +24,7 @@ export function italianPokerScreen(){
   const title=safe(t(game)),num=n=>Number(n).toLocaleString(locale);
   const rankName=score=>score==null?'':c('rank'+badges[score]);
   const net=tableNetwork(c);
+  const pokerSounds=pokerAudioRouter({playCard,playPokerFoley,playMaterial});
   let alive=true,busy=false,session,prior=null,signature='',bots=3;
   const selected=new Set();
   let nick=read('cards.nickname','');
@@ -153,15 +155,17 @@ export function italianPokerScreen(){
     root.innerHTML='<section class="card-room ip-room salon">'+header(v)+(err&&error?'<p role="alert">'+safe(error)+'</p>':'')+
       (!v?entry():!b?lobby(v):board(v))+'</section>';
     if(!fresh&&v)root.querySelector('.card-scroll').scrollTop=scroll;
+    let cardSound=null;
     if(b){
       const previousCards=prior?.players[prior.me]?.cards||[];
       const changed=[...root.querySelectorAll('[data-card]')].filter(el=>fresh||!previousCards.includes(+el.dataset.card));
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
         changed.forEach((el,i)=>{const card=el.querySelector('.ct-card');card.classList.add('ct-dealt');card.style.setProperty('--delay',i*65+'ms')});
       }
-      if(changed.length)playCard(fresh?'shuffle':'deal',game);
-      else if(prior?.phase==='draw'&&b.phase!=='draw')playCard('slide',game);
+      if(changed.length)cardSound=fresh?'shuffle':'deal';
+      else if(prior?.phase==='draw'&&b.phase!=='draw')cardSound='slide';
     }
+    pokerSounds(v,cardSound);
     prior=b;
   }
   session=openCards(game,invite,update);update(session.view());

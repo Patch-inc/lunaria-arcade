@@ -2,7 +2,7 @@ import {roomRequest,setGroupTransport} from './room-transport.mjs';
 import {savedGuestNonce,forgetGuest} from './guest-seat.mjs';
 
 export const limits=Object.freeze({
-  poker:8,blackjack:8,uno:8,cah:8,italianpoker:6,burraco:4,canasta:4,ramino:4,scala40:4,machiavelli:4,
+  poker:8,blackjack:8,uno:8,cah:8,italianpoker:6,mahjong:4,burraco:4,canasta:4,ramino:4,scala40:4,machiavelli:4,
   scopa:4,briscola:4,scopone:4,sette:4,tressette:4,chess:2,backgammon:2,battleship:2,four:2,tris:2,megatris:2,pool:2,giri:2
 });
 export const fourPlayer=['scopa','briscola','tressette','sette','burraco','canasta'];
@@ -150,7 +150,7 @@ export function makeLounge(send=roomRequest,{automatic=true,random=key}={}){
       const seats=s.people.filter(p=>!p.left);
       require(seats.length>=2&&seats.length<=limits[game],'minSeats');
       require(seats.every(p=>p.online),'offline');
-      const players=game==='scopone'||(fourPlayer.includes(game)&&(seats.length>2||variant==='four'))?4:seats.length;
+      const players=game==='scopone'||game==='mahjong'||(fourPlayer.includes(game)&&(seats.length>2||variant==='four'))?4:seats.length;
       const next={game,round:random(),players,variant};
       change(next);
       await publish(true);

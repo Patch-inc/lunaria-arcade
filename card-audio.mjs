@@ -10,6 +10,7 @@ const clips = {
 };
 const previews=new Map();
 const previewCycle=['shuffle','deal','slide'];
+const pokerPreview=[...previewCycle,'check','fold','collect'];
 const lastPlay = new Map();
 const minimumGap = {deal: 65, slide: 85, shuffle: 850};
 let buffer, loading, retryAfter = 0, active = 0, pending = 0;
@@ -30,9 +31,79 @@ function load(context) {
   return loading;
 }
 
+// Short cuts from a separate recording. The two taps of a check belong
+// to the same take so the interval remains natural even on a busy WebView.
+const pokerRecording=new URL('./audio/check.wav',import.meta.url);
+const pokerTakes={
+  check:[[0,.47],[.56375,.47],[1.1275,.47],[1.69125,.47],[2.255,.47],[2.81875,.47]],
+  fold:[[3.3825,.42338],[3.89962,.38784],[4.38122,.46003]],
+  collect:[[4.935,.65922],[5.68797,.59078],[6.3725,.74675]]
+};
+const isPoker=group=>group==='poker'||group==='italianpoker';
+let pokerBuffer,pokerLoading,pokerRetry=0;
+function loadPoker(ctx){
+  if(pokerBuffer)return Promise.resolve(pokerBuffer);
+  if(pokerLoading)return pokerLoading;
+  if(performance.now()<pokerRetry)return Promise.resolve(null);
+  pokerLoading=fetch(pokerRecording).then(res=>{
+    if(!res.ok)throw Error('No poker recording');
+    return res.arrayBuffer();
+  }).then(data=>ctx.decodeAudioData(data))
+    .then(decoded=>(pokerBuffer=decoded))
+    .catch(()=>{pokerRetry=performance.now()+2200;return null;})
+    .finally(()=>{pokerLoading=null;});
+  return pokerLoading;
+}
+export function playPokerFoley(kind,group,delay=0){
+  if(!isPoker(group)||!Object.hasOwn(pokerTakes,kind))return;
+  const bus=getCardAudioOutput(group);
+  if(!bus)return;
+  const {context:ctx,signal}=bus,requested=performance.now();
+  function emitTake(){
+    if(signal.aborted||ctx.state!=='running'||document.hidden)return;
+    const waited=(performance.now()-requested)/1000;
+    if(waited>delay+.33)return;
+    const wait=Math.max(0,delay-waited),check=kind==='check';
+    if(!pokerBuffer){
+      if(check){
+        playMaterial(group,'oak',.35,wait,.95);
+        playMaterial(group,'oak',.27,wait+.17,1.03);
+      }else playMaterial(group,kind==='fold'?'linen':'riffle',.35,wait);
+      return;
+    }
+    const [where,length]=chooseTake('poker-'+kind,pokerTakes[kind]);
+    const src=ctx.createBufferSource(),edge=ctx.createGain(),filter=ctx.createBiquadFilter();
+    const start=ctx.currentTime+wait;
+    const rate=(group==='italianpoker' ? .955 : .985)+Math.random()*.06;
+    src.playbackRate.value=rate;
+    src.buffer=pokerBuffer;
+    // Gentle high cut on paper. Keep the low-mid wood resonance intact.
+    filter.type='lowpass';filter.frequency.value=(check?3450:4330)+Math.random()*490;filter.Q.value=-2;
+    src.connect(filter);filter.connect(edge);
+    const pan=(Math.random()-.5)*.24;
+    const panner=connectPositioned(ctx,edge,bus.output,pan);
+    const level=check ? .92 : (kind==='fold' ? .96 : .72);
+    shapeFoley(edge.gain,start,length/rate,level*(.96+Math.random()*.08),check ? .009 : .019,.05);
+    const cancel=()=>{
+      fadeGain(edge,0,.006);
+      try{src.stop(ctx.currentTime+.019);}catch{}
+    };
+    signal.addEventListener('abort',cancel,{once:true});
+    src.onended=()=>{
+      signal.removeEventListener('abort',cancel);
+      src.disconnect();filter.disconnect();edge.disconnect();panner?.disconnect();
+    };
+    src.start(start,where,length);
+    if(!check)playMaterial(group,kind==='fold'?'baize':'linen',.14,wait+.035,rate,-pan);
+  }
+  if(pokerBuffer&&ctx.state==='running')emitTake();
+  else Promise.all([loadPoker(ctx),bus.ready]).then(emitTake);
+}
+
 // Call on the first table interaction so the shoe is quiet until a card moves.
 export function prepareCardAudio(group) {
   const bus = getCardAudioOutput(group);
+  if (bus && isPoker(group)) void loadPoker(bus.context);
   if (bus) return load(bus.context);
   return Promise.resolve(null);
 }
@@ -120,8 +191,10 @@ export function playCard(kind, group) {
   if(kind==='deal'||kind==='slide')touchCue(group,kind==='deal'?'place':'tick');
   if(kind==='preview'){
     const step=previews.get(group)??0;
-    kind=previewCycle[step];
-    previews.set(group,(step+1)%previewCycle.length);
+    const cycle=isPoker(group)?pokerPreview:previewCycle;
+    kind=cycle[step];
+    previews.set(group,(step+1)%cycle.length);
+    if(Object.hasOwn(pokerTakes,kind))return playPokerFoley(kind,group);
   }
   if (!Object.hasOwn(clips, kind)) return;
   const bus = getCardAudioOutput(group);
