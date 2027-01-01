@@ -4,7 +4,7 @@ Wordle, Taboo, UNO, Cards Against Humanity, Sudoku, Solitario classico, Spider, 
 
 ## Partite vicine su Android
 
-L’APK **Lunaria-Arcade-1.22.0-prova.apk** aggiorna la **1.21.1 di prova** con lo stesso identificativo `it.lunaria.arcade.debug` e la stessa firma. Aprilo e scegli **Aggiorna** senza disinstallare l’app. Se hai anche la prova Nearby 1.19.0, quella rimane separata e i suoi dati non vengono trasferiti. Se Android propone una nuova installazione, verifica quale edizione stai usando prima di procedere.
+L’APK **Lunaria-Arcade-1.23.0-prova.apk** aggiorna la **1.22.0 di prova** con lo stesso identificativo `it.lunaria.arcade.debug` e la stessa firma. Aprilo e scegli **Aggiorna** senza disinstallare l’app. Se hai anche la prova Nearby 1.19.0, quella rimane separata e i suoi dati non vengono trasferiti. Se Android propone una nuova installazione, verifica quale edizione stai usando prima di procedere.
 
 La [guida al multiplayer](MULTIPLAYER.md) descrive Nearby, Wi-Fi, permessi, compatibilità e tempi di recupero. Le [prove su telefoni](COLLAUDO-NEARBY.md) richiedono Google Play Services già disponibili.
 
@@ -35,7 +35,7 @@ I file in **app/src/main/assets/www/** entrano direttamente nell’APK alla comp
 | Suoni dei giochi | `game-audio.mjs`, `foley-cues.mjs`, `audio/tabletop.wav` |
 | Regole e colori dello snooker | `snooker-rules.mjs`, `snooker-colours.mjs` |
 | Collegamento tra due giocatori | `net-ui.mjs`, `peer.mjs` |
-| Prisma, forme e difficoltà | `prisma.mjs`, `prisma-core.mjs`, `prisma.css` |
+| Prisma, forme e difficoltà | `prisma.mjs`, `prisma-core.mjs`, `prisma-balance.mjs`, `prisma-placement.mjs`, `prisma-studio.css` |
 | Lingue, immagini e temi | `strings.json`, `flags.mjs`, `art/`, `style.css`, `atlas.css` |
 
 Per modificare Wordle apri `words.json`. Ogni lingua comprende 5, 6 e 7 lettere. Aggiungi i tentativi validi in `allowed` e le soluzioni giornaliere in `answers`. Ogni soluzione deve comparire anche in `allowed`. Usa le lettere A–Z maiuscole e consulta le attribuzioni in `legal/credits.txt`.

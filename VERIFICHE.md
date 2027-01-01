@@ -1,4 +1,16 @@
-# Verifiche di Lunaria Arcade 1.22.0
+# Verifiche di Lunaria Arcade 1.23.0
+
+- Completati 427 test JavaScript su 427. Compilazione Android riuscita, lint con 0 errori e 13 avvisi.
+- Il nome installato è **Lunaria Arcade**. L’APK riporta 1.23.0, codice 36 e lo stesso identificativo e certificato di prova della 1.22.0. Verificate 87 voci di etichetta dell’APK e la schermata delle informazioni dell’app su Android 16.
+- Sull’emulatore Android 16 ho aggiornato la 1.22.0 senza disinstallarla. Una partita salvata di Prisma si è riaperta con lo stesso stato. Con un trascinamento tramite ADB sono state confermate le quattro celle dell’anteprima.
+- [Prisma e posizionamento](PRISMA-TOCCO.md) descrive 336 trascinamenti in Chrome su 48 geometrie e 7 profili, con 648 controlli aggiuntivi di impaginazione.
+- [Prisma e difficoltà](PRISMA-BILANCIAMENTO.md) descrive il campionamento delle forme, otto passaggi di calibrazione e 81.000 partite di verifica.
+- [Carte e multiplayer](AUDIT-CARTE.md), [mescolamento](DISTRIBUZIONI.md) e [mani](MANI.md) riportano metodo, risultati, anomalie prima e dopo correzione per i confronti multipli e limiti dei test.
+- Sala su rete locale simulata con due client Chrome e passaggio tra Hold’em, Blackjack, poker italiano, Burraco, Canasta, Ramino, Scala 40, Machiavelli, Briscola, Scopa, Tressette, Sette e mezzo, UNO e Cards Against Humanity. Avvio di Scopone e Cards Against Humanity anche con quattro client. Verificati ingresso, avvio, cambio di gioco e chiusura della sala. Questi controlli sul PC non misurano il comportamento radio tra telefoni.
+- File HTML riaperto in modalità offline in tutte e 18 le lingue con verifica della schermata iniziale e della guida di Sette e mezzo.
+- Restano da provare il comfort del trascinamento con mani e schermi fisici e il comportamento di Nearby sui Pixel. Il collaudo di Nearby riportato sotto riguarda la versione precedente.
+
+# Archivio delle verifiche di Lunaria Arcade 1.22.0
 
 ## Diagnosi e verifica di Nearby
 

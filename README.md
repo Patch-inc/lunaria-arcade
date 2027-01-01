@@ -1,33 +1,27 @@
 # Lunaria Arcade
 
-**English** · [Italiano](README.it.md) · Version 1.22.0 · Android and web
+**English** · [Italiano](README.it.md) · Version 1.23.0 · Android and web
 
 I built Lunaria Arcade with AI assistance from **ChatGPT and OpenAI Codex**. I wanted to be able to play a quick puzzle by myself, pass my phone across the table for a game of Backgammon or get a group together for cards. All **28 games** share one home screen, with illustrated guides and an interface in **18 languages**.
 
-[**Play online**](https://patch-inc.github.io/lunaria-arcade/) · [Download HTML](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.22.0/Lunaria-Arcade-1.22.0-offline.html) · [Android test APK](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.22.0/Lunaria-Arcade-1.22.0-prova.apk) · [Release notes and checksums](https://github.com/Patch-inc/lunaria-arcade/releases/tag/v1.22.0)
+[**Play online**](https://patch-inc.github.io/lunaria-arcade/) · [Download offline HTML](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/Lunaria-Arcade-1.23.0-offline.html) · [Android test APK](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/Lunaria-Arcade-1.23.0-prova.apk) · [Release notes](https://github.com/Patch-inc/lunaria-arcade/releases/tag/v1.23.0) · [SHA-256 checksums](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/SHA256SUMS.txt)
 
 <p align="center">
-  <img src="screenshots/games.png" width="31%" alt="Game library">
-  <img src="screenshots/backgammon.png" width="31%" alt="Two-player Backgammon">
-  <img src="screenshots/sudoku.png" width="31%" alt="Sudoku">
+  <img src="screenshots/games.png" width="24%" alt="Game library">
+  <img src="screenshots/prisma.png" width="24%" alt="Prisma puzzle grid and piece tray">
+  <img src="screenshots/backgammon.png" width="24%" alt="Two-player Backgammon">
+  <img src="screenshots/sudoku.png" width="24%" alt="Sudoku">
 </p>
 
-## What changed in 1.22.0
+## What changed in 1.23.0
 
-**Nearby on Android.** I fixed a Wi-Fi permission issue that could stop **Create lobby** on Android 16 even after players had granted the requested permissions. Update both phones before trying again. Lunaria now retries a temporary startup failure once and tells you what to check if it still cannot connect.
+**Prisma.** I fixed a jump that could move a piece to a different square just as you let go. Drag a piece from the tray and watch the colored squares above your finger. Release to place it exactly where the preview shows. If you see red stripes, you can let go and try again without losing a move.
 
-**18 languages offline.** I revised game titles, scores, instructions and results, including the illustrated guides. Each player can choose a language independently. Lunaria’s connection dialogs follow the app language. Android permission prompts follow the system language.
+I also rebalanced the three difficulty levels. The next shapes depend only on the level and the number of pieces you’ve placed. You can get two identical pieces, and a crowded board can leave you with no legal move. Leave room for a few different shapes.
 
-[Download the illustrated 1.22.0 walkthrough in English](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.22.0/Lunaria-Arcade-1.22.0-preview.html) and open it in your browser. To try Nearby itself, use the Android APK.
+**Card games.** I fixed a seat-order issue in Italian Poker. When the deck runs out during a draw, the game now considers discards from every seat and keeps players from drawing their own discards. In Blackjack, the game now decides when to replace the shoe before a hand using only the number of cards left and the number of seats in play. The values of hidden cards no longer affect that decision.
 
-<details>
-<summary>Seven moves to win Four in a Row in the Android 16 Nearby test</summary>
-
-<img src="screenshots/nearby.png" width="300" alt="Seven moves to win Four in a Row in the Android 16 Nearby test">
-
-The result on the first of two Android emulators. Google Play services used Wi-Fi Direct with mobile data turned off and no shared Wi-Fi network.
-
-</details>
+Download the [English summary](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/Lunaria-Arcade-1.23.0-report.html) or the [full Italian report](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/Lunaria-Arcade-1.23.0-rapporto.html) and open it in your browser to see the Prisma controls and card tests.
 
 ## Play your first game
 
@@ -47,7 +41,7 @@ The [Backgammon walkthrough from version 1.21.1](https://github.com/Patch-inc/lu
 | An Android phone or tablet | Use the test APK on Android 9 or later with an up-to-date System WebView. Android can also host a Wi-Fi table or connect through Nearby. |
 | Several devices on the same local network | Host from the Android app or use the Python server below. Guests can follow the invite in a browser, including on iPhone. |
 
-The supplied APK is a **debug build** (`it.lunaria.arcade.debug`, version `1.22.0-debug`, version code 35). If you installed the 1.21.1 test APK, open the new APK and choose **Update** to keep your saves. If Android offers a separate installation, check the installed edition and signing key first. Local builds can have a different signature. For web saves, keep using the same browser and address.
+The supplied APK is a **debug build** (`it.lunaria.arcade.debug`, version `1.23.0-debug`, version code 36). If you installed the 1.22.0 test APK, open the new APK and choose **Update** to keep your saves. The icon now reads **Lunaria Arcade**. Check the version in Android’s app info. If Android offers a separate installation, check the installed edition and signing key first. Local builds can have a different signature. For web saves, keep using the same browser and address.
 
 ## All 28 games
 
@@ -73,11 +67,20 @@ Chips and points are virtual. Cards Against Humanity contains explicit material.
 
 ### Nearby on two Android phones
 
-1. Install the **1.22.0 APK** on both phones and check that Google Play Services is available. Turn on Bluetooth and Wi-Fi and allow access to nearby devices. You can play without a router, hotspot or mobile data.
+1. Install the **1.23.0 APK** on both phones and check that Google Play Services is available. Turn on Bluetooth and Wi-Fi and allow access to nearby devices. You can play without a router, hotspot or mobile data.
 2. Open **Friends lobby → Nearby** on both phones. One player taps **Create lobby**. The other taps **Find nearby games** and selects the six-character lobby ID displayed on the host’s phone.
 3. A separate numeric confirmation code appears. Compare it on both screens and accept only if the codes match. Once the lobby shows **2 / 8**, the host taps **Choose a game**.
 
-If creation or discovery fails, read the message at the top. It distinguishes missing permissions, disabled radios, location settings and Google Play Services issues. The Wi-Fi permission fixed in this release is declared in the APK and has no separate switch.
+If creation or discovery fails, read the message at the top. It distinguishes missing permissions, disabled radios, location settings and Google Play Services issues. The Wi-Fi permission fixed in 1.22.0 is declared in the APK and has no separate switch.
+
+<details>
+<summary>Nearby in version 1.22.0 · Four in a Row on two Android 16 emulators</summary>
+
+<img src="screenshots/nearby.png" width="300" alt="Seven moves to win Four in a Row in the Android 16 Nearby test">
+
+The result on the first emulator. Google Play services used Wi-Fi Direct with mobile data turned off and no shared Wi-Fi network. [Download the illustrated 1.22.0 walkthrough](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.22.0/Lunaria-Arcade-1.22.0-preview.html).
+
+</details>
 
 ### Wi-Fi on a shared network
 
@@ -131,9 +134,11 @@ With Node.js 22 or later, run the [test suite](tests/) from the project root.
 node --test tests/*.test.mjs
 ```
 
-The [1.22.0 test notes](VERIFICHE.md) report **412 passing Node.js tests** and a successful Android build with 0 lint errors and 13 warnings. Two Android 16 emulators completed a seven-move game of Four in a Row over Wi-Fi Direct, with mobile data off and no shared Wi-Fi network. Both then opened Backgammon in the same lobby without reconnecting.
+The [1.23.0 test notes](VERIFICHE.md) report **427 passing Node.js tests** and a successful Android build with 0 lint errors and 13 warnings. A saved Prisma game reopened unchanged after an update from 1.22.0 on an Android 16 emulator. The offline home screen and the Seven and a Half guide were checked in all 18 languages.
 
-Separate simulations covered groups of two, four and eight. Range, latency and long sessions still need [testing on physical phones](COLLAUDO-NEARBY.md). Layout checks in all 18 languages covered menus, guides and connection alerts. These checks assess how the text fits on screen and leave linguistic accuracy to native speakers.
+- **Prisma.** The preview matched the final placement in all [336 simulated drags](PRISMA-TOCCO.md) in Chrome. The [81,000 simulated games](PRISMA-BILANCIAMENTO.md) compare difficulty levels across three computer strategies. They don’t predict how long your game will last.
+- **Cards.** The [card tests](AUDIT-CARTE.md) cover [35 million shuffles](DISTRIBUZIONI.md) and [32 scenarios with a million deals each](MANI.md). The measured frequencies were consistent with the expected probabilities after accounting for multiple comparisons. Smaller effects can escape detection.
+- **Devices.** Local multiplayer checks used Chrome clients on a PC. Dragging on a real touchscreen and Nearby range, latency and stability still need [testing on physical phones](COLLAUDO-NEARBY.md).
 
 ## How I used AI
 

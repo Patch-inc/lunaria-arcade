@@ -1,3 +1,4 @@
+import {secureUnit,indexFrom,shuffleWith as shuffle} from './deck.mjs';
 import {cahSelection,cahPick,cahPrompt,cahWord,haiku} from './cah-format.mjs';
 
 // The engine runs on the host. A remote action carries the round, phase and
@@ -10,18 +11,10 @@ export const cahDefaults=Object.freeze({
 export const cahRules=['classic','vote','last','rank'];
 export const cahFlags=['heat','trade','explain','happy','gamble','rando'];
 const pool=arr=>[...arr];
-function shuffle(list,rng){
-  for(let i=list.length-1;i>0;i--){
-    const j=Math.floor(rng()*(i+1));[list[i],list[j]]=[list[j],list[i]];
-  }
-  return list;
-}
 function draw(b,kind){
   const cards=b.stock[kind],discard=b.discard[kind];
   if(!cards.length){
     shuffle(discard,b.random);
-    // When the whole pack was exhausted, don't immediately repeat the last prompt.
-    if(kind==='black'&&discard.length>1&&discard.at(-1)===b.black)discard.unshift(discard.pop());
     cards.push(...discard.splice(0));
   }
   if(!cards.length)throw Error('deck-empty');
@@ -44,7 +37,7 @@ function settings(options){
       (flag!=='happy'||o.packs.includes('base'))&&(flag!=='gamble'||o.judge==='classic')]))};
 }
 
-export function startCah(seats,options={},custom={},random=Math.random,previous=null){
+export function startCah(seats,options={},custom={},random=secureUnit,previous=null){
   const rules=settings(options);
   if(seats.length<2||seats.length+Number(rules.rando)<3||seats.length>8||
     new Set(seats.map(p=>p.id)).size!==seats.length||
@@ -172,7 +165,7 @@ function judge(b,p,cmd){
       const counts=entries.map((_,i)=>Object.values(b.votes).filter(v=>v===i).length);
       const best=Math.max(...counts);
       const tied=counts.flatMap((n,i)=>n===best?[i]:[]);
-      award(b,[tied[Math.floor(b.random()*tied.length)]]);
+      award(b,[tied[indexFrom(tied.length,b.random)]]);
     }
   }else if(rule==='last'){
     if(b.knocked.includes(index))return false;

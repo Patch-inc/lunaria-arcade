@@ -1,6 +1,13 @@
-# Lunaria Arcade 1.22.0
+# Lunaria Arcade 1.23.0
 
 Genera la pagina per gli ospiti Wi-Fi con `python3 Esporta-web.py` oppure `py -3 Esporta-web.py` su Windows. Apri la cartella che contiene `settings.gradle` in Android Studio per compilare l’app. Tutti e ventotto i giochi, il sito e la versione HTML offline condividono i sorgenti in `app/src/main/assets/www/`.
+
+## Novità della 1.23.0
+
+- L’icona installata si chiama **Lunaria Arcade**. Il numero di versione rimane nelle informazioni dell’app.
+- [Carte e multiplayer](AUDIT-CARTE.md) descrive la revisione del mescolamento e le correzioni delle distribuzioni. Sono inclusi i [risultati per mazzo](DISTRIBUZIONI.md) e i [dati per mano](MANI.md).
+- [Prisma](PRISMA-TOCCO.md) ha un nuovo sistema di trascinamento. L’anteprima indica le celle che saranno confermate al rilascio. Il [rapporto sulle difficoltà](PRISMA-BILANCIAMENTO.md) spiega come cambiano le probabilità per livello.
+- I [risultati delle verifiche](VERIFICHE.md) distinguono i test automatici dai controlli su emulatore e dalle prove ancora da fare su telefoni. Ho sviluppato e collaudato questo aggiornamento con assistenza di intelligenza artificiale.
 
 ## Novità della 1.22.0
 
@@ -29,9 +36,9 @@ Ogni guida riporta l’icona e il titolo del gioco in alto, con il pulsante di c
 
 Nelle 19 bolle trovi 28 giochi. Apri **UNO** per giocare contro il computer, sullo stesso telefono o con più dispositivi. **Cards Against Humanity** è riservato ai maggiorenni. Entrambi funzionano anche senza Internet. Trovi le varianti, le istruzioni per importare le carte, le guide illustrate e i riepiloghi in [Novità](NOVITA-1.20.0.md).
 
-## Partite vicine · 1.22.0
+## Partite vicine · 1.23.0
 
-L’APK **Lunaria-Arcade-1.22.0-prova.apk** aggiorna la **1.21.1 di prova** con lo stesso identificativo `it.lunaria.arcade.debug` e la stessa firma. Aprilo e scegli **Aggiorna** senza disinstallare l’app. Se hai anche la prova Nearby 1.19.0, quella rimane separata e i suoi dati non vengono trasferiti. Se Android propone una nuova installazione, verifica quale edizione stai usando prima di procedere.
+L’APK **Lunaria-Arcade-1.23.0-prova.apk** aggiorna la **1.22.0 di prova** con lo stesso identificativo `it.lunaria.arcade.debug` e la stessa firma. Aprilo e scegli **Aggiorna** senza disinstallare l’app. Se hai anche la prova Nearby 1.19.0, quella rimane separata e i suoi dati non vengono trasferiti. Se Android propone una nuova installazione, verifica quale edizione stai usando prima di procedere.
 
 Su Android apri Texas Hold’em e scegli **Wi-Fi · Nearby → Nearby**. Un giocatore ospita e gli altri cercano il tavolo. Confrontate i codici di abbinamento sui due schermi prima di accettare. È possibile giocare senza Internet, router o hotspot manuale. Occorrono Google Play Services e Bluetooth e Wi-Fi accesi. Per un invito da aprire nel browser scegli **Wi-Fi**.
 
@@ -63,7 +70,7 @@ Quattro in fila offre cinque livelli. I tavoli di carte, Battaglia navale e Back
 
 Nei Solitari scegli il livello sotto al titolo e tocca la copertina per iniziare o riprendere. Ogni difficoltà ha un salvataggio separato. Le partite precedenti si trovano nel Solitario a pesca singola e in Spider a quattro semi.
 
-In Prisma ogni nuova terna è verificata con una sequenza completa di mosse. Almeno due pezzi possono essere collocati subito. Un ordine o una posizione diversi possono comunque portare al termine della partita. Per confrontare i tre livelli con un giocatore automatico esegui `node tests/prisma-sim.mjs 128 600 - compact`.
+In Prisma ogni nuova terna dipende dal livello e dal numero di pezzi posizionati. I pezzi possono ripetersi e una terna può non entrare negli spazi rimasti. Per regolare i pesi usa `prisma-balance.mjs`.
 
 In Preferenze apri Volume per gioco e usa il pulsante di ascolto. Per i giochi di carte le anteprime alternano la mescolata, la distribuzione e lo scorrimento. Il percorso dei 13 timbri aggiunti è `app/src/main/assets/www/sound-materials.mjs`.
 

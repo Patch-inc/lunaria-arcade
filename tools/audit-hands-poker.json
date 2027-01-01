@@ -1,0 +1,1350 @@
+{
+  "N": 1000000,
+  "group": "poker",
+  "version": "v24.24.0",
+  "sha256": {
+    "deck": "5480f7a8967b5da3cea77ff88dabd70ab2b156deadf7b4b4b2a989e82adfacc3",
+    "poker": "acffda41169a232c1cad56a6355ead7caee59a514a00b03c7cc72c64425e5576",
+    "italian-poker": "08cd4477ba056f6847feb963bc5def0bc2c4b05882b26faa8f8d43bd0eb5dde9",
+    "poker-strategy": "444211ae2a09f7df2a85a519b836c0c6016ed1113e1ce1ca738324427847fbe1"
+  },
+  "tests": [
+    {
+      "title": "Hold’em · due carte e flop",
+      "total": 2598960,
+      "cells": [
+        {
+          "label": "Carta alta",
+          "expected": 501177.39403453685,
+          "observed": 500939,
+          "weight": 1302540
+        },
+        {
+          "label": "Coppia",
+          "expected": 422569.0276110444,
+          "observed": 422212,
+          "weight": 1098240
+        },
+        {
+          "label": "Doppia coppia",
+          "expected": 47539.0156062425,
+          "observed": 47916,
+          "weight": 123552
+        },
+        {
+          "label": "Tris",
+          "expected": 21128.451380552222,
+          "observed": 21323,
+          "weight": 54912
+        },
+        {
+          "label": "Scala",
+          "expected": 3924.6467817896387,
+          "observed": 3937,
+          "weight": 10200
+        },
+        {
+          "label": "Colore",
+          "expected": 1965.401545233478,
+          "observed": 1932,
+          "weight": 5108
+        },
+        {
+          "label": "Full",
+          "expected": 1440.5762304921968,
+          "observed": 1471,
+          "weight": 3744
+        },
+        {
+          "label": "Poker",
+          "expected": 240.09603841536617,
+          "observed": 247,
+          "weight": 624
+        },
+        {
+          "label": "Scala colore",
+          "expected": 15.390771693292702,
+          "observed": 23,
+          "weight": 40
+        }
+      ],
+      "bins": [
+        {
+          "lo": "Carta alta",
+          "hi": "Carta alta",
+          "observed": 500939,
+          "expected": 501177.39403453685
+        },
+        {
+          "lo": "Coppia",
+          "hi": "Coppia",
+          "observed": 422212,
+          "expected": 422569.0276110444
+        },
+        {
+          "lo": "Doppia coppia",
+          "hi": "Doppia coppia",
+          "observed": 47916,
+          "expected": 47539.0156062425
+        },
+        {
+          "lo": "Tris",
+          "hi": "Tris",
+          "observed": 21323,
+          "expected": 21128.451380552222
+        },
+        {
+          "lo": "Scala",
+          "hi": "Scala",
+          "observed": 3937,
+          "expected": 3924.6467817896387
+        },
+        {
+          "lo": "Colore",
+          "hi": "Colore",
+          "observed": 1932,
+          "expected": 1965.401545233478
+        },
+        {
+          "lo": "Full",
+          "hi": "Full",
+          "observed": 1471,
+          "expected": 1440.5762304921968
+        },
+        {
+          "lo": "Poker",
+          "hi": "Poker",
+          "observed": 247,
+          "expected": 240.09603841536617
+        },
+        {
+          "lo": "Scala colore",
+          "hi": "Scala colore",
+          "observed": 23,
+          "expected": 15.390771693292702
+        }
+      ],
+      "chi2": 10.40551855970596,
+      "df": 8,
+      "p": 0.23770899038385937
+    },
+    {
+      "title": "Hold’em · cinque comuni",
+      "total": 2598960,
+      "cells": [
+        {
+          "label": "Carta alta",
+          "expected": 501177.39403453685,
+          "observed": 500266,
+          "weight": 1302540
+        },
+        {
+          "label": "Coppia",
+          "expected": 422569.0276110444,
+          "observed": 423419,
+          "weight": 1098240
+        },
+        {
+          "label": "Doppia coppia",
+          "expected": 47539.0156062425,
+          "observed": 47607,
+          "weight": 123552
+        },
+        {
+          "label": "Tris",
+          "expected": 21128.451380552222,
+          "observed": 21021,
+          "weight": 54912
+        },
+        {
+          "label": "Scala",
+          "expected": 3924.6467817896387,
+          "observed": 4004,
+          "weight": 10200
+        },
+        {
+          "label": "Colore",
+          "expected": 1965.401545233478,
+          "observed": 1967,
+          "weight": 5108
+        },
+        {
+          "label": "Full",
+          "expected": 1440.5762304921968,
+          "observed": 1474,
+          "weight": 3744
+        },
+        {
+          "label": "Poker",
+          "expected": 240.09603841536617,
+          "observed": 230,
+          "weight": 624
+        },
+        {
+          "label": "Scala colore",
+          "expected": 15.390771693292702,
+          "observed": 12,
+          "weight": 40
+        }
+      ],
+      "bins": [
+        {
+          "lo": "Carta alta",
+          "hi": "Carta alta",
+          "observed": 500266,
+          "expected": 501177.39403453685
+        },
+        {
+          "lo": "Coppia",
+          "hi": "Coppia",
+          "observed": 423419,
+          "expected": 422569.0276110444
+        },
+        {
+          "lo": "Doppia coppia",
+          "hi": "Doppia coppia",
+          "observed": 47607,
+          "expected": 47539.0156062425
+        },
+        {
+          "lo": "Tris",
+          "hi": "Tris",
+          "observed": 21021,
+          "expected": 21128.451380552222
+        },
+        {
+          "lo": "Scala",
+          "hi": "Scala",
+          "observed": 4004,
+          "expected": 3924.6467817896387
+        },
+        {
+          "lo": "Colore",
+          "hi": "Colore",
+          "observed": 1967,
+          "expected": 1965.401545233478
+        },
+        {
+          "lo": "Full",
+          "hi": "Full",
+          "observed": 1474,
+          "expected": 1440.5762304921968
+        },
+        {
+          "lo": "Poker",
+          "hi": "Poker",
+          "observed": 230,
+          "expected": 240.09603841536617
+        },
+        {
+          "lo": "Scala colore",
+          "hi": "Scala colore",
+          "observed": 12,
+          "expected": 15.390771693292702
+        }
+      ],
+      "chi2": 7.563536292272103,
+      "df": 8,
+      "p": 0.47722198924827464
+    },
+    {
+      "title": "Hold’em · migliore di sette",
+      "total": 133784560,
+      "cells": [
+        {
+          "label": "Carta alta",
+          "expected": 174119.19581751435,
+          "observed": 173663,
+          "weight": 23294460
+        },
+        {
+          "label": "Coppia",
+          "expected": 438225.4574070431,
+          "observed": 438831,
+          "weight": 58627800
+        },
+        {
+          "label": "Doppia coppia",
+          "expected": 234955.36405695844,
+          "observed": 234839,
+          "weight": 31433400
+        },
+        {
+          "label": "Tris",
+          "expected": 48298.69754775887,
+          "observed": 48284,
+          "weight": 6461620
+        },
+        {
+          "label": "Scala",
+          "expected": 46193.820871406984,
+          "observed": 45987,
+          "weight": 6180020
+        },
+        {
+          "label": "Colore",
+          "expected": 30254.941227896554,
+          "observed": 30051,
+          "weight": 4047644
+        },
+        {
+          "label": "Full",
+          "expected": 25961.022706955122,
+          "observed": 26378,
+          "weight": 3473184
+        },
+        {
+          "label": "Poker",
+          "expected": 1680.6722689075632,
+          "observed": 1682,
+          "weight": 224848
+        },
+        {
+          "label": "Scala colore",
+          "expected": 310.82809555900917,
+          "observed": 285,
+          "weight": 41584
+        }
+      ],
+      "bins": [
+        {
+          "lo": "Carta alta",
+          "hi": "Carta alta",
+          "observed": 173663,
+          "expected": 174119.19581751435
+        },
+        {
+          "lo": "Coppia",
+          "hi": "Coppia",
+          "observed": 438831,
+          "expected": 438225.4574070431
+        },
+        {
+          "lo": "Doppia coppia",
+          "hi": "Doppia coppia",
+          "observed": 234839,
+          "expected": 234955.36405695844
+        },
+        {
+          "lo": "Tris",
+          "hi": "Tris",
+          "observed": 48284,
+          "expected": 48298.69754775887
+        },
+        {
+          "lo": "Scala",
+          "hi": "Scala",
+          "observed": 45987,
+          "expected": 46193.820871406984
+        },
+        {
+          "lo": "Colore",
+          "hi": "Colore",
+          "observed": 30051,
+          "expected": 30254.941227896554
+        },
+        {
+          "lo": "Full",
+          "hi": "Full",
+          "observed": 26378,
+          "expected": 25961.022706955122
+        },
+        {
+          "lo": "Poker",
+          "hi": "Poker",
+          "observed": 1682,
+          "expected": 1680.6722689075632
+        },
+        {
+          "lo": "Scala colore",
+          "hi": "Scala colore",
+          "observed": 285,
+          "expected": 310.82809555900917
+        }
+      ],
+      "chi2": 13.239364117069812,
+      "df": 8,
+      "p": 0.10387493213629903
+    },
+    {
+      "title": "Hold’em · coppia in mano",
+      "total": 51,
+      "cells": [
+        {
+          "label": "No",
+          "expected": 941176.4705882353,
+          "observed": 941400,
+          "weight": 48
+        },
+        {
+          "label": "Sì",
+          "expected": 58823.529411764706,
+          "observed": 58600,
+          "weight": 3
+        }
+      ],
+      "bins": [
+        {
+          "lo": "No",
+          "hi": "No",
+          "observed": 941400,
+          "expected": 941176.4705882353
+        },
+        {
+          "lo": "Sì",
+          "hi": "Sì",
+          "observed": 58600,
+          "expected": 58823.529411764706
+        }
+      ],
+      "chi2": 0.9025,
+      "df": 1,
+      "p": 0.34211225261696365
+    },
+    {
+      "title": "Hold’em · bottone",
+      "total": 2,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 500000,
+          "observed": 498771,
+          "weight": 1
+        },
+        {
+          "label": "1",
+          "expected": 500000,
+          "observed": 501229,
+          "weight": 1
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 498771,
+          "expected": 500000
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 501229,
+          "expected": 500000
+        }
+      ],
+      "chi2": 6.041764,
+      "df": 1,
+      "p": 0.013971317410879343
+    },
+    {
+      "title": "Hold’em · vincitore senza pareggi",
+      "n": 959315,
+      "ties": 40685,
+      "chi2": 0.9348430911640077,
+      "df": 1,
+      "p": 0.33360760494767083,
+      "cells": [
+        {
+          "label": "Posto 1",
+          "expected": 479657.5,
+          "observed": 480131
+        },
+        {
+          "label": "Posto 2",
+          "expected": 479657.5,
+          "observed": 479184
+        }
+      ]
+    },
+    {
+      "title": "Poker italiano · 24 carte",
+      "total": 42504,
+      "cells": [
+        {
+          "label": "Carta alta",
+          "expected": 71993.22416713722,
+          "observed": 71844,
+          "weight": 3060
+        },
+        {
+          "label": "Coppia",
+          "expected": 542066.6290231508,
+          "observed": 542296,
+          "weight": 23040
+        },
+        {
+          "label": "Doppia coppia",
+          "expected": 203274.98588368154,
+          "observed": 203094,
+          "weight": 8640
+        },
+        {
+          "label": "Tris",
+          "expected": 90344.43817052511,
+          "observed": 90188,
+          "weight": 3840
+        },
+        {
+          "label": "Scala",
+          "expected": 71993.22416713722,
+          "observed": 72197,
+          "weight": 3060
+        },
+        {
+          "label": "Full",
+          "expected": 16939.58215697346,
+          "observed": 16950,
+          "weight": 720
+        },
+        {
+          "label": "Colore",
+          "expected": 282.326369282891,
+          "observed": 279,
+          "weight": 12
+        },
+        {
+          "label": "Poker",
+          "expected": 2823.26369282891,
+          "observed": 2838,
+          "weight": 120
+        },
+        {
+          "label": "Scala colore",
+          "expected": 282.326369282891,
+          "observed": 314,
+          "weight": 12
+        }
+      ],
+      "bins": [
+        {
+          "lo": "Carta alta",
+          "hi": "Carta alta",
+          "observed": 71844,
+          "expected": 71993.22416713722
+        },
+        {
+          "lo": "Coppia",
+          "hi": "Coppia",
+          "observed": 542296,
+          "expected": 542066.6290231508
+        },
+        {
+          "lo": "Doppia coppia",
+          "hi": "Doppia coppia",
+          "observed": 203094,
+          "expected": 203274.98588368154
+        },
+        {
+          "lo": "Tris",
+          "hi": "Tris",
+          "observed": 90188,
+          "expected": 90344.43817052511
+        },
+        {
+          "lo": "Scala",
+          "hi": "Scala",
+          "observed": 72197,
+          "expected": 71993.22416713722
+        },
+        {
+          "lo": "Full",
+          "hi": "Full",
+          "observed": 16950,
+          "expected": 16939.58215697346
+        },
+        {
+          "lo": "Colore",
+          "hi": "Colore",
+          "observed": 279,
+          "expected": 282.326369282891
+        },
+        {
+          "lo": "Poker",
+          "hi": "Poker",
+          "observed": 2838,
+          "expected": 2823.26369282891
+        },
+        {
+          "lo": "Scala colore",
+          "hi": "Scala colore",
+          "observed": 314,
+          "expected": 282.326369282891
+        }
+      ],
+      "chi2": 5.091088321568581,
+      "df": 8,
+      "p": 0.7477976124621135
+    },
+    {
+      "title": "Poker italiano · mazziere a 2",
+      "total": 2,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 500000,
+          "observed": 500158,
+          "weight": 1
+        },
+        {
+          "label": "1",
+          "expected": 500000,
+          "observed": 499842,
+          "weight": 1
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 500158,
+          "expected": 500000
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 499842,
+          "expected": 500000
+        }
+      ],
+      "chi2": 0.099856,
+      "df": 1,
+      "p": 0.7520025081334136
+    },
+    {
+      "title": "Poker italiano · 28 carte",
+      "total": 98280,
+      "cells": [
+        {
+          "label": "Carta alta",
+          "expected": 176434.67643467645,
+          "observed": 176092,
+          "weight": 17340
+        },
+        {
+          "label": "Coppia",
+          "expected": 547008.5470085471,
+          "observed": 547128,
+          "weight": 53760
+        },
+        {
+          "label": "Doppia coppia",
+          "expected": 153846.15384615384,
+          "observed": 153497,
+          "weight": 15120
+        },
+        {
+          "label": "Tris",
+          "expected": 68376.06837606839,
+          "observed": 68541,
+          "weight": 6720
+        },
+        {
+          "label": "Scala",
+          "expected": 41514.04151404151,
+          "observed": 41843,
+          "weight": 4080
+        },
+        {
+          "label": "Full",
+          "expected": 10256.410256410256,
+          "observed": 10434,
+          "weight": 1008
+        },
+        {
+          "label": "Colore",
+          "expected": 691.9006919006919,
+          "observed": 684,
+          "weight": 68
+        },
+        {
+          "label": "Poker",
+          "expected": 1709.4017094017095,
+          "observed": 1627,
+          "weight": 168
+        },
+        {
+          "label": "Scala colore",
+          "expected": 162.8001628001628,
+          "observed": 154,
+          "weight": 16
+        }
+      ],
+      "bins": [
+        {
+          "lo": "Carta alta",
+          "hi": "Carta alta",
+          "observed": 176092,
+          "expected": 176434.67643467645
+        },
+        {
+          "lo": "Coppia",
+          "hi": "Coppia",
+          "observed": 547128,
+          "expected": 547008.5470085471
+        },
+        {
+          "lo": "Doppia coppia",
+          "hi": "Doppia coppia",
+          "observed": 153497,
+          "expected": 153846.15384615384
+        },
+        {
+          "lo": "Tris",
+          "hi": "Tris",
+          "observed": 68541,
+          "expected": 68376.06837606839
+        },
+        {
+          "lo": "Scala",
+          "hi": "Scala",
+          "observed": 41843,
+          "expected": 41514.04151404151
+        },
+        {
+          "lo": "Full",
+          "hi": "Full",
+          "observed": 10434,
+          "expected": 10256.410256410256
+        },
+        {
+          "lo": "Colore",
+          "hi": "Colore",
+          "observed": 684,
+          "expected": 691.9006919006919
+        },
+        {
+          "lo": "Poker",
+          "hi": "Poker",
+          "observed": 1627,
+          "expected": 1709.4017094017095
+        },
+        {
+          "lo": "Scala colore",
+          "hi": "Scala colore",
+          "observed": 154,
+          "expected": 162.8001628001628
+        }
+      ],
+      "chi2": 12.101608725346006,
+      "df": 8,
+      "p": 0.14672760658455777
+    },
+    {
+      "title": "Poker italiano · mazziere a 3",
+      "total": 3,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 333333.3333333333,
+          "observed": 333068,
+          "weight": 1
+        },
+        {
+          "label": "1",
+          "expected": 333333.3333333333,
+          "observed": 332316,
+          "weight": 1
+        },
+        {
+          "label": "2",
+          "expected": 333333.3333333333,
+          "observed": 334616,
+          "weight": 1
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 333068,
+          "expected": 333333.3333333333
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 332316,
+          "expected": 333333.3333333333
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 334616,
+          "expected": 333333.3333333333
+        }
+      ],
+      "chi2": 8.251808,
+      "df": 2,
+      "p": 0.016148889391601653
+    },
+    {
+      "title": "Poker italiano · 32 carte",
+      "total": 201376,
+      "cells": [
+        {
+          "label": "Carta alta",
+          "expected": 258322.73955188307,
+          "observed": 258380,
+          "weight": 52020
+        },
+        {
+          "label": "Coppia",
+          "expected": 533926.5850945495,
+          "observed": 533707,
+          "weight": 107520
+        },
+        {
+          "label": "Doppia coppia",
+          "expected": 120133.48164627363,
+          "observed": 120452,
+          "weight": 24192
+        },
+        {
+          "label": "Tris",
+          "expected": 53392.65850945495,
+          "observed": 53215,
+          "weight": 10752
+        },
+        {
+          "label": "Scala",
+          "expected": 25325.758779596377,
+          "observed": 25406,
+          "weight": 5100
+        },
+        {
+          "label": "Full",
+          "expected": 6674.082313681869,
+          "observed": 6642,
+          "weight": 1344
+        },
+        {
+          "label": "Colore",
+          "expected": 1013.030351183855,
+          "observed": 1024,
+          "weight": 204
+        },
+        {
+          "label": "Poker",
+          "expected": 1112.3470522803113,
+          "observed": 1080,
+          "weight": 224
+        },
+        {
+          "label": "Scala colore",
+          "expected": 99.31670109645638,
+          "observed": 94,
+          "weight": 20
+        }
+      ],
+      "bins": [
+        {
+          "lo": "Carta alta",
+          "hi": "Carta alta",
+          "observed": 258380,
+          "expected": 258322.73955188307
+        },
+        {
+          "lo": "Coppia",
+          "hi": "Coppia",
+          "observed": 533707,
+          "expected": 533926.5850945495
+        },
+        {
+          "lo": "Doppia coppia",
+          "hi": "Doppia coppia",
+          "observed": 120452,
+          "expected": 120133.48164627363
+        },
+        {
+          "lo": "Tris",
+          "hi": "Tris",
+          "observed": 53215,
+          "expected": 53392.65850945495
+        },
+        {
+          "lo": "Scala",
+          "hi": "Scala",
+          "observed": 25406,
+          "expected": 25325.758779596377
+        },
+        {
+          "lo": "Full",
+          "hi": "Full",
+          "observed": 6642,
+          "expected": 6674.082313681869
+        },
+        {
+          "lo": "Colore",
+          "hi": "Colore",
+          "observed": 1024,
+          "expected": 1013.030351183855
+        },
+        {
+          "lo": "Poker",
+          "hi": "Poker",
+          "observed": 1080,
+          "expected": 1112.3470522803113
+        },
+        {
+          "lo": "Scala colore",
+          "hi": "Scala colore",
+          "observed": 94,
+          "expected": 99.31670109645638
+        }
+      ],
+      "chi2": 3.2911589988448138,
+      "df": 8,
+      "p": 0.9147800148988778
+    },
+    {
+      "title": "Poker italiano · mazziere a 4",
+      "total": 4,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 250000,
+          "observed": 250685,
+          "weight": 1
+        },
+        {
+          "label": "1",
+          "expected": 250000,
+          "observed": 249903,
+          "weight": 1
+        },
+        {
+          "label": "2",
+          "expected": 250000,
+          "observed": 249352,
+          "weight": 1
+        },
+        {
+          "label": "3",
+          "expected": 250000,
+          "observed": 250060,
+          "weight": 1
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 250685,
+          "expected": 250000
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 249903,
+          "expected": 250000
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 249352,
+          "expected": 250000
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 250060,
+          "expected": 250000
+        }
+      ],
+      "chi2": 3.6085520000000004,
+      "df": 3,
+      "p": 0.30695378525802375
+    },
+    {
+      "title": "Poker italiano · 36 carte",
+      "total": 376992,
+      "cells": [
+        {
+          "label": "Carta alta",
+          "expected": 324675.32467532466,
+          "observed": 324478,
+          "weight": 122400
+        },
+        {
+          "label": "Coppia",
+          "expected": 513368.9839572193,
+          "observed": 513140,
+          "weight": 193536
+        },
+        {
+          "label": "Doppia coppia",
+          "expected": 96256.68449197861,
+          "observed": 96391,
+          "weight": 36288
+        },
+        {
+          "label": "Tris",
+          "expected": 42780.7486631016,
+          "observed": 42887,
+          "weight": 16128
+        },
+        {
+          "label": "Scala",
+          "expected": 16233.766233766231,
+          "observed": 16336,
+          "weight": 6120
+        },
+        {
+          "label": "Full",
+          "expected": 4583.651642475173,
+          "observed": 4603,
+          "weight": 1728
+        },
+        {
+          "label": "Colore",
+          "expected": 1273.2365673542145,
+          "observed": 1302,
+          "weight": 480
+        },
+        {
+          "label": "Poker",
+          "expected": 763.9419404125287,
+          "observed": 799,
+          "weight": 288
+        },
+        {
+          "label": "Scala colore",
+          "expected": 63.66182836771071,
+          "observed": 64,
+          "weight": 24
+        }
+      ],
+      "bins": [
+        {
+          "lo": "Carta alta",
+          "hi": "Carta alta",
+          "observed": 324478,
+          "expected": 324675.32467532466
+        },
+        {
+          "lo": "Coppia",
+          "hi": "Coppia",
+          "observed": 513140,
+          "expected": 513368.9839572193
+        },
+        {
+          "lo": "Doppia coppia",
+          "hi": "Doppia coppia",
+          "observed": 96391,
+          "expected": 96256.68449197861
+        },
+        {
+          "lo": "Tris",
+          "hi": "Tris",
+          "observed": 42887,
+          "expected": 42780.7486631016
+        },
+        {
+          "lo": "Scala",
+          "hi": "Scala",
+          "observed": 16336,
+          "expected": 16233.766233766231
+        },
+        {
+          "lo": "Full",
+          "hi": "Full",
+          "observed": 4603,
+          "expected": 4583.651642475173
+        },
+        {
+          "lo": "Colore",
+          "hi": "Colore",
+          "observed": 1302,
+          "expected": 1273.2365673542145
+        },
+        {
+          "lo": "Poker",
+          "hi": "Poker",
+          "observed": 799,
+          "expected": 763.9419404125287
+        },
+        {
+          "lo": "Scala colore",
+          "hi": "Scala colore",
+          "observed": 64,
+          "expected": 63.66182836771071
+        }
+      ],
+      "chi2": 3.659308017222285,
+      "df": 8,
+      "p": 0.8864803234710038
+    },
+    {
+      "title": "Poker italiano · mazziere a 5",
+      "total": 5,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 200000,
+          "observed": 200439,
+          "weight": 1
+        },
+        {
+          "label": "1",
+          "expected": 200000,
+          "observed": 199799,
+          "weight": 1
+        },
+        {
+          "label": "2",
+          "expected": 200000,
+          "observed": 200395,
+          "weight": 1
+        },
+        {
+          "label": "3",
+          "expected": 200000,
+          "observed": 199820,
+          "weight": 1
+        },
+        {
+          "label": "4",
+          "expected": 200000,
+          "observed": 199547,
+          "weight": 1
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 200439,
+          "expected": 200000
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 199799,
+          "expected": 200000
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 200395,
+          "expected": 200000
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 199820,
+          "expected": 200000
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 199547,
+          "expected": 200000
+        }
+      ],
+      "chi2": 3.13378,
+      "df": 4,
+      "p": 0.5356925139064184
+    },
+    {
+      "title": "Poker italiano · 40 carte",
+      "total": 658008,
+      "cells": [
+        {
+          "label": "Carta alta",
+          "expected": 379782.6166247219,
+          "observed": 378662,
+          "weight": 249900
+        },
+        {
+          "label": "Coppia",
+          "expected": 490206.8059962797,
+          "observed": 491579,
+          "weight": 322560
+        },
+        {
+          "label": "Doppia coppia",
+          "expected": 78783.23667797352,
+          "observed": 78522,
+          "weight": 51840
+        },
+        {
+          "label": "Tris",
+          "expected": 35014.771856877116,
+          "observed": 34879,
+          "weight": 23040
+        },
+        {
+          "label": "Scala",
+          "expected": 10850.931903563482,
+          "observed": 10998,
+          "weight": 7140
+        },
+        {
+          "label": "Full",
+          "expected": 3282.63486158223,
+          "observed": 3276,
+          "weight": 2160
+        },
+        {
+          "label": "Colore",
+          "expected": 1489.3435946067525,
+          "observed": 1494,
+          "weight": 980
+        },
+        {
+          "label": "Poker",
+          "expected": 547.1058102637049,
+          "observed": 545,
+          "weight": 360
+        },
+        {
+          "label": "Scala colore",
+          "expected": 42.5526741316215,
+          "observed": 45,
+          "weight": 28
+        }
+      ],
+      "bins": [
+        {
+          "lo": "Carta alta",
+          "hi": "Carta alta",
+          "observed": 378662,
+          "expected": 379782.6166247219
+        },
+        {
+          "lo": "Coppia",
+          "hi": "Coppia",
+          "observed": 491579,
+          "expected": 490206.8059962797
+        },
+        {
+          "lo": "Doppia coppia",
+          "hi": "Doppia coppia",
+          "observed": 78522,
+          "expected": 78783.23667797352
+        },
+        {
+          "lo": "Tris",
+          "hi": "Tris",
+          "observed": 34879,
+          "expected": 35014.771856877116
+        },
+        {
+          "lo": "Scala",
+          "hi": "Scala",
+          "observed": 10998,
+          "expected": 10850.931903563482
+        },
+        {
+          "lo": "Full",
+          "hi": "Full",
+          "observed": 3276,
+          "expected": 3282.63486158223
+        },
+        {
+          "lo": "Colore",
+          "hi": "Colore",
+          "observed": 1494,
+          "expected": 1489.3435946067525
+        },
+        {
+          "lo": "Poker",
+          "hi": "Poker",
+          "observed": 545,
+          "expected": 547.1058102637049
+        },
+        {
+          "lo": "Scala colore",
+          "hi": "Scala colore",
+          "observed": 45,
+          "expected": 42.5526741316215
+        }
+      ],
+      "chi2": 10.710455200503816,
+      "df": 8,
+      "p": 0.2186509997970804
+    },
+    {
+      "title": "Poker italiano · mazziere a 6",
+      "total": 6,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 166666.66666666666,
+          "observed": 166533,
+          "weight": 1
+        },
+        {
+          "label": "1",
+          "expected": 166666.66666666666,
+          "observed": 166677,
+          "weight": 1
+        },
+        {
+          "label": "2",
+          "expected": 166666.66666666666,
+          "observed": 166828,
+          "weight": 1
+        },
+        {
+          "label": "3",
+          "expected": 166666.66666666666,
+          "observed": 166702,
+          "weight": 1
+        },
+        {
+          "label": "4",
+          "expected": 166666.66666666666,
+          "observed": 166201,
+          "weight": 1
+        },
+        {
+          "label": "5",
+          "expected": 166666.66666666666,
+          "observed": 167059,
+          "weight": 1
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 166533,
+          "expected": 166666.66666666666
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 166677,
+          "expected": 166666.66666666666
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 166828,
+          "expected": 166666.66666666666
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 166702,
+          "expected": 166666.66666666666
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 166201,
+          "expected": 166666.66666666666
+        },
+        {
+          "lo": "5",
+          "hi": "5",
+          "observed": 167059,
+          "expected": 166666.66666666666
+        }
+      ],
+      "chi2": 2.496128,
+      "df": 5,
+      "p": 0.7770780888142185
+    }
+  ]
+}

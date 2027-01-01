@@ -68,7 +68,8 @@ test('the draw bag finishes before repeats and a saved match restores safely',()
     const seen=new Set();
     for(let i=0;i<20;i++){
       const before=g.last;seen.add(before);mark(g,'pass',3000,g.serial);
-      assert.notEqual(before,g.last);
+      // A new, independent bag may start with the previous bag's final card.
+      if(i<19)assert.notEqual(before,g.last);
       assert.ok(validMatch(JSON.parse(JSON.stringify(g)),20));
     }
     assert.equal(seen.size,20);

@@ -1,10 +1,10 @@
-# Lunaria Arcade 1.22.0 · Multiplayer
+# Lunaria Arcade 1.23.0 · Multiplayer
 
-L’APK **Lunaria-Arcade-1.22.0-prova.apk** aggiorna la **1.21.1 di prova** con lo stesso identificativo `it.lunaria.arcade.debug` e la stessa firma. Aprilo e scegli **Aggiorna** senza disinstallare l’app. Se hai anche la prova Nearby 1.19.0, quella rimane separata e i suoi dati non vengono trasferiti. Se Android propone una nuova installazione, verifica quale edizione stai usando prima di procedere.
+L’APK **Lunaria-Arcade-1.23.0-prova.apk** aggiorna la **1.22.0 di prova** con lo stesso identificativo `it.lunaria.arcade.debug` e la stessa firma. Aprilo e scegli **Aggiorna** senza disinstallare l’app. Se hai anche la prova Nearby 1.19.0, quella rimane separata e i suoi dati non vengono trasferiti. Se Android propone una nuova installazione, verifica quale edizione stai usando prima di procedere.
 
 ## Nearby su due telefoni Android
 
-1. Aggiorna entrambi alla **1.22.0**. Attiva Bluetooth e Wi-Fi e consenti a Lunaria l’accesso ai **Dispositivi nelle vicinanze**. Non occorre abbinare i telefoni nelle impostazioni, usare i dati mobili, configurare un hotspot o collegarsi allo stesso router.
+1. Aggiorna entrambi alla **1.23.0**. Attiva Bluetooth e Wi-Fi e consenti a Lunaria l’accesso ai **Dispositivi nelle vicinanze**. Non occorre abbinare i telefoni nelle impostazioni, usare i dati mobili, configurare un hotspot o collegarsi allo stesso router.
 2. Sulla home apri **Sala amici → Nearby** su entrambi i telefoni. Una persona sceglie **Crea sala**, l’altra **Cerca partite vicine**. Seleziona la sigla di sei caratteri che vedi sul primo telefono.
 3. Controlla che il nuovo codice numerico sia identico sui due schermi. Solo in quel caso conferma su entrambi. Quando la sala indica **2 / 8**, chi ospita può scegliere il gioco.
 
@@ -56,7 +56,7 @@ UNO richiede almeno due posti e quattro per la modalità a coppie. Per Cards Aga
 
 ## Architettura e compatibilità
 
-La versione 1.22.0 contiene un progetto Android Java e una versione web. Il gioco si esegue nella WebView locale servita da GameAssets. Il browser dell’invitato Wi-Fi resta isolato in GuestActivity, privo dei collegamenti nativi. La logica di gioco, l’ordine dei turni, le proiezioni private delle carte e la gestione dei bot restano nel codice JavaScript dell’host. Non occorre una seconda implementazione delle regole in Java.
+La versione 1.23.0 contiene un progetto Android Java e una versione web. Il gioco si esegue nella WebView locale servita da GameAssets. Il browser dell’invitato Wi-Fi resta isolato in GuestActivity, privo dei collegamenti nativi. La logica di gioco, l’ordine dei turni, le proiezioni private delle carte e la gestione dei bot restano nel codice JavaScript dell’host. Non occorre una seconda implementazione delle regole in Java.
 
 | Parte | Responsabilità |
 | --- | --- |
@@ -100,7 +100,7 @@ Fino ad Android 12L può servire la posizione attiva per la ricerca. Il gioco no
 
 ## Build e verifiche ripetibili
 
-La build debug usa il codice versione 35. Per un aggiornamento in sede serve anche la chiave di firma originale, che rimane fuori dallo ZIP. La versione 1.19.0 separata usava `it.lunaria.arcade.nearby.preview`.
+La build debug usa il codice versione 36. Per un aggiornamento in sede serve anche la chiave di firma originale, che rimane fuori dallo ZIP. La versione 1.19.0 separata usava `it.lunaria.arcade.nearby.preview`.
 
 Dalla radice del progetto, con Android SDK 36, JDK 17, Node 22 o successivo e Python 3, eseguire i comandi seguenti. Il primo scaricamento di dipendenze e strumenti richiede Internet. Genera i file HTML per gli ospiti e per il gioco offline prima della prima compilazione e dopo ogni modifica alle risorse web.
 

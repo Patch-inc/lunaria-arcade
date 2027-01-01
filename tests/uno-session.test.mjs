@@ -102,7 +102,7 @@ for(const channel of ['wifi','nearby'])for(const count of [2,4,8]){
     const room=relay(channel),deal=firstDeal(count);
     let now=0;
     const tables=Array.from({length:count},(_,i)=>
-      unoSession('uno',i?'table123':null,()=>{},room.send,()=>now));
+      unoSession('uno',i?'table123':null,()=>{},room.send,()=>now,deal.random));
     t.after(()=>tables.forEach(table=>table.dispose()));
     const [host,...guests]=tables,first=guests[0];
     const sync=async()=>{
@@ -113,7 +113,7 @@ for(const channel of ['wifi','nearby'])for(const count of [2,4,8]){
     assert.ok(await host.start('host',{name:'Host',transport:channel,options:{teams:count===4}}));
     for(const [i,guest] of guests.entries())assert.ok(await guest.start('guest',{name:'Guest '+i,transport:channel}));
     assert.ok(await host.refresh());
-    t.mock.method(Math,'random',deal.random);
+    t.mock.method(Math,'random',()=>{throw Error('weak source used during deal')});
     assert.ok(await host.command('begin'));
     t.mock.restoreAll();
     assert.equal(room.locked,true);

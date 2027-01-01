@@ -1,6 +1,6 @@
 // Tournament Italian draw poker. A round uses a single physical short deck.
 // Suit numbers match card-faces.mjs: clubs, diamonds, hearts, spades.
-import {randomIndex,shuffledDeck} from './deck.mjs';
+import {randomIndex,shuffleInPlace} from './deck.mjs';
 
 const rank=c=>c%13===0?14:c%13+1;
 const suit=c=>[2,3,4,1][Math.floor(c/13)];
@@ -14,7 +14,12 @@ const inMoney=s=>alive(s).filter(i=>s.stacks[i]>0);
 const cycle=(s,after)=>indices(s).map(i=>(i+after+1)%s.players.length);
 const totalPot=s=>sum(s.paid)+s.carry;
 const minRank=players=>11-players;
-const shuffle=cards=>shuffledDeck(1,cards.length).map(i=>cards[i]);
+export function italianDeck(players){
+  if(!Number.isInteger(players)||players<2||players>6)throw Error('minSeats');
+  const low=minRank(players),cards=[];
+  for(let id=0;id<52;id++)if(rank(id)>=low)cards.push(id);
+  return shuffleInPlace(cards);
+}
 const fail=()=>{throw Error('invalid')};
 
 function groups(cards){
@@ -77,7 +82,7 @@ export function italianPokerStart(ids,previous=null){
   const playing=stacks.filter(n=>n>0).length;
   if(playing<2)throw Error('minSeats');
   const low=minRank(playing),ante=Math.min(500,10*2**Math.floor((number-1)/8));
-  const deck=shuffledDeck().filter(c=>rank(c)>=low);
+  const deck=italianDeck(playing);
   const s={players:[...ids],number,low,ante,stacks,deck,discard:[],
     minimum:previous?.result.unopened?Math.min(13,previous.minimum+1):11,
     carry:previous?.result.unopened?totalPot(previous):0,
@@ -109,28 +114,28 @@ function exchange(s){
   // Resolve together after the final declaration. A fourth card is dealt
   // only after every other draw. Recycled cards cannot return to their owner.
   const order=cycle(s,s.dealer).filter(i=>active(s,i));
-  const muck=[];
-  const take=i=>{
-    if(!s.deck.length){
-      const pool=muck.filter(d=>d.owner!==i);
-      if(!pool.length)throw Error('deck');
-      const card=pool[randomIndex(pool.length)];
-      muck.splice(muck.indexOf(card),1);
-      return card.card;
-    }
-    return s.deck.pop();
-  };
+  const muck=[],slots=[];
   for(const i of order){
     const drop=s.exchanges[i];
     for(const card of drop)muck.push({card,owner:i});
-    s.hands[i]=s.hands[i].filter(c=>!drop.includes(c));
-    for(let n=0;n<Math.min(3,drop.length);n++)s.hands[i].push(take(i));
+    for(let n=0;n<Math.min(3,drop.length);n++)slots.push(i);
   }
-  for(const i of order){
-    if(s.hands[i].length<5)s.hands[i].push(take(i));
-    s.hands[i].sort(sort);
+  for(const i of order)if(s.exchanges[i].length===4)slots.push(i);
+  // All discards are already committed. Keep the deal order and exhaust
+  // the fresh deck first. Condition the entire recycled assignment on
+  // nobody getting their own card back. A greedy draw would bias later seats.
+  const recycle=slots.slice(s.deck.length);
+  if(recycle.length){
+    // A legal round always starts the exchange with >=10 undealt cards
+    // and <=4 discards per seat. Closed or damaged saves must fail safely.
+    if(recycle.some(i=>muck.filter(c=>c.owner!==i).length<recycle.filter(j=>j===i).length))fail();
+    do{shuffleInPlace(muck)}while(recycle.some((i,k)=>muck[k].owner===i));
   }
-  s.discard=muck.map(d=>d.card);
+  for(const i of order)s.hands[i]=s.hands[i].filter(c=>!s.exchanges[i].includes(c));
+  let used=0;
+  for(const i of slots)s.hands[i].push(s.deck.length?s.deck.pop():muck[used++].card);
+  for(const i of order)s.hands[i].sort(sort);
+  s.discard=muck.slice(used).map(d=>d.card);
   s.exchanges.fill(null);
   s.phase='last';
   const after=s.aggressor==null?s.dealer:s.aggressor-1;
@@ -258,7 +263,7 @@ function equity(v,mine,others,level){
   let wins=0;
   for(let trial=0;trial<samples;trial++){
     const pool=unseen.slice();
-    const draw=()=>{const i=Math.floor(Math.random()*pool.length),c=pool[i];pool[i]=pool.at(-1);pool.pop();return c};
+    const draw=()=>{const i=randomIndex(pool.length),c=pool[i];pool[i]=pool.at(-1);pool.pop();return c};
     const hero=drop.length?italianRank(mine.cards.map(c=>drop.includes(c)?draw():c),v.low):own;
     let ahead=true;
     for(const other of others){
@@ -288,7 +293,7 @@ export function italianPokerBot(v,level=2){
   const headsUp=others.length===1;
   const value=chance>(a.call ? .73 : post ? .62 : .87/(others.length+1));
   const steal=level===2&&headsUp&&post&&!standPat&&!v.price&&mine.score<2&&mine.changed<=1&&
-    others[0].changed>=2&&v.pot>v.ante*4&&Math.random()<.1;
+    others[0].changed>=2&&v.pot>v.ante*4&&randomIndex(10)===0;
   if(a.raise&&(premium||value&&(level>0||chance>.75)||steal))return {type:'raise'};
   if(a.call){
     const potOdds=a.call/(v.pot+a.call);

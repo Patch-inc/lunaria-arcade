@@ -7,7 +7,7 @@ test('a guest retries a lost reply with the same id and waits for the host to co
   const old=Object.fromEntries(['localStorage','sessionStorage','LunariaCards'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
   const props={localStorage:memory(),sessionStorage:memory()};
   const events=[];
-  const observed={me:'p1',host:'p0',phase:'playing',rev:5,ack:0,board:{turn:'p1'},seats:[]};
+  const observed={game:'battleship',me:'p1',host:'p0',phase:'playing',rev:5,ack:0,board:{turn:'p1'},seats:[]};
   let lose=true;
   props.LunariaCards={request(text){
     const body=JSON.parse(text);

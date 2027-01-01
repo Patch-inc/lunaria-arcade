@@ -1,0 +1,1679 @@
+{
+  "N": 1000000,
+  "group": "table",
+  "version": "v24.24.0",
+  "sha256": {
+    "deck": "5480f7a8967b5da3cea77ff88dabd70ab2b156deadf7b4b4b2a989e82adfacc3",
+    "patience-core": "b2038cce8b69195e6debd0faf506f21337bec0a8fc227ee5597adff656dfaff6",
+    "rummy": "2054bc4671f6b6146612ea55911277fa1d4802c8dccfd0c378545fa283fae47d",
+    "canasta": "544e32cec527deed147abeca3039012701cd41c6c76a22d0ea1042c8ef9b3990",
+    "burraco": "87795551471a2565cb10835b2dd4aa1ce68444a9cef89bc3e8b916bc234716e9"
+  },
+  "tests": [
+    {
+      "title": "ramino · jolly",
+      "total": 38722819230810,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 674046.6440695677,
+          "observed": 674682,
+          "weight": 26100986351440
+        },
+        {
+          "label": "1",
+          "expected": 283809.11329244956,
+          "observed": 283175,
+          "weight": 10989888990080
+        },
+        {
+          "label": "2",
+          "expected": 39910.65655675072,
+          "observed": 39939,
+          "weight": 1545453139230
+        },
+        {
+          "label": "3",
+          "expected": 2194.400360508631,
+          "observed": 2164,
+          "weight": 84973368480
+        },
+        {
+          "label": "4",
+          "expected": 39.185720723368405,
+          "observed": 40,
+          "weight": 1517381580
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 674682,
+          "expected": 674046.6440695677
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 283175,
+          "expected": 283809.11329244956
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 39939,
+          "expected": 39910.65655675072
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 2164,
+          "expected": 2194.400360508631
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 40,
+          "expected": 39.185720723368405
+        }
+      ],
+      "chi2": 2.4738863726347065,
+      "df": 4,
+      "p": 0.6493178677289804
+    },
+    {
+      "title": "scala40 · jolly",
+      "total": 20592957740312160,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 594045.2632394088,
+          "observed": 594208,
+          "weight": 12233149001721760
+        },
+        {
+          "label": "1",
+          "expected": 335764.71400488325,
+          "observed": 335959,
+          "weight": 6914388566190560
+        },
+        {
+          "label": "2",
+          "expected": 64986.71883965483,
+          "observed": 64704,
+          "weight": 1338268754746560
+        },
+        {
+          "label": "3",
+          "expected": 5069.885866923427,
+          "observed": 4998,
+          "weight": 104403945405760
+        },
+        {
+          "label": "4",
+          "expected": 133.41804912956385,
+          "observed": 131,
+          "weight": 2747472247520
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 594208,
+          "expected": 594045.2632394088
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 335959,
+          "expected": 335764.71400488325
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 64704,
+          "expected": 64986.71883965483
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 4998,
+          "expected": 5069.885866923427
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 131,
+          "expected": 133.41804912956385
+        }
+      ],
+      "chi2": 2.4500385004264054,
+      "df": 4,
+      "p": 0.6536039559816149
+    },
+    {
+      "title": "machiavelli · assi",
+      "total": 12233149001721760,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 329949.4297342856,
+          "observed": 330160,
+          "weight": 4036320536972640
+        },
+        {
+          "label": "1",
+          "expected": 408508.8177662584,
+          "observed": 408775,
+          "weight": 4997349236251840
+        },
+        {
+          "label": "2",
+          "expected": 201851.41583744533,
+          "observed": 201934,
+          "weight": 2469278446147968
+        },
+        {
+          "label": "3",
+          "expected": 51636.40870260229,
+          "observed": 51265,
+          "weight": 631675881572736
+        },
+        {
+          "label": "4",
+          "expected": 7419.024238879639,
+          "observed": 7260,
+          "weight": 90758028961600
+        },
+        {
+          "label": "5",
+          "expected": 607.0110740901523,
+          "observed": 577,
+          "weight": 7425656915040
+        },
+        {
+          "label": "6",
+          "expected": 27.281396588321453,
+          "observed": 27,
+          "weight": 333737389440
+        },
+        {
+          "label": "7",
+          "expected": 0.6062532575182544,
+          "observed": 2,
+          "weight": 7416386432
+        },
+        {
+          "label": "8",
+          "expected": 0.004996592781743856,
+          "observed": 0,
+          "weight": 61124064
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 330160,
+          "expected": 329949.4297342856
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 408775,
+          "expected": 408508.8177662584
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 201934,
+          "expected": 201851.41583744533
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 51265,
+          "expected": 51636.40870260229
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 7260,
+          "expected": 7419.024238879639
+        },
+        {
+          "lo": "5",
+          "hi": "5",
+          "observed": 577,
+          "expected": 607.0110740901523
+        },
+        {
+          "lo": "6",
+          "hi": "8",
+          "observed": 29,
+          "expected": 27.89264643862145
+        }
+      ],
+      "chi2": 7.949433364439738,
+      "df": 6,
+      "p": 0.24183141192609803
+    },
+    {
+      "title": "Burraco classic · matte",
+      "total": 344985116783580,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 255629.91457738576,
+          "observed": 255609,
+          "weight": 88188515933856
+        },
+        {
+          "label": "1",
+          "expected": 392362.19446761534,
+          "observed": 392452,
+          "weight": 135359117479872
+        },
+        {
+          "label": "2",
+          "expected": 248045.06546803267,
+          "observed": 248080,
+          "weight": 85571855878080
+        },
+        {
+          "label": "3",
+          "expected": 84560.81777319296,
+          "observed": 84187,
+          "weight": 29172223594800
+        },
+        {
+          "label": "4",
+          "expected": 17102.187864241274,
+          "observed": 17321,
+          "weight": 5900000277600
+        },
+        {
+          "label": "5",
+          "expected": 2128.2722675500254,
+          "observed": 2172,
+          "weight": 734222256768
+        },
+        {
+          "label": "6",
+          "expected": 163.71325135000194,
+          "observed": 166,
+          "weight": 56478635136
+        },
+        {
+          "label": "7",
+          "expected": 7.626393696428661,
+          "observed": 13,
+          "weight": 2630992320
+        },
+        {
+          "label": "8",
+          "expected": 0.2050105832373296,
+          "observed": 0,
+          "weight": 70725600
+        },
+        {
+          "label": "9",
+          "expected": 0.002907951535281271,
+          "observed": 0,
+          "weight": 1003200
+        },
+        {
+          "label": "10",
+          "expected": 0.00001836600969651329,
+          "observed": 0,
+          "weight": 6336
+        },
+        {
+          "label": "11",
+          "expected": 3.4784109273699414e-8,
+          "observed": 0,
+          "weight": 12
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 255609,
+          "expected": 255629.91457738576
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 392452,
+          "expected": 392362.19446761534
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 248080,
+          "expected": 248045.06546803267
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 84187,
+          "expected": 84560.81777319296
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 17321,
+          "expected": 17102.187864241274
+        },
+        {
+          "lo": "5",
+          "hi": "5",
+          "observed": 2172,
+          "expected": 2128.2722675500254
+        },
+        {
+          "lo": "6",
+          "hi": "11",
+          "observed": 179,
+          "expected": 171.547581981997
+        }
+      ],
+      "chi2": 5.7014754900692175,
+      "df": 6,
+      "p": 0.4574475913437026
+    },
+    {
+      "title": "Burraco classic · matte del pozzetto",
+      "total": 344985116783580,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 255629.91457738576,
+          "observed": 255435,
+          "weight": 88188515933856
+        },
+        {
+          "label": "1",
+          "expected": 392362.19446761534,
+          "observed": 392129,
+          "weight": 135359117479872
+        },
+        {
+          "label": "2",
+          "expected": 248045.06546803267,
+          "observed": 248224,
+          "weight": 85571855878080
+        },
+        {
+          "label": "3",
+          "expected": 84560.81777319296,
+          "observed": 84521,
+          "weight": 29172223594800
+        },
+        {
+          "label": "4",
+          "expected": 17102.187864241274,
+          "observed": 17346,
+          "weight": 5900000277600
+        },
+        {
+          "label": "5",
+          "expected": 2128.2722675500254,
+          "observed": 2176,
+          "weight": 734222256768
+        },
+        {
+          "label": "6",
+          "expected": 163.71325135000194,
+          "observed": 164,
+          "weight": 56478635136
+        },
+        {
+          "label": "7",
+          "expected": 7.626393696428661,
+          "observed": 5,
+          "weight": 2630992320
+        },
+        {
+          "label": "8",
+          "expected": 0.2050105832373296,
+          "observed": 0,
+          "weight": 70725600
+        },
+        {
+          "label": "9",
+          "expected": 0.002907951535281271,
+          "observed": 0,
+          "weight": 1003200
+        },
+        {
+          "label": "10",
+          "expected": 0.00001836600969651329,
+          "observed": 0,
+          "weight": 6336
+        },
+        {
+          "label": "11",
+          "expected": 3.4784109273699414e-8,
+          "observed": 0,
+          "weight": 12
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 255435,
+          "expected": 255629.91457738576
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 392129,
+          "expected": 392362.19446761534
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 248224,
+          "expected": 248045.06546803267
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 84521,
+          "expected": 84560.81777319296
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 17346,
+          "expected": 17102.187864241274
+        },
+        {
+          "lo": "5",
+          "hi": "5",
+          "observed": 2176,
+          "expected": 2128.2722675500254
+        },
+        {
+          "lo": "6",
+          "hi": "11",
+          "observed": 169,
+          "expected": 171.547581981997
+        }
+      ],
+      "chi2": 5.019032886592567,
+      "df": 6,
+      "p": 0.5413743328771374
+    },
+    {
+      "title": "Burraco international · matte",
+      "total": 344985116783580,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 255629.91457738576,
+          "observed": 255839,
+          "weight": 88188515933856
+        },
+        {
+          "label": "1",
+          "expected": 392362.19446761534,
+          "observed": 391297,
+          "weight": 135359117479872
+        },
+        {
+          "label": "2",
+          "expected": 248045.06546803267,
+          "observed": 249035,
+          "weight": 85571855878080
+        },
+        {
+          "label": "3",
+          "expected": 84560.81777319296,
+          "observed": 84465,
+          "weight": 29172223594800
+        },
+        {
+          "label": "4",
+          "expected": 17102.187864241274,
+          "observed": 17049,
+          "weight": 5900000277600
+        },
+        {
+          "label": "5",
+          "expected": 2128.2722675500254,
+          "observed": 2152,
+          "weight": 734222256768
+        },
+        {
+          "label": "6",
+          "expected": 163.71325135000194,
+          "observed": 158,
+          "weight": 56478635136
+        },
+        {
+          "label": "7",
+          "expected": 7.626393696428661,
+          "observed": 5,
+          "weight": 2630992320
+        },
+        {
+          "label": "8",
+          "expected": 0.2050105832373296,
+          "observed": 0,
+          "weight": 70725600
+        },
+        {
+          "label": "9",
+          "expected": 0.002907951535281271,
+          "observed": 0,
+          "weight": 1003200
+        },
+        {
+          "label": "10",
+          "expected": 0.00001836600969651329,
+          "observed": 0,
+          "weight": 6336
+        },
+        {
+          "label": "11",
+          "expected": 3.4784109273699414e-8,
+          "observed": 0,
+          "weight": 12
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 255839,
+          "expected": 255629.91457738576
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 391297,
+          "expected": 392362.19446761534
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 249035,
+          "expected": 248045.06546803267
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 84465,
+          "expected": 84560.81777319296
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 17049,
+          "expected": 17102.187864241274
+        },
+        {
+          "lo": "5",
+          "hi": "5",
+          "observed": 2152,
+          "expected": 2128.2722675500254
+        },
+        {
+          "lo": "6",
+          "hi": "11",
+          "observed": 163,
+          "expected": 171.547581981997
+        }
+      ],
+      "chi2": 7.978025591300512,
+      "df": 6,
+      "p": 0.23971763300811066
+    },
+    {
+      "title": "Burraco international · matte del pozzetto",
+      "total": 344985116783580,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 255629.91457738576,
+          "observed": 255563,
+          "weight": 88188515933856
+        },
+        {
+          "label": "1",
+          "expected": 392362.19446761534,
+          "observed": 391914,
+          "weight": 135359117479872
+        },
+        {
+          "label": "2",
+          "expected": 248045.06546803267,
+          "observed": 248964,
+          "weight": 85571855878080
+        },
+        {
+          "label": "3",
+          "expected": 84560.81777319296,
+          "observed": 84268,
+          "weight": 29172223594800
+        },
+        {
+          "label": "4",
+          "expected": 17102.187864241274,
+          "observed": 16986,
+          "weight": 5900000277600
+        },
+        {
+          "label": "5",
+          "expected": 2128.2722675500254,
+          "observed": 2112,
+          "weight": 734222256768
+        },
+        {
+          "label": "6",
+          "expected": 163.71325135000194,
+          "observed": 186,
+          "weight": 56478635136
+        },
+        {
+          "label": "7",
+          "expected": 7.626393696428661,
+          "observed": 7,
+          "weight": 2630992320
+        },
+        {
+          "label": "8",
+          "expected": 0.2050105832373296,
+          "observed": 0,
+          "weight": 70725600
+        },
+        {
+          "label": "9",
+          "expected": 0.002907951535281271,
+          "observed": 0,
+          "weight": 1003200
+        },
+        {
+          "label": "10",
+          "expected": 0.00001836600969651329,
+          "observed": 0,
+          "weight": 6336
+        },
+        {
+          "label": "11",
+          "expected": 3.4784109273699414e-8,
+          "observed": 0,
+          "weight": 12
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 255563,
+          "expected": 255629.91457738576
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 391914,
+          "expected": 392362.19446761534
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 248964,
+          "expected": 248045.06546803267
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 84268,
+          "expected": 84560.81777319296
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 16986,
+          "expected": 17102.187864241274
+        },
+        {
+          "lo": "5",
+          "hi": "5",
+          "observed": 2112,
+          "expected": 2128.2722675500254
+        },
+        {
+          "lo": "6",
+          "hi": "11",
+          "observed": 193,
+          "expected": 171.547581981997
+        }
+      ],
+      "chi2": 8.544281181140915,
+      "df": 6,
+      "p": 0.20087553073496367
+    },
+    {
+      "title": "Canasta · matte su 15 carte",
+      "total": 477092811067148500,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 137324.01242868416,
+          "observed": 137920,
+          "weight": 65516299116620960
+        },
+        {
+          "label": "1",
+          "expected": 316901.5671431173,
+          "observed": 316804,
+          "weight": 151191459499894530
+        },
+        {
+          "label": "2",
+          "expected": 308878.74265848147,
+          "observed": 308851,
+          "weight": 147363827613821280
+        },
+        {
+          "label": "3",
+          "expected": 167309.3189400108,
+          "observed": 166988,
+          "weight": 79822073290819860
+        },
+        {
+          "label": "4",
+          "expected": 55769.7729800036,
+          "observed": 55550,
+          "weight": 26607357763606620
+        },
+        {
+          "label": "5",
+          "expected": 11970.097615220286,
+          "observed": 12036,
+          "weight": 5710847519993616
+        },
+        {
+          "label": "6",
+          "expected": 1682.543841496827,
+          "observed": 1670,
+          "weight": 802729571083440
+        },
+        {
+          "label": "7",
+          "expected": 154.51933238236168,
+          "observed": 171,
+          "weight": 73720062650520
+        },
+        {
+          "label": "8",
+          "expected": 9.0893724930801,
+          "observed": 10,
+          "weight": 4336474273560
+        },
+        {
+          "label": "9",
+          "expected": 0.3288145087935953,
+          "observed": 0,
+          "weight": 156875038320
+        },
+        {
+          "label": "10",
+          "expected": 0.00680305880262611,
+          "observed": 0,
+          "weight": 3245690448
+        },
+        {
+          "label": "11",
+          "expected": 0.00007027953308498048,
+          "observed": 0,
+          "weight": 33529860
+        },
+        {
+          "label": "12",
+          "expected": 2.632192250373801e-7,
+          "observed": 0,
+          "weight": 125580
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 137920,
+          "expected": 137324.01242868416
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 316804,
+          "expected": 316901.5671431173
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 308851,
+          "expected": 308878.74265848147
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 166988,
+          "expected": 167309.3189400108
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 55550,
+          "expected": 55769.7729800036
+        },
+        {
+          "lo": "5",
+          "hi": "5",
+          "observed": 12036,
+          "expected": 11970.097615220286
+        },
+        {
+          "lo": "6",
+          "hi": "6",
+          "observed": 1670,
+          "expected": 1682.543841496827
+        },
+        {
+          "lo": "7",
+          "hi": "12",
+          "observed": 181,
+          "expected": 163.9443929857903
+        }
+      ],
+      "chi2": 6.332974629441835,
+      "df": 7,
+      "p": 0.5014514597933448
+    },
+    {
+      "title": "Canasta · matte su 11 carte",
+      "total": 223044792457760,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 240993.01899843971,
+          "observed": 240369,
+          "weight": 53752237906276
+        },
+        {
+          "label": "1",
+          "expected": 387939.9818023664,
+          "observed": 389148,
+          "weight": 86527992727176
+        },
+        {
+          "label": "2",
+          "expected": 257068.6626401223,
+          "observed": 256507,
+          "weight": 57337826505960
+        },
+        {
+          "label": "3",
+          "expected": 91810.23665718653,
+          "observed": 91571,
+          "weight": 20477795180700
+        },
+        {
+          "label": "4",
+          "expected": 19442.167762698326,
+          "observed": 19693,
+          "weight": 4336474273560
+        },
+        {
+          "label": "5",
+          "expected": 2532.0032435142007,
+          "observed": 2493,
+          "weight": 564750137952
+        },
+        {
+          "label": "6",
+          "expected": 203.7243989034414,
+          "observed": 214,
+          "weight": 45439666272
+        },
+        {
+          "label": "7",
+          "expected": 9.92164280373903,
+          "observed": 5,
+          "weight": 2212970760
+        },
+        {
+          "label": "8",
+          "expected": 0.27869783156570305,
+          "observed": 0,
+          "weight": 62162100
+        },
+        {
+          "label": "9",
+          "expected": 0.004128856763936342,
+          "observed": 0,
+          "weight": 920920
+        },
+        {
+          "label": "10",
+          "expected": 0.00002722323141056929,
+          "observed": 0,
+          "weight": 6072
+        },
+        {
+          "label": "11",
+          "expected": 5.380085259005789e-8,
+          "observed": 0,
+          "weight": 12
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 240369,
+          "expected": 240993.01899843971
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 389148,
+          "expected": 387939.9818023664
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 256507,
+          "expected": 257068.6626401223
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 91571,
+          "expected": 91810.23665718653
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 19693,
+          "expected": 19442.167762698326
+        },
+        {
+          "lo": "5",
+          "hi": "5",
+          "observed": 2493,
+          "expected": 2532.0032435142007
+        },
+        {
+          "lo": "6",
+          "hi": "6",
+          "observed": 214,
+          "expected": 203.7243989034414
+        },
+        {
+          "lo": "7",
+          "hi": "11",
+          "observed": 5,
+          "expected": 10.204496769100931
+        }
+      ],
+      "chi2": 14.237652812069372,
+      "df": 7,
+      "p": 0.047112352240179456
+    },
+    {
+      "title": "klondike 1 · assi visibili",
+      "total": 133784560,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 550355.5268261151,
+          "observed": 550467,
+          "weight": 73629072
+        },
+        {
+          "label": "1",
+          "expected": 366903.6845507434,
+          "observed": 366602,
+          "weight": 49086048
+        },
+        {
+          "label": "2",
+          "expected": 76793.79444085326,
+          "observed": 77103,
+          "weight": 10273824
+        },
+        {
+          "label": "3",
+          "expected": 5817.711700064641,
+          "observed": 5714,
+          "weight": 778320
+        },
+        {
+          "label": "4",
+          "expected": 129.2824822236587,
+          "observed": 114,
+          "weight": 17296
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 550467,
+          "expected": 550355.5268261151
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 366602,
+          "expected": 366903.6845507434
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 77103,
+          "expected": 76793.79444085326
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 5714,
+          "expected": 5817.711700064641
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 114,
+          "expected": 129.2824822236587
+        }
+      ],
+      "chi2": 5.17103371587972,
+      "df": 4,
+      "p": 0.2701942263049002
+    },
+    {
+      "title": "spider 1 · assi visibili",
+      "total": 26100986351440,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 432164.7582499764,
+          "observed": 432818,
+          "weight": 11279926456656
+        },
+        {
+          "label": "1",
+          "expected": 397392.8811494035,
+          "observed": 397123,
+          "weight": 10372346167040
+        },
+        {
+          "label": "2",
+          "expected": 142248.58813870695,
+          "observed": 141942,
+          "weight": 3712828457520
+        },
+        {
+          "label": "3",
+          "expected": 25572.77989010462,
+          "observed": 25646,
+          "weight": 667474778880
+        },
+        {
+          "label": "4",
+          "expected": 2486.2424893157267,
+          "observed": 2359,
+          "weight": 64893381280
+        },
+        {
+          "label": "5",
+          "expected": 131.1424609748955,
+          "observed": 107,
+          "weight": 3422947584
+        },
+        {
+          "label": "6",
+          "expected": 3.5636538308395513,
+          "observed": 5,
+          "weight": 93014880
+        },
+        {
+          "label": "7",
+          "expected": 0.043792981024141954,
+          "observed": 0,
+          "weight": 1143040
+        },
+        {
+          "label": "8",
+          "expected": 0.00017470604131971523,
+          "observed": 0,
+          "weight": 4560
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 432818,
+          "expected": 432164.7582499764
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 397123,
+          "expected": 397392.8811494035
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 141942,
+          "expected": 142248.58813870695
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 25646,
+          "expected": 25572.77989010462
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 2359,
+          "expected": 2486.2424893157267
+        },
+        {
+          "lo": "5",
+          "hi": "8",
+          "observed": 112,
+          "expected": 134.75008249280052
+        }
+      ],
+      "chi2": 12.394160660004882,
+      "df": 5,
+      "p": 0.029768346634665436
+    },
+    {
+      "title": "spider 2 · assi visibili",
+      "total": 26100986351440,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 432164.7582499764,
+          "observed": 431899,
+          "weight": 11279926456656
+        },
+        {
+          "label": "1",
+          "expected": 397392.8811494035,
+          "observed": 397546,
+          "weight": 10372346167040
+        },
+        {
+          "label": "2",
+          "expected": 142248.58813870695,
+          "observed": 142319,
+          "weight": 3712828457520
+        },
+        {
+          "label": "3",
+          "expected": 25572.77989010462,
+          "observed": 25634,
+          "weight": 667474778880
+        },
+        {
+          "label": "4",
+          "expected": 2486.2424893157267,
+          "observed": 2468,
+          "weight": 64893381280
+        },
+        {
+          "label": "5",
+          "expected": 131.1424609748955,
+          "observed": 131,
+          "weight": 3422947584
+        },
+        {
+          "label": "6",
+          "expected": 3.5636538308395513,
+          "observed": 3,
+          "weight": 93014880
+        },
+        {
+          "label": "7",
+          "expected": 0.043792981024141954,
+          "observed": 0,
+          "weight": 1143040
+        },
+        {
+          "label": "8",
+          "expected": 0.00017470604131971523,
+          "observed": 0,
+          "weight": 4560
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 431899,
+          "expected": 432164.7582499764
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 397546,
+          "expected": 397392.8811494035
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 142319,
+          "expected": 142248.58813870695
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 25634,
+          "expected": 25572.77989010462
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 2468,
+          "expected": 2486.2424893157267
+        },
+        {
+          "lo": "5",
+          "hi": "8",
+          "observed": 134,
+          "expected": 134.75008249280052
+        }
+      ],
+      "chi2": 0.5418639251311069,
+      "df": 5,
+      "p": 0.9905101029570964
+    },
+    {
+      "title": "Spider 2 · picche visibili",
+      "total": 26100986351440,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 606.1082905829421,
+          "observed": 611,
+          "weight": 15820024220
+        },
+        {
+          "label": "1",
+          "expected": 7329.68165356116,
+          "observed": 7311,
+          "weight": 191311920800
+        },
+        {
+          "label": "2",
+          "expected": 38230.95317027923,
+          "observed": 38316,
+          "weight": 997865586900
+        },
+        {
+          "label": "3",
+          "expected": 113276.89828230883,
+          "observed": 112882,
+          "weight": 2956638776000
+        },
+        {
+          "label": "4",
+          "expected": 211162.9136458257,
+          "observed": 211119,
+          "weight": 5511560327000
+        },
+        {
+          "label": "5",
+          "expected": 258786.88991488423,
+          "observed": 258722,
+          "weight": 6754593081600
+        },
+        {
+          "label": "6",
+          "expected": 211162.9136458257,
+          "observed": 211507,
+          "weight": 5511560327000
+        },
+        {
+          "label": "7",
+          "expected": 113276.89828230883,
+          "observed": 113261,
+          "weight": 2956638776000
+        },
+        {
+          "label": "8",
+          "expected": 38230.95317027923,
+          "observed": 38377,
+          "weight": 997865586900
+        },
+        {
+          "label": "9",
+          "expected": 7329.68165356116,
+          "observed": 7327,
+          "weight": 191311920800
+        },
+        {
+          "label": "10",
+          "expected": 606.1082905829421,
+          "observed": 567,
+          "weight": 15820024220
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 611,
+          "expected": 606.1082905829421
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 7311,
+          "expected": 7329.68165356116
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 38316,
+          "expected": 38230.95317027923
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 112882,
+          "expected": 113276.89828230883
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 211119,
+          "expected": 211162.9136458257
+        },
+        {
+          "lo": "5",
+          "hi": "5",
+          "observed": 258722,
+          "expected": 258786.88991488423
+        },
+        {
+          "lo": "6",
+          "hi": "6",
+          "observed": 211507,
+          "expected": 211162.9136458257
+        },
+        {
+          "lo": "7",
+          "hi": "7",
+          "observed": 113261,
+          "expected": 113276.89828230883
+        },
+        {
+          "lo": "8",
+          "hi": "8",
+          "observed": 38377,
+          "expected": 38230.95317027923
+        },
+        {
+          "lo": "9",
+          "hi": "9",
+          "observed": 7327,
+          "expected": 7329.68165356116
+        },
+        {
+          "lo": "10",
+          "hi": "10",
+          "observed": 567,
+          "expected": 606.1082905829421
+        }
+      ],
+      "chi2": 5.323576399587157,
+      "df": 10,
+      "p": 0.8685416321276357
+    },
+    {
+      "title": "spider 4 · assi visibili",
+      "total": 26100986351440,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 432164.7582499764,
+          "observed": 432362,
+          "weight": 11279926456656
+        },
+        {
+          "label": "1",
+          "expected": 397392.8811494035,
+          "observed": 397840,
+          "weight": 10372346167040
+        },
+        {
+          "label": "2",
+          "expected": 142248.58813870695,
+          "observed": 141560,
+          "weight": 3712828457520
+        },
+        {
+          "label": "3",
+          "expected": 25572.77989010462,
+          "observed": 25637,
+          "weight": 667474778880
+        },
+        {
+          "label": "4",
+          "expected": 2486.2424893157267,
+          "observed": 2472,
+          "weight": 64893381280
+        },
+        {
+          "label": "5",
+          "expected": 131.1424609748955,
+          "observed": 124,
+          "weight": 3422947584
+        },
+        {
+          "label": "6",
+          "expected": 3.5636538308395513,
+          "observed": 5,
+          "weight": 93014880
+        },
+        {
+          "label": "7",
+          "expected": 0.043792981024141954,
+          "observed": 0,
+          "weight": 1143040
+        },
+        {
+          "label": "8",
+          "expected": 0.00017470604131971523,
+          "observed": 0,
+          "weight": 4560
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 432362,
+          "expected": 432164.7582499764
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 397840,
+          "expected": 397392.8811494035
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 141560,
+          "expected": 142248.58813870695
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 25637,
+          "expected": 25572.77989010462
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 2472,
+          "expected": 2486.2424893157267
+        },
+        {
+          "lo": "5",
+          "hi": "8",
+          "observed": 129,
+          "expected": 134.75008249280052
+        }
+      ],
+      "chi2": 4.414594699972343,
+      "df": 5,
+      "p": 0.49139103882332635
+    },
+    {
+      "title": "Spider 4 · picche visibili",
+      "total": 26100986351440,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 48209.51771562373,
+          "observed": 48374,
+          "weight": 1258315963905
+        },
+        {
+          "label": "1",
+          "expected": 181659.0522617706,
+          "observed": 181390,
+          "weight": 4741480443700
+        },
+        {
+          "label": "2",
+          "expected": 291952.0482778456,
+          "observed": 291704,
+          "weight": 7620236427375
+        },
+        {
+          "label": "3",
+          "expected": 263168.043518058,
+          "observed": 264344,
+          "weight": 6868945512000
+        },
+        {
+          "label": "4",
+          "expected": 147118.24655002548,
+          "observed": 146314,
+          "weight": 3839931345250
+        },
+        {
+          "label": "5",
+          "expected": 53204.406971516066,
+          "observed": 53142,
+          "weight": 1388687500200
+        },
+        {
+          "label": "6",
+          "expected": 12582.123270290962,
+          "observed": 12670,
+          "weight": 328405827750
+        },
+        {
+          "label": "7",
+          "expected": 1917.2759269014798,
+          "observed": 1867,
+          "weight": 50042792800
+        },
+        {
+          "label": "8",
+          "expected": 179.74461814701374,
+          "observed": 181,
+          "weight": 4691511825
+        },
+        {
+          "label": "9",
+          "expected": 9.33738276088383,
+          "observed": 14,
+          "weight": 243714900
+        },
+        {
+          "label": "10",
+          "expected": 0.20350706017310913,
+          "observed": 0,
+          "weight": 5311735
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 48374,
+          "expected": 48209.51771562373
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 181390,
+          "expected": 181659.0522617706
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 291704,
+          "expected": 291952.0482778456
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 264344,
+          "expected": 263168.043518058
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 146314,
+          "expected": 147118.24655002548
+        },
+        {
+          "lo": "5",
+          "hi": "5",
+          "observed": 53142,
+          "expected": 53204.406971516066
+        },
+        {
+          "lo": "6",
+          "hi": "6",
+          "observed": 12670,
+          "expected": 12582.123270290962
+        },
+        {
+          "lo": "7",
+          "hi": "7",
+          "observed": 1867,
+          "expected": 1917.2759269014798
+        },
+        {
+          "lo": "8",
+          "hi": "10",
+          "observed": 195,
+          "expected": 189.28550796807068
+        }
+      ],
+      "chi2": 12.999524292533163,
+      "df": 8,
+      "p": 0.11186598026280045
+    }
+  ]
+}

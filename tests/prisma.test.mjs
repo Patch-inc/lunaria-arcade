@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {SIZE,MODES,SHAPES,canPlay,fits,isOver,newRound,pieceOdds,play,project,validRound} from '../app/src/main/assets/www/prisma-core.mjs';
+import {SIZE,MODES,SHAPES,catalogue,deal,pieceDistribution,canPlay,fits,isOver,newRound,pieceOdds,play,project,validRound} from '../app/src/main/assets/www/prisma-core.mjs';
 
 const single={shape:'1',color:3}, square={shape:'11/11',color:1};
 const empty=()=>Array(SIZE*SIZE).fill(0);
@@ -95,23 +95,12 @@ function choices(board,p) {
   }
   return choices;
 }
-function solvable(board,hand) {
-  if(!hand.length) return true;
-  for(let slot=0;slot<hand.length;slot++){
-    const p=hand[slot];
-    for(const {x,y} of choices(board,p)){
-      const after=project(board,p,x,y);
-      if(solvable(after.board,hand.filter((_,i)=>i!==slot)))return true;
-    }
-  }
-  return false;
-}
-test('fresh trays have a solution, replenish only after the third move, and rounds remain valid during play',()=>{
+test('trays replenish only after the third move, and rounds remain valid during play',()=>{
   let deals=0,moves=0,ends=0;
   for(const mode of MODES) for(let seed=1;seed<=16;seed++){
     let s=newRound(mode,seed),counter=seed;
     for(let step=0;step<44;step++){
-      if(s.hand.every(Boolean)){deals++;assert.equal(solvable(s.board,s.hand),true);}
+      if(s.hand.every(Boolean))deals++;
       const current=s.hand.filter(Boolean).length;
       const legal=s.hand.flatMap((p,slot)=>p?choices(s.board,p).map(pos=>({slot,...pos})):[]);
       assert.equal(isOver(s),legal.length===0);
@@ -146,66 +135,92 @@ test('legacy saves can finish the old cross and staircase, then refill from the 
   assert.deepEqual(play(resumed,2,4,0).next,fresh);
 });
 
-test('long runs keep distinct silhouettes on open boards with a bounded cell budget',()=>{
-  const legacy=new Set(['010/111/010','110/010/011','001/111/100']);
-  const frequencies=[];
+test('catalogue and curves define a complete, rotation-neutral probability law',()=>{
+  const forms=new Set(catalogue.map(x=>x.shape.id));
+  assert.equal(forms.size,45);
+  assert.equal(catalogue.length,forms.size);
+  assert.equal(new Set(catalogue.map(x=>x.family)).size,17);
+  for(const mode of MODES) for(const moves of [0,1,153,600,10000]){
+    const odds=pieceDistribution(mode,moves), familyMass=new Map();
+    const tiers=[0,0,0];
+    assert.deepEqual(new Set(Object.keys(odds)),forms);
+    for(const {shape,family,tier} of catalogue){
+      const p=odds[shape.id];
+      assert.ok(p>0&&p<1);
+      if(familyMass.has(family))assert.equal(p,familyMass.get(family));
+      else familyMass.set(family,p);
+      assert.equal(tier,shape.cells.length<=3?0:shape.cells.length===4?1:2);
+      tiers[tier]+=p;
+    }
+    const expected=Object.values(pieceOdds(mode,moves));
+    for(let i=0;i<3;i++)assert.ok(Math.abs(tiers[i]-expected[i])<1e-12);
+  }
+});
+test('native rounds do not serialize a predictable seed and current trays survive reload',()=>{
+ for(const mode of MODES){
+   const initial=newRound(mode);
+   assert.equal(initial.seed,null);
+   const loaded=JSON.parse(JSON.stringify(initial));
+   assert.ok(validRound(loaded,mode));
+   assert.deepEqual(loaded,initial);
+   assert.equal(validRound({...loaded,seed:undefined},mode),false);
+   assert.equal(validRound({...loaded,seed:-1},mode),false);
+   assert.equal(validRound({...loaded,seed:4294967296},mode),false);
+   assert.equal(new Set(loaded.hand.map(p=>p.color)).size,3);
+   assert.deepEqual(loaded.hand.map(p=>p.shape),loaded.lastDeal);
+ }
+});
+test('refill is independent of board occupancy, score, combo, history and available space',()=>{
+  const packed=Array.from({length:64},(_,i)=>((i>>3)+i%8)%2);
+  const sparse=empty();sparse[1]=1;
+  let immediateLoss=0;
+  for(const mode of MODES) for(let seed=1;seed<=200;seed++){
+    const expected=deal(mode,201,seed);
+    for(const target of [packed,sparse]){
+      const board=target.slice();board[1]=0;
+      const isDense=target===packed;
+      const saved={...custom(board,[null,null,single]),mode,seed,moves:200,
+        ...(isDense?{combo:5,lines:15,score:400,lastDeal:expected.lastDeal}:{})};
+      const next=play(saved,2,1,0).next;
+      assert.deepEqual(next.hand,expected.hand);
+      assert.equal(next.seed,expected.seed);
+      assert.deepEqual(next.board.map(v=>Number(v>0)),target);
+      if(isDense&&isOver(next))immediateLoss++;
+    }
+  }
+  assert.ok(immediateLoss>0&&immediateLoss<600,'clutter alone must not trigger rescue or forced loss');
+});
+test('natural repeats and high-area trays are possible, legacy-only shapes are excluded',()=>{
   for(const mode of MODES){
-    const unique=new Set();
-    let large=0;
-    for(let seed=0;seed<512;seed++){
-      // Clear the last row with the saved single, triggering a late-game tray.
-      const round={...custom(gaps(0),[null,null,single]),mode,seed,moves:9998};
-      const next=play(round,2,0,0).next;
-      const shapes=next.hand.map(p=>SHAPES.get(p.shape));
-      assert.equal(new Set(next.hand.map(p=>p.color)).size,3);
-      assert.equal(new Set(next.lastDeal).size,3);
-      assert.ok(shapes.reduce((sum,s)=>sum+s.cells.length,0)<=15);
-      for(const s of shapes){
-        assert.ok(!legacy.has(s.id));
-        unique.add(s.id);
-        if(s.cells.length>=5)large++;
-      }
+    const legacy=new Set(['010/111/010','110/010/011','001/111/100']);
+    let seed=6301678,previous=[],dup=0,allSame=0,cross=0,overBudget=0;
+    const ids=new Set();
+    for(let i=0;i<16000;i++){
+      const tray=deal(mode,600,seed);
+      seed=tray.seed;
+      const forms=tray.lastDeal;
+      assert.equal(new Set(tray.hand.map(p=>p.color)).size,3);
+      if(new Set(forms).size<3)dup++;
+      if(forms.every(id=>id===forms[0]))allSame++;
+      if(previous.includes(forms[0]))cross++;
+      if(forms.reduce((sum,id)=>sum+SHAPES.get(id).cells.length,0)>15)overBudget++;
+      for(const id of forms){assert.ok(!legacy.has(id));ids.add(id);}
+      previous=forms;
     }
-    frequencies.push(large);
-    assert.ok(unique.size>=40);
-  }
-  assert.ok(frequencies[0]<frequencies[1] && frequencies[1]<frequencies[2]);
-});
-
-test('a crowded late tray allows at least two starting pieces and one complete route',()=>{
-  const boards=[
-    Array.from({length:64},(_,i)=>((i>>3)+i%8)%2),
-    Array.from({length:64},(_,i)=>Number(i%9!==0)),
-    Array.from({length:64},(_,i)=>Number((i*3+Math.floor(i/8))%7>=2))
-  ];
-  for(const target of boards) {
-    const index=target.indexOf(1), board=target.slice();
-    board[index]=0;
-    const saved=custom(board,[null,null,single]);
-    for(const mode of MODES)for(let seed=1;seed<=32;seed++){
-      const s=play({...saved,mode,seed,moves:2000},2,index%8,Math.floor(index/8)).next;
-      assert.deepEqual(s.board.map(v=>Number(v>0)),target);
-      assert.ok(s.hand.filter(p=>canPlay(s.board,p)).length>=2);
-      assert.equal(solvable(s.board,s.hand),true);
-      assert.ok(s.hand.reduce((sum,p)=>sum+SHAPES.get(p.shape).cells.length,0)<=15);
-    }
+    assert.equal(ids.size,45);
+    assert.ok(dup>0&&allSame>0&&cross>0&&overBudget>0,mode);
   }
 });
-
-test('recent shapes are less likely across tray boundaries, even after a save',()=>{
-  const template=custom(gaps(0),[null,single,null]);
-  delete template.lastDeal;
-  let overlaps=0, baseline=0;
-  for(let seed=1;seed<=300;seed++){
-    const state={...template,mode:'hard',seed,moves:248};
-    const previous=play({...state,seed:seed+10000},1,0,0).next.lastDeal;
-    const withHistory={...state,lastDeal:previous};
-    const loaded=JSON.parse(JSON.stringify(withHistory));
-    assert.deepEqual(play(loaded,1,0,0),play(withHistory,1,0,0));
-    const common=round=>play(round,1,0,0).next.lastDeal.filter(id=>previous.includes(id)).length;
-    baseline+=common(state);
-    overlaps+=common(loaded);
-  }
-  assert.ok(overlaps<baseline*.65);
+test('seeded draw frequencies match independently computed probabilities at three stages',()=>{
+ for(const mode of MODES)for(const step of [0,153,600]){
+   const p=pieceDistribution(mode,step), counts={};
+   let seed=983675+step;
+   const n=90000;
+   for(let i=0;i<n;i+=3){
+     const result=deal(mode,step,seed);seed=result.seed;
+     for(const id of result.lastDeal)counts[id]=(counts[id]||0)+1;
+   }
+   const chi=Object.entries(p).reduce((a,[id,q])=>a+((counts[id]||0)-n*q)**2/(n*q),0);
+   assert.ok(chi<108,mode+' '+step+' chi2='+chi);
+ }
 });
-

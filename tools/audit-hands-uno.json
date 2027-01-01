@@ -1,0 +1,1658 @@
+{
+  "N": 1000000,
+  "group": "uno",
+  "version": "v24.24.0",
+  "sha256": {
+    "deck": "5480f7a8967b5da3cea77ff88dabd70ab2b156deadf7b4b4b2a989e82adfacc3",
+    "uno-core": "430f34557c2bab6bb3f200ca7ffc4c12e6969b60361b44e728c85eaa5c831280"
+  },
+  "tests": [
+    {
+      "title": "UNO 108 · +4 in mano",
+      "total": 27883218168,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 761868.3751640902,
+          "observed": 761786,
+          "weight": 21243342120
+        },
+        {
+          "label": "1",
+          "expected": 217676.6786183115,
+          "observed": 217753,
+          "weight": 6069526320
+        },
+        {
+          "label": "2",
+          "expected": 19788.788965301046,
+          "observed": 19801,
+          "weight": 551775120
+        },
+        {
+          "label": "3",
+          "expected": 659.6262988433681,
+          "observed": 658,
+          "weight": 18392504
+        },
+        {
+          "label": "4",
+          "expected": 6.530953453894734,
+          "observed": 2,
+          "weight": 182104
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 761786,
+          "expected": 761868.3751640902
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 217753,
+          "expected": 217676.6786183115
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 19801,
+          "expected": 19788.788965301046
+        },
+        {
+          "lo": "3",
+          "hi": "4",
+          "observed": 660,
+          "expected": 666.1572522972629
+        }
+      ],
+      "chi2": 0.10011243479337786,
+      "df": 3,
+      "p": 0.9918239277062625
+    },
+    {
+      "title": "UNO 108 · prima carta",
+      "total": 104,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 38461.53846153846,
+          "observed": 38481,
+          "weight": 4
+        },
+        {
+          "label": "1",
+          "expected": 76923.07692307692,
+          "observed": 77000,
+          "weight": 8
+        },
+        {
+          "label": "2",
+          "expected": 76923.07692307692,
+          "observed": 76457,
+          "weight": 8
+        },
+        {
+          "label": "3",
+          "expected": 76923.07692307692,
+          "observed": 77047,
+          "weight": 8
+        },
+        {
+          "label": "4",
+          "expected": 76923.07692307692,
+          "observed": 76667,
+          "weight": 8
+        },
+        {
+          "label": "5",
+          "expected": 76923.07692307692,
+          "observed": 77003,
+          "weight": 8
+        },
+        {
+          "label": "6",
+          "expected": 76923.07692307692,
+          "observed": 77415,
+          "weight": 8
+        },
+        {
+          "label": "7",
+          "expected": 76923.07692307692,
+          "observed": 77157,
+          "weight": 8
+        },
+        {
+          "label": "8",
+          "expected": 76923.07692307692,
+          "observed": 77367,
+          "weight": 8
+        },
+        {
+          "label": "9",
+          "expected": 76923.07692307692,
+          "observed": 76407,
+          "weight": 8
+        },
+        {
+          "label": "10",
+          "expected": 76923.07692307692,
+          "observed": 76783,
+          "weight": 8
+        },
+        {
+          "label": "11",
+          "expected": 76923.07692307692,
+          "observed": 76894,
+          "weight": 8
+        },
+        {
+          "label": "12",
+          "expected": 76923.07692307692,
+          "observed": 76919,
+          "weight": 8
+        },
+        {
+          "label": "13",
+          "expected": 38461.53846153846,
+          "observed": 38403,
+          "weight": 4
+        },
+        {
+          "label": "14",
+          "expected": 0,
+          "observed": 0,
+          "weight": 0
+        },
+        {
+          "label": "15",
+          "expected": 0,
+          "observed": 0,
+          "weight": 0
+        },
+        {
+          "label": "16",
+          "expected": 0,
+          "observed": 0,
+          "weight": 0
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 38481,
+          "expected": 38461.53846153846
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 77000,
+          "expected": 76923.07692307692
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 76457,
+          "expected": 76923.07692307692
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 77047,
+          "expected": 76923.07692307692
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 76667,
+          "expected": 76923.07692307692
+        },
+        {
+          "lo": "5",
+          "hi": "5",
+          "observed": 77003,
+          "expected": 76923.07692307692
+        },
+        {
+          "lo": "6",
+          "hi": "6",
+          "observed": 77415,
+          "expected": 76923.07692307692
+        },
+        {
+          "lo": "7",
+          "hi": "7",
+          "observed": 77157,
+          "expected": 76923.07692307692
+        },
+        {
+          "lo": "8",
+          "hi": "8",
+          "observed": 77367,
+          "expected": 76923.07692307692
+        },
+        {
+          "lo": "9",
+          "hi": "9",
+          "observed": 76407,
+          "expected": 76923.07692307692
+        },
+        {
+          "lo": "10",
+          "hi": "10",
+          "observed": 76783,
+          "expected": 76923.07692307692
+        },
+        {
+          "lo": "11",
+          "hi": "11",
+          "observed": 76894,
+          "expected": 76923.07692307692
+        },
+        {
+          "lo": "12",
+          "hi": "12",
+          "observed": 76919,
+          "expected": 76923.07692307692
+        },
+        {
+          "lo": "13",
+          "hi": "13",
+          "observed": 38403,
+          "expected": 38461.53846153846
+        }
+      ],
+      "chi2": 14.282722000000003,
+      "df": 13,
+      "p": 0.3542389534829882
+    },
+    {
+      "title": "UNO 108 · mazziere",
+      "total": 4,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 250000,
+          "observed": 249961,
+          "weight": 1
+        },
+        {
+          "label": "1",
+          "expected": 250000,
+          "observed": 249958,
+          "weight": 1
+        },
+        {
+          "label": "2",
+          "expected": 250000,
+          "observed": 250512,
+          "weight": 1
+        },
+        {
+          "label": "3",
+          "expected": 250000,
+          "observed": 249569,
+          "weight": 1
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 249961,
+          "expected": 250000
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 249958,
+          "expected": 250000
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 250512,
+          "expected": 250000
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 249569,
+          "expected": 250000
+        }
+      ],
+      "chi2": 1.80476,
+      "df": 3,
+      "p": 0.6138996546211015
+    },
+    {
+      "title": "UNO 109 · +4 in mano",
+      "total": 29796772356,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 763865.408912882,
+          "observed": 763096,
+          "weight": 22760723700
+        },
+        {
+          "label": "1",
+          "expected": 216042.74191475453,
+          "observed": 216723,
+          "weight": 6437376400
+        },
+        {
+          "label": "2",
+          "expected": 19443.846772327906,
+          "observed": 19504,
+          "weight": 579363876
+        },
+        {
+          "label": "3",
+          "expected": 641.7111145982807,
+          "observed": 668,
+          "weight": 19120920
+        },
+        {
+          "label": "4",
+          "expected": 6.291285437238047,
+          "observed": 9,
+          "weight": 187460
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 763096,
+          "expected": 763865.408912882
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 216723,
+          "expected": 216042.74191475453
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 19504,
+          "expected": 19443.846772327906
+        },
+        {
+          "lo": "3",
+          "hi": "4",
+          "observed": 677,
+          "expected": 648.0024000355187
+        }
+      ],
+      "chi2": 4.400650140772114,
+      "df": 3,
+      "p": 0.22132511160900403
+    },
+    {
+      "title": "UNO 109 · prima carta",
+      "total": 105,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 38095.2380952381,
+          "observed": 38078,
+          "weight": 4
+        },
+        {
+          "label": "1",
+          "expected": 76190.4761904762,
+          "observed": 76317,
+          "weight": 8
+        },
+        {
+          "label": "2",
+          "expected": 76190.4761904762,
+          "observed": 76120,
+          "weight": 8
+        },
+        {
+          "label": "3",
+          "expected": 76190.4761904762,
+          "observed": 75944,
+          "weight": 8
+        },
+        {
+          "label": "4",
+          "expected": 76190.4761904762,
+          "observed": 76130,
+          "weight": 8
+        },
+        {
+          "label": "5",
+          "expected": 76190.4761904762,
+          "observed": 75973,
+          "weight": 8
+        },
+        {
+          "label": "6",
+          "expected": 76190.4761904762,
+          "observed": 75778,
+          "weight": 8
+        },
+        {
+          "label": "7",
+          "expected": 76190.4761904762,
+          "observed": 76604,
+          "weight": 8
+        },
+        {
+          "label": "8",
+          "expected": 76190.4761904762,
+          "observed": 76390,
+          "weight": 8
+        },
+        {
+          "label": "9",
+          "expected": 76190.4761904762,
+          "observed": 76504,
+          "weight": 8
+        },
+        {
+          "label": "10",
+          "expected": 76190.4761904762,
+          "observed": 76324,
+          "weight": 8
+        },
+        {
+          "label": "11",
+          "expected": 76190.4761904762,
+          "observed": 76614,
+          "weight": 8
+        },
+        {
+          "label": "12",
+          "expected": 76190.4761904762,
+          "observed": 75778,
+          "weight": 8
+        },
+        {
+          "label": "13",
+          "expected": 38095.2380952381,
+          "observed": 37885,
+          "weight": 4
+        },
+        {
+          "label": "14",
+          "expected": 0,
+          "observed": 0,
+          "weight": 0
+        },
+        {
+          "label": "15",
+          "expected": 9523.809523809525,
+          "observed": 9561,
+          "weight": 1
+        },
+        {
+          "label": "16",
+          "expected": 0,
+          "observed": 0,
+          "weight": 0
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 38078,
+          "expected": 38095.2380952381
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 76317,
+          "expected": 76190.4761904762
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 76120,
+          "expected": 76190.4761904762
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 75944,
+          "expected": 76190.4761904762
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 76130,
+          "expected": 76190.4761904762
+        },
+        {
+          "lo": "5",
+          "hi": "5",
+          "observed": 75973,
+          "expected": 76190.4761904762
+        },
+        {
+          "lo": "6",
+          "hi": "6",
+          "observed": 75778,
+          "expected": 76190.4761904762
+        },
+        {
+          "lo": "7",
+          "hi": "7",
+          "observed": 76604,
+          "expected": 76190.4761904762
+        },
+        {
+          "lo": "8",
+          "hi": "8",
+          "observed": 76390,
+          "expected": 76190.4761904762
+        },
+        {
+          "lo": "9",
+          "hi": "9",
+          "observed": 76504,
+          "expected": 76190.4761904762
+        },
+        {
+          "lo": "10",
+          "hi": "10",
+          "observed": 76324,
+          "expected": 76190.4761904762
+        },
+        {
+          "lo": "11",
+          "hi": "11",
+          "observed": 76614,
+          "expected": 76190.4761904762
+        },
+        {
+          "lo": "12",
+          "hi": "12",
+          "observed": 75778,
+          "expected": 76190.4761904762
+        },
+        {
+          "lo": "13",
+          "hi": "13",
+          "observed": 37885,
+          "expected": 38095.2380952381
+        },
+        {
+          "lo": "15",
+          "hi": "15",
+          "observed": 9561,
+          "expected": 9523.809523809525
+        }
+      ],
+      "chi2": 14.166094999999999,
+      "df": 14,
+      "p": 0.4374115779479425
+    },
+    {
+      "title": "UNO 109 · mazziere",
+      "total": 4,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 250000,
+          "observed": 249145,
+          "weight": 1
+        },
+        {
+          "label": "1",
+          "expected": 250000,
+          "observed": 250672,
+          "weight": 1
+        },
+        {
+          "label": "2",
+          "expected": 250000,
+          "observed": 249791,
+          "weight": 1
+        },
+        {
+          "label": "3",
+          "expected": 250000,
+          "observed": 250392,
+          "weight": 1
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 249145,
+          "expected": 250000
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 250672,
+          "expected": 250000
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 249791,
+          "expected": 250000
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 250392,
+          "expected": 250000
+        }
+      ],
+      "chi2": 5.5198160000000005,
+      "df": 3,
+      "p": 0.13745819350404961
+    },
+    {
+      "title": "UNO 110 · +4 in mano",
+      "total": 31821795720,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 765829.4338393798,
+          "observed": 765872,
+          "weight": 24370067800
+        },
+        {
+          "label": "1",
+          "expected": 214432.24147502636,
+          "observed": 214386,
+          "weight": 6823618984
+        },
+        {
+          "label": "2",
+          "expected": 19107.823497774625,
+          "observed": 19118,
+          "weight": 608045256
+        },
+        {
+          "label": "3",
+          "expected": 624.4386763978636,
+          "observed": 620,
+          "weight": 19870760
+        },
+        {
+          "label": "4",
+          "expected": 6.062511421338481,
+          "observed": 4,
+          "weight": 192920
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 765872,
+          "expected": 765829.4338393798
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 214386,
+          "expected": 214432.24147502636
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 19118,
+          "expected": 19107.823497774625
+        },
+        {
+          "lo": "3",
+          "hi": "4",
+          "observed": 624,
+          "expected": 630.5011878192021
+        }
+      ],
+      "chi2": 0.08479220481745775,
+      "df": 3,
+      "p": 0.9935977583804853
+    },
+    {
+      "title": "UNO 110 · prima carta",
+      "total": 106,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 37735.84905660377,
+          "observed": 37734,
+          "weight": 4
+        },
+        {
+          "label": "1",
+          "expected": 75471.69811320755,
+          "observed": 75605,
+          "weight": 8
+        },
+        {
+          "label": "2",
+          "expected": 75471.69811320755,
+          "observed": 75606,
+          "weight": 8
+        },
+        {
+          "label": "3",
+          "expected": 75471.69811320755,
+          "observed": 75773,
+          "weight": 8
+        },
+        {
+          "label": "4",
+          "expected": 75471.69811320755,
+          "observed": 75072,
+          "weight": 8
+        },
+        {
+          "label": "5",
+          "expected": 75471.69811320755,
+          "observed": 75270,
+          "weight": 8
+        },
+        {
+          "label": "6",
+          "expected": 75471.69811320755,
+          "observed": 75471,
+          "weight": 8
+        },
+        {
+          "label": "7",
+          "expected": 75471.69811320755,
+          "observed": 75721,
+          "weight": 8
+        },
+        {
+          "label": "8",
+          "expected": 75471.69811320755,
+          "observed": 75433,
+          "weight": 8
+        },
+        {
+          "label": "9",
+          "expected": 75471.69811320755,
+          "observed": 75514,
+          "weight": 8
+        },
+        {
+          "label": "10",
+          "expected": 75471.69811320755,
+          "observed": 75452,
+          "weight": 8
+        },
+        {
+          "label": "11",
+          "expected": 75471.69811320755,
+          "observed": 75746,
+          "weight": 8
+        },
+        {
+          "label": "12",
+          "expected": 75471.69811320755,
+          "observed": 75112,
+          "weight": 8
+        },
+        {
+          "label": "13",
+          "expected": 37735.84905660377,
+          "observed": 37835,
+          "weight": 4
+        },
+        {
+          "label": "14",
+          "expected": 0,
+          "observed": 0,
+          "weight": 0
+        },
+        {
+          "label": "15",
+          "expected": 9433.962264150943,
+          "observed": 9427,
+          "weight": 1
+        },
+        {
+          "label": "16",
+          "expected": 9433.962264150943,
+          "observed": 9229,
+          "weight": 1
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 37734,
+          "expected": 37735.84905660377
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 75605,
+          "expected": 75471.69811320755
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 75606,
+          "expected": 75471.69811320755
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 75773,
+          "expected": 75471.69811320755
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 75072,
+          "expected": 75471.69811320755
+        },
+        {
+          "lo": "5",
+          "hi": "5",
+          "observed": 75270,
+          "expected": 75471.69811320755
+        },
+        {
+          "lo": "6",
+          "hi": "6",
+          "observed": 75471,
+          "expected": 75471.69811320755
+        },
+        {
+          "lo": "7",
+          "hi": "7",
+          "observed": 75721,
+          "expected": 75471.69811320755
+        },
+        {
+          "lo": "8",
+          "hi": "8",
+          "observed": 75433,
+          "expected": 75471.69811320755
+        },
+        {
+          "lo": "9",
+          "hi": "9",
+          "observed": 75514,
+          "expected": 75471.69811320755
+        },
+        {
+          "lo": "10",
+          "hi": "10",
+          "observed": 75452,
+          "expected": 75471.69811320755
+        },
+        {
+          "lo": "11",
+          "hi": "11",
+          "observed": 75746,
+          "expected": 75471.69811320755
+        },
+        {
+          "lo": "12",
+          "hi": "12",
+          "observed": 75112,
+          "expected": 75471.69811320755
+        },
+        {
+          "lo": "13",
+          "hi": "13",
+          "observed": 37835,
+          "expected": 37735.84905660377
+        },
+        {
+          "lo": "15",
+          "hi": "15",
+          "observed": 9427,
+          "expected": 9433.962264150943
+        },
+        {
+          "lo": "16",
+          "hi": "16",
+          "observed": 9229,
+          "expected": 9433.962264150943
+        }
+      ],
+      "chi2": 12.635382749999998,
+      "df": 15,
+      "p": 0.6304377924040963
+    },
+    {
+      "title": "UNO 110 · mazziere",
+      "total": 4,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 250000,
+          "observed": 249700,
+          "weight": 1
+        },
+        {
+          "label": "1",
+          "expected": 250000,
+          "observed": 249769,
+          "weight": 1
+        },
+        {
+          "label": "2",
+          "expected": 250000,
+          "observed": 250487,
+          "weight": 1
+        },
+        {
+          "label": "3",
+          "expected": 250000,
+          "observed": 250044,
+          "weight": 1
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 249700,
+          "expected": 250000
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 249769,
+          "expected": 250000
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 250487,
+          "expected": 250000
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 250044,
+          "expected": 250000
+        }
+      ],
+      "chi2": 1.529864,
+      "df": 3,
+      "p": 0.675395084078443
+    },
+    {
+      "title": "UNO 111 · +4 in mano",
+      "total": 33963647355,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 767761.2558346504,
+          "observed": 767162,
+          "weight": 26075972546
+        },
+        {
+          "label": "1",
+          "expected": 212844.70458782383,
+          "observed": 213557,
+          "weight": 7228982488
+        },
+        {
+          "label": "2",
+          "expected": 18780.41511069034,
+          "observed": 18680,
+          "weight": 637851396
+        },
+        {
+          "label": "3",
+          "expected": 607.7804242941858,
+          "observed": 595,
+          "weight": 20642440
+        },
+        {
+          "label": "4",
+          "expected": 5.844042541290248,
+          "observed": 6,
+          "weight": 198485
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 767162,
+          "expected": 767761.2558346504
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 213557,
+          "expected": 212844.70458782383
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 18680,
+          "expected": 18780.41511069034
+        },
+        {
+          "lo": "3",
+          "hi": "4",
+          "observed": 601,
+          "expected": 613.624466835476
+        }
+      ],
+      "chi2": 3.6480956902009516,
+      "df": 3,
+      "p": 0.30205642099910357
+    },
+    {
+      "title": "UNO 111 · prima carta",
+      "total": 107,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 37383.17757009345,
+          "observed": 37483,
+          "weight": 4
+        },
+        {
+          "label": "1",
+          "expected": 74766.3551401869,
+          "observed": 75028,
+          "weight": 8
+        },
+        {
+          "label": "2",
+          "expected": 74766.3551401869,
+          "observed": 74578,
+          "weight": 8
+        },
+        {
+          "label": "3",
+          "expected": 74766.3551401869,
+          "observed": 74803,
+          "weight": 8
+        },
+        {
+          "label": "4",
+          "expected": 74766.3551401869,
+          "observed": 74352,
+          "weight": 8
+        },
+        {
+          "label": "5",
+          "expected": 74766.3551401869,
+          "observed": 74632,
+          "weight": 8
+        },
+        {
+          "label": "6",
+          "expected": 74766.3551401869,
+          "observed": 74642,
+          "weight": 8
+        },
+        {
+          "label": "7",
+          "expected": 74766.3551401869,
+          "observed": 74955,
+          "weight": 8
+        },
+        {
+          "label": "8",
+          "expected": 74766.3551401869,
+          "observed": 74895,
+          "weight": 8
+        },
+        {
+          "label": "9",
+          "expected": 74766.3551401869,
+          "observed": 75008,
+          "weight": 8
+        },
+        {
+          "label": "10",
+          "expected": 74766.3551401869,
+          "observed": 74774,
+          "weight": 8
+        },
+        {
+          "label": "11",
+          "expected": 74766.3551401869,
+          "observed": 74605,
+          "weight": 8
+        },
+        {
+          "label": "12",
+          "expected": 74766.3551401869,
+          "observed": 75018,
+          "weight": 8
+        },
+        {
+          "label": "13",
+          "expected": 37383.17757009345,
+          "observed": 37348,
+          "weight": 4
+        },
+        {
+          "label": "14",
+          "expected": 0,
+          "observed": 0,
+          "weight": 0
+        },
+        {
+          "label": "15",
+          "expected": 9345.794392523363,
+          "observed": 9301,
+          "weight": 1
+        },
+        {
+          "label": "16",
+          "expected": 18691.588785046726,
+          "observed": 18578,
+          "weight": 2
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 37483,
+          "expected": 37383.17757009345
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 75028,
+          "expected": 74766.3551401869
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 74578,
+          "expected": 74766.3551401869
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 74803,
+          "expected": 74766.3551401869
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 74352,
+          "expected": 74766.3551401869
+        },
+        {
+          "lo": "5",
+          "hi": "5",
+          "observed": 74632,
+          "expected": 74766.3551401869
+        },
+        {
+          "lo": "6",
+          "hi": "6",
+          "observed": 74642,
+          "expected": 74766.3551401869
+        },
+        {
+          "lo": "7",
+          "hi": "7",
+          "observed": 74955,
+          "expected": 74766.3551401869
+        },
+        {
+          "lo": "8",
+          "hi": "8",
+          "observed": 74895,
+          "expected": 74766.3551401869
+        },
+        {
+          "lo": "9",
+          "hi": "9",
+          "observed": 75008,
+          "expected": 74766.3551401869
+        },
+        {
+          "lo": "10",
+          "hi": "10",
+          "observed": 74774,
+          "expected": 74766.3551401869
+        },
+        {
+          "lo": "11",
+          "hi": "11",
+          "observed": 74605,
+          "expected": 74766.3551401869
+        },
+        {
+          "lo": "12",
+          "hi": "12",
+          "observed": 75018,
+          "expected": 74766.3551401869
+        },
+        {
+          "lo": "13",
+          "hi": "13",
+          "observed": 37348,
+          "expected": 37383.17757009345
+        },
+        {
+          "lo": "15",
+          "hi": "15",
+          "observed": 9301,
+          "expected": 9345.794392523363
+        },
+        {
+          "lo": "16",
+          "hi": "16",
+          "observed": 18578,
+          "expected": 18691.588785046726
+        }
+      ],
+      "chi2": 8.031658250000001,
+      "df": 15,
+      "p": 0.9225072082186807
+    },
+    {
+      "title": "UNO 111 · mazziere",
+      "total": 4,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 250000,
+          "observed": 249364,
+          "weight": 1
+        },
+        {
+          "label": "1",
+          "expected": 250000,
+          "observed": 250570,
+          "weight": 1
+        },
+        {
+          "label": "2",
+          "expected": 250000,
+          "observed": 250489,
+          "weight": 1
+        },
+        {
+          "label": "3",
+          "expected": 250000,
+          "observed": 249577,
+          "weight": 1
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 249364,
+          "expected": 250000
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 250570,
+          "expected": 250000
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 250489,
+          "expected": 250000
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 249577,
+          "expected": 250000
+        }
+      ],
+      "chi2": 4.589784,
+      "df": 3,
+      "p": 0.20442021554874235
+    },
+    {
+      "title": "UNO 112 · +4 in mano",
+      "total": 36227890512,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 769661.6549827559,
+          "observed": 769456,
+          "weight": 27883218168
+        },
+        {
+          "label": "1",
+          "expected": 211279.6699952663,
+          "observed": 211530,
+          "weight": 7654216752
+        },
+        {
+          "label": "2",
+          "expected": 18461.330387935894,
+          "observed": 18396,
+          "weight": 668815056
+        },
+        {
+          "label": "3",
+          "expected": 591.7093073056376,
+          "observed": 612,
+          "weight": 21436380
+        },
+        {
+          "label": "4",
+          "expected": 5.635326736244167,
+          "observed": 6,
+          "weight": 204156
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 769456,
+          "expected": 769661.6549827559
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 211530,
+          "expected": 211279.6699952663
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 18396,
+          "expected": 18461.330387935894
+        },
+        {
+          "lo": "3",
+          "hi": "4",
+          "observed": 618,
+          "expected": 597.3446340418818
+        }
+      ],
+      "chi2": 1.296972966679991,
+      "df": 3,
+      "p": 0.7298520005983982
+    },
+    {
+      "title": "UNO 112 · prima carta",
+      "total": 108,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 37037.03703703704,
+          "observed": 36969,
+          "weight": 4
+        },
+        {
+          "label": "1",
+          "expected": 74074.07407407407,
+          "observed": 74192,
+          "weight": 8
+        },
+        {
+          "label": "2",
+          "expected": 74074.07407407407,
+          "observed": 74218,
+          "weight": 8
+        },
+        {
+          "label": "3",
+          "expected": 74074.07407407407,
+          "observed": 73709,
+          "weight": 8
+        },
+        {
+          "label": "4",
+          "expected": 74074.07407407407,
+          "observed": 74218,
+          "weight": 8
+        },
+        {
+          "label": "5",
+          "expected": 74074.07407407407,
+          "observed": 74773,
+          "weight": 8
+        },
+        {
+          "label": "6",
+          "expected": 74074.07407407407,
+          "observed": 73992,
+          "weight": 8
+        },
+        {
+          "label": "7",
+          "expected": 74074.07407407407,
+          "observed": 73827,
+          "weight": 8
+        },
+        {
+          "label": "8",
+          "expected": 74074.07407407407,
+          "observed": 73875,
+          "weight": 8
+        },
+        {
+          "label": "9",
+          "expected": 74074.07407407407,
+          "observed": 73752,
+          "weight": 8
+        },
+        {
+          "label": "10",
+          "expected": 74074.07407407407,
+          "observed": 74289,
+          "weight": 8
+        },
+        {
+          "label": "11",
+          "expected": 74074.07407407407,
+          "observed": 73967,
+          "weight": 8
+        },
+        {
+          "label": "12",
+          "expected": 74074.07407407407,
+          "observed": 74203,
+          "weight": 8
+        },
+        {
+          "label": "13",
+          "expected": 37037.03703703704,
+          "observed": 37108,
+          "weight": 4
+        },
+        {
+          "label": "14",
+          "expected": 0,
+          "observed": 0,
+          "weight": 0
+        },
+        {
+          "label": "15",
+          "expected": 9259.25925925926,
+          "observed": 9112,
+          "weight": 1
+        },
+        {
+          "label": "16",
+          "expected": 27777.777777777777,
+          "observed": 27796,
+          "weight": 3
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 36969,
+          "expected": 37037.03703703704
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 74192,
+          "expected": 74074.07407407407
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 74218,
+          "expected": 74074.07407407407
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 73709,
+          "expected": 74074.07407407407
+        },
+        {
+          "lo": "4",
+          "hi": "4",
+          "observed": 74218,
+          "expected": 74074.07407407407
+        },
+        {
+          "lo": "5",
+          "hi": "5",
+          "observed": 74773,
+          "expected": 74074.07407407407
+        },
+        {
+          "lo": "6",
+          "hi": "6",
+          "observed": 73992,
+          "expected": 74074.07407407407
+        },
+        {
+          "lo": "7",
+          "hi": "7",
+          "observed": 73827,
+          "expected": 74074.07407407407
+        },
+        {
+          "lo": "8",
+          "hi": "8",
+          "observed": 73875,
+          "expected": 74074.07407407407
+        },
+        {
+          "lo": "9",
+          "hi": "9",
+          "observed": 73752,
+          "expected": 74074.07407407407
+        },
+        {
+          "lo": "10",
+          "hi": "10",
+          "observed": 74289,
+          "expected": 74074.07407407407
+        },
+        {
+          "lo": "11",
+          "hi": "11",
+          "observed": 73967,
+          "expected": 74074.07407407407
+        },
+        {
+          "lo": "12",
+          "hi": "12",
+          "observed": 74203,
+          "expected": 74074.07407407407
+        },
+        {
+          "lo": "13",
+          "hi": "13",
+          "observed": 37108,
+          "expected": 37037.03703703704
+        },
+        {
+          "lo": "15",
+          "hi": "15",
+          "observed": 9112,
+          "expected": 9259.25925925926
+        },
+        {
+          "lo": "16",
+          "hi": "16",
+          "observed": 27796,
+          "expected": 27777.777777777777
+        }
+      ],
+      "chi2": 15.6091535,
+      "df": 15,
+      "p": 0.4084919801924485
+    },
+    {
+      "title": "UNO 112 · mazziere",
+      "total": 4,
+      "cells": [
+        {
+          "label": "0",
+          "expected": 250000,
+          "observed": 250465,
+          "weight": 1
+        },
+        {
+          "label": "1",
+          "expected": 250000,
+          "observed": 250264,
+          "weight": 1
+        },
+        {
+          "label": "2",
+          "expected": 250000,
+          "observed": 250047,
+          "weight": 1
+        },
+        {
+          "label": "3",
+          "expected": 250000,
+          "observed": 249224,
+          "weight": 1
+        }
+      ],
+      "bins": [
+        {
+          "lo": "0",
+          "hi": "0",
+          "observed": 250465,
+          "expected": 250000
+        },
+        {
+          "lo": "1",
+          "hi": "1",
+          "observed": 250264,
+          "expected": 250000
+        },
+        {
+          "lo": "2",
+          "hi": "2",
+          "observed": 250047,
+          "expected": 250000
+        },
+        {
+          "lo": "3",
+          "hi": "3",
+          "observed": 249224,
+          "expected": 250000
+        }
+      ],
+      "chi2": 3.561224,
+      "df": 3,
+      "p": 0.31290795439305497
+    }
+  ]
+}

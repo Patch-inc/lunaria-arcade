@@ -1,3 +1,4 @@
+import {randomIndex} from './deck.mjs';
 import {currentRound} from './lounge.mjs';
 import {attachTable} from './table-presence.mjs';
 import {roomRequest} from './room-transport.mjs';
@@ -75,9 +76,9 @@ function networkInfo(s){return s.transport?{transport:s.transport,roomCode:s.roo
 function projection(s,id){
   const board=s.state ? (cardRules[s.game]?cardRules[s.game].view(s.state,id):DUELS.includes(s.game)?duelView(s.state,id):s.game==='blackjack'?viewBJ(s.state,id):pokerView(s.state,id)) : null;
   const hostSide=s.black?1:0;
-  return {game:s.game,mode:s.mode,me:id,...networkInfo(s),...(sized(s.game)?{variant:s.variant,players:s.players??2}:{}),
+  return {game:s.game,mode:s.mode==='host'&&id!=='p0'?'guest':s.mode,me:id,...networkInfo(s),...(sized(s.game)?{variant:s.variant,players:s.players??2}:{}),
     ...(s.game==='backgammon'?{bgSide:board?.you??(id==='p0'?hostSide:1-hostSide)}:{}),
-    host:'p0',rev:s.rev,phase:s.phase,board,...(s.mode==='host' && id!=='p0'?{ack:s.ack}:{}),seats:s.seats.map(p=>({...p})),invite:s.invite||''};
+    host:'p0',rev:s.rev,phase:s.phase,board,...(s.mode==='host' && id!=='p0'?{ack:s.ack}:{}),seats:s.seats.map(p=>({...p})),...(id==='p0'?{invite:s.invite||''}:{})};
 }
 // Do not lock a disconnected guest into a new hand before they reconnect.
 // Preserve the existing option to start a LAN table using bots.
@@ -129,8 +130,7 @@ function assignAvatars(seats) {
     if(index>=0)available.splice(index,1);else missing.push(p);
   }
   for(const p of missing){
-    const u=crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;
-    p.avatar=available.splice(Math.floor(u*available.length),1)[0];
+    p.avatar=available.splice(randomIndex(available.length),1)[0];
   }
 }
 function roster(s,guests) {
@@ -222,7 +222,7 @@ function startSession(game,joinRoom,onChange){
         s.pending.seq=ack.seq;remember();
       }
       const r=await request({op:'sync',room:s.room,id:s.id,token:s.token});
-      if(r.view){
+      if(r.view?.me===s.id&&r.view.game===game){
         s.view=r.view;
         if(s.pending && (r.view.ack>=s.pending.seq || r.view.rev!==s.pending.command.rev))delete s.pending;
       }
@@ -249,7 +249,7 @@ function startSession(game,joinRoom,onChange){
         }
       }else if(p && ((p.bot && Date.now()-s.turnAt>=botDelay)||(!DUELS.includes(game) && ((!p.online && Date.now()-s.turnAt>35000)||p.left)))){
         const board=projection(s,id).board;
-        const move=p.bot?(DUELS.includes(game)?duelBot(board,s.level):game==='blackjack'?blackjackBot(board,s.level):pokerBot(board,Math.random,s.level)):{type:game==='blackjack'?'stand':!p.left&&board.actions?.check?'check':'fold'};
+        const move=p.bot?(DUELS.includes(game)?duelBot(board,s.level):game==='blackjack'?blackjackBot(board,s.level):pokerBot(board,undefined,s.level)):{type:game==='blackjack'?'stand':!p.left&&board.actions?.check?'check':'fold'};
         if(makeMove(s,id,{rev:s.rev,move}))remember();
       }
     }

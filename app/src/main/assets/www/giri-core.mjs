@@ -50,8 +50,6 @@ export function forbiddenCount(g){
 function draw(g){
   if(!g.bag.length){
     g.bag=shuffledDeck(1,g.size);
-    const i=g.bag.length-1;
-    if(g.bag[i]===g.last)[g.bag[0],g.bag[i]]=[g.bag[i],g.bag[0]];
   }
   g.last=g.bag.pop();g.serial++;
 }

@@ -1,3 +1,4 @@
+import {randomIndex as secureBelow,shuffleInPlace} from './deck.mjs';
 // Six-deck, US hole-card blackjack. Keep the shoe and this state at the host.
 const SHOE_SIZE = 312;
 const MAX_HANDS = 4;
@@ -11,19 +12,11 @@ export function bjValue(cards) {
 function natural(hand) {
   return !hand.split && hand.cards.length === 2 && bjValue(hand.cards).total === 21;
 }
-function secureBelow(n) {
-  const x = new Uint32Array(1), limit = 4294967296 - (4294967296 % n);
-  do { globalThis.crypto.getRandomValues(x); } while (x[0] >= limit);
-  return x[0] % n;
-}
 function fillShoe(t) {
-  const shoe = Array.from({length:SHOE_SIZE}, (_, i) => i % 52);
-  for (let i = shoe.length - 1; i > 0; i--) {
-    const j = (t.randomInt ?? secureBelow)(i + 1);
-    if (!Number.isInteger(j) || j < 0 || j > i) throw Error('invalid_rng');
-    [shoe[i], shoe[j]] = [shoe[j], shoe[i]];
-  }
-  t.shoe = shoe;
+  // Shuffle physical IDs before mapping the six copies to the visible faces.
+  const cards = new Array(SHOE_SIZE);
+  for (let i=0;i<cards.length;i++) cards[i]=i;
+  t.shoe = shuffleInPlace(cards,t.randomInt ?? secureBelow).map(id=>id%52);
   t.shoeNo++;
 }
 function checkIds(ids) {
@@ -89,12 +82,24 @@ export function restoreBJ(t) {
   if (changed) advance(t);
   return changed;
 }
+// Even with four hands per seat, the count is sufficient for every
+// possible remaining composition. Before each hand's final card it can
+// hold at most 20 hard points (dealer: 16). Six decks contain only 24
+// cards of each low rank. The cheapest possible prefix bounds its length.
+function reserve(seats){
+  const hands=MAX_HANDS*seats;
+  let budget=20*hands+16, count=0;
+  for(let value=1;budget>=value;value++){
+    const cards=Math.min(24,Math.floor(budget/value));
+    count+=cards; budget-=cards*value;
+  }
+  return count+hands+1;
+}
 export function nextBJ(t, ids = t.seats.map(s => s.id)) {
   if (t.phase !== 'waiting' && t.phase !== 'result') throw Error('hand_in_progress');
   checkIds(ids);
-  // Each final hand uses at most 30 hard points even after its bust card.
-  // This reserve guarantees we never need to refill partway through a round.
-  if (t.shoe.length <= t.cut || t.shoe.reduce((sum,c) => sum + pip(c), 0) <= 30 * (MAX_HANDS*ids.length+1)) fillShoe(t);
+  // The cut decision must never inspect values in the undealt shoe.
+  if (t.shoe.length <= t.cut || t.shoe.length < reserve(ids.length)) fillShoe(t);
   const scores = new Map(t.seats.map(s => [s.id, s.score]));
   t.seats = ids.map(id => seat(id, scores.get(id)));
   t.dealer = []; t.si = 0; t.hi = 0; t.round++; t.phase = 'playing';

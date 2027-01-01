@@ -1,6 +1,7 @@
 import {openQuickGuide} from './guide-shell.mjs';
 import {root,t,safe,locale,icon,button,openSheet,dialog,read,save,say} from './ui.mjs';
 import {SIZE,MODES,SHAPES,canPlay,project,play,isOver,newRound,validRound} from './prisma-core.mjs';
+import {gripFor,dragTarget,dragPose,tapTarget} from './prisma-placement.mjs';
 import {puzzleMenu} from './sudoku-menu.mjs';
 import {unlockAudio,playPrismaSound} from './game-audio.mjs';
 
@@ -149,8 +150,9 @@ export function prismaScreen(changeMode) {
   function preview(x,y) {
     if (selected===null||over) {clearPreview();return;}
     if (hover?.x===x&&hover?.y===y&&hover?.slot===selected) return;
-    clearPreview();hover={x,y,slot:selected};
+    clearPreview();
     const piece=round.hand[selected],shape=SHAPES.get(piece.shape),result=project(round.board,piece,x,y);
+    hover={x,y,slot:selected,valid:!!result};
     const touched=new Set();
     for (const c of shape.cells) {
       const cx=x+c.x,cy=y+c.y;
@@ -165,8 +167,7 @@ export function prismaScreen(changeMode) {
   }
   function anchorAt(i) {
     if(selected===null) return null;
-    const {anchor}=SHAPES.get(round.hand[selected].shape);
-    return {x:i%SIZE-anchor.x,y:Math.floor(i/SIZE)-anchor.y};
+    return tapTarget(SHAPES.get(round.hand[selected].shape),i);
   }
   function showMove(result) {
     const {placed,lines}=result;
@@ -230,54 +231,77 @@ export function prismaScreen(changeMode) {
     if(selected===null) {notice(t('prPick'));return;}
     const pos=anchorAt(i);commit(selected,pos.x,pos.y);
   }
-  function targetFrom(e) {
-    const rect=board.getBoundingClientRect(),cw=rect.width/SIZE,ch=rect.height/SIZE,
-      shape=SHAPES.get(round.hand[drag.slot].shape);
-    // Keep the centre of the preview above a fingertip; keep a mouse over the piece itself.
-    const lift=e.pointerType==='mouse'?0:ch*(.65+shape.h/2);
-    const px=e.clientX-rect.left,py=e.clientY-rect.top-lift;
-    if(px<0||px>rect.width||e.clientY<rect.top-ch*.3||e.clientY>rect.bottom+(e.pointerType==='mouse'?0:ch*1.05)) return null;
-    return {x:clamp(Math.round(px/cw-shape.w/2),0,SIZE-shape.w),
-      y:clamp(Math.round(py/ch-shape.h/2),0,SIZE-shape.h)};
+  function cancelDrag(){
+    if(drag){abandonDrag();clearPreview();}
   }
   slots.forEach((control,slot)=>{
+    // A real pointer gesture chooses on down. Its compatibility click must
+    // never select the freshly dealt replacement in the same slot.
     let swallowClick=false;
-    control.onclick=e=>{if(swallowClick&&e.detail!==0){swallowClick=false;return;}choose(slot);};
+    control.onclick=e=>{
+      if(swallowClick&&e.detail!==0){swallowClick=false;return;}
+      if(!drag)choose(slot);
+    };
     control.onpointerdown=e=>{
       if(e.button!==0||!e.isPrimary||drag||over||!round.hand[slot]) return;
-      swallowClick=false;choose(slot);
+      const shape=SHAPES.get(round.hand[slot].shape);
+      const mini=control.querySelector('.ps-mini').getBoundingClientRect();
+      const grip=gripFor(shape,board.getBoundingClientRect(),mini,e);
+      swallowClick=false;
       try {control.setPointerCapture(e.pointerId);} catch {return;}
-      drag={id:e.pointerId,button:control,slot,startX:e.clientX,startY:e.clientY,moving:false};
+      drag={id:e.pointerId,button:control,slot,grip,moving:false,travel:0};
+      choose(slot);
     };
     control.onpointermove=e=>{
       if(!drag||drag.id!==e.pointerId) return;
-      if(!drag.moving && Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<6) return;
-      if (!drag.moving) {
-        drag.moving=true;el.classList.add('ps-dragging');floater.innerHTML=miniShape(round.hand[slot]);
+      const {grip:g}=drag;
+      drag.travel=Math.max(drag.travel,Math.hypot(e.clientX-g.startX,e.clientY-g.startY));
+      if(!drag.moving){
+        if(drag.travel<(g.touch?6:3))return;
+        drag.moving=true;
+        clearTurnEffects();
+        el.classList.add('ps-dragging');
+        floater.innerHTML=miniShape(round.hand[slot]);
+        const stone=floater.firstElementChild;
+        stone.style.setProperty('--pitch-x',g.dx+'px');
+        stone.style.setProperty('--pitch-y',g.dy+'px');
+        floater.hidden=false;
       }
-      const pos=targetFrom(e);
-      floater.hidden=Boolean(pos);
-      if(pos) preview(pos.x,pos.y);
-      else {
-        clearPreview();
-        floater.style.left=e.clientX+'px';floater.style.top=(e.clientY-(e.pointerType==='mouse'?0:32))+'px';
-      }
+      const pos=dragTarget(round.board,g,e,hover);
+      if(pos)preview(pos.x,pos.y);
+      else if(hover)clearPreview();
+      // No DOM measurements, timer or tween between pointermove and preview.
+      const layer=floater.firstElementChild;
+      const {left,top,sx,sy}=dragPose(g,e,pos,drag.travel);
+      layer.style.transform='translate3d('+left+'px,'+top+'px,0) scale('+sx+','+sy+')';
+      layer.classList.toggle('ps-aligned',Boolean(pos));
+      layer.classList.toggle('ps-collision',Boolean(pos&&!pos.valid));
     };
     control.onpointerup=e=>{
       if(!drag||drag.id!==e.pointerId) return;
-      const moving=drag.moving,pos=moving?targetFrom(e):null;
+      // The final sample on release can differ from the last pointermove.
+      // Commit only the visible, already projected ghost, with no second hit test.
+      const pos=drag.moving&&hover?.slot===slot?hover:null;
       swallowClick=true;abandonDrag();
-      if(pos) commit(slot,pos.x,pos.y);else if(moving)clearPreview();
+      if(pos?.valid)commit(slot,pos.x,pos.y);
+      else if(pos){clearPreview();notice(t('prInvalid'));}
     };
     control.onpointercancel=control.onlostpointercapture=e=>{
-      if(drag?.id===e.pointerId) {swallowClick=true;abandonDrag();clearPreview();}
+      if(drag?.id===e.pointerId){swallowClick=true;cancelDrag();}
     };
   });
   function trackFocus(i,move=false) {
     cells[focusIndex].tabIndex=-1;focusIndex=i;cells[i].tabIndex=over?-1:0;
     if(move) cells[i].focus({preventScroll:true});
   }
+  board.onpointerdown=e=>{
+    if(drag||selected===null||over||!e.isPrimary||e.button!==0)return;
+    const cell=e.target.closest('.ps-cell');
+    if(cell){const pos=anchorAt(Number(cell.dataset.i));preview(pos.x,pos.y);}
+  };
+  board.onpointercancel=()=>{if(!drag)clearPreview();};
   board.onclick=e=>{
+    if(drag)return;
     const cell=e.target.closest('.ps-cell');
     if(cell&&!over) {const i=Number(cell.dataset.i);trackFocus(i);tapCell(i);}
   };
@@ -286,13 +310,13 @@ export function prismaScreen(changeMode) {
     const cell=e.target.closest('.ps-cell');if(cell){const pos=anchorAt(Number(cell.dataset.i));preview(pos.x,pos.y);}
   };
   board.onpointerleave=()=>{if(!drag)clearPreview();};
-  board.onfocusin=e=>{
-    const cell=e.target.closest('.ps-cell');if(!cell||over)return;
+  board.addEventListener('focusin',e=>{
+    const cell=e.target.closest('.ps-cell');if(!cell||drag||over)return;
     const i=Number(cell.dataset.i);trackFocus(i);const pos=anchorAt(i);if(pos)preview(pos.x,pos.y);
-  };
-  board.onfocusout=e=>{if(!board.contains(e.relatedTarget)&&!drag)clearPreview();};
+  });
+  board.addEventListener('focusout',e=>{if(!board.contains(e.relatedTarget)&&!drag)clearPreview();});
   board.onkeydown=e=>{
-    if(over||!e.target.closest('.ps-cell')) return;
+    if(over||drag||!e.target.closest('.ps-cell')) return;
     const x=focusIndex%SIZE,y=Math.floor(focusIndex/SIZE);
     const steps={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
     if(steps[e.key]){e.preventDefault();const [dx,dy]=steps[e.key];trackFocus(clamp(y+dy,0,7)*SIZE+clamp(x+dx,0,7),true);}
@@ -301,7 +325,7 @@ export function prismaScreen(changeMode) {
   };
   // With a selected tray button, arrows or Enter take keyboard users directly to the grid.
   for(const control of slots) control.onkeydown=e=>{
-    if(!['ArrowUp','ArrowDown','Enter',' '].includes(e.key)||control.disabled)return;
+    if(drag||!['ArrowUp','ArrowDown','Enter',' '].includes(e.key)||control.disabled)return;
     e.preventDefault();choose(Number(control.dataset.slot));trackFocus(focusIndex,true);
   };
   el.querySelector('.ps-mode-link').onclick=changeMode;
@@ -316,7 +340,15 @@ export function prismaScreen(changeMode) {
   };
   again.onclick=restart;
   function onStorage(e) {if(e.key==='lunaria.'+stateKey(mode)&&e.newValue!==savedText)loadRound();}
+  function onEscape(e){if(e.key==='Escape')cancelDrag();}
+  const resetEvents=['blur','resize','scroll','pagehide'];
+  for(const name of resetEvents)window.addEventListener(name,cancelDrag,{passive:true});
+  window.addEventListener('keydown',onEscape);
   window.addEventListener('storage',onStorage);
   loadRound();
-  return ()=>{window.removeEventListener('storage',onStorage);abandonDrag();resetEffects();};
+  return ()=>{
+    for(const name of resetEvents)window.removeEventListener(name,cancelDrag);
+    window.removeEventListener('keydown',onEscape);
+    window.removeEventListener('storage',onStorage);abandonDrag();resetEffects();
+  };
 }

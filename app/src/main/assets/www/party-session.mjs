@@ -1,3 +1,4 @@
+import {secureUnit} from './deck.mjs';
 import {attachTable} from './table-presence.mjs';
 import {roomRequest} from './room-transport.mjs';
 import {savedGuestNonce,forgetGuest} from './guest-seat.mjs';
@@ -12,7 +13,7 @@ function local(){
   try{
     const v=JSON.parse(localStorage.getItem(saved));
     if(v?.mode==='local'&&Array.isArray(v.seats)&&v.board?.players?.length&&valid(v.board)){
-      v.board.random=Math.random;
+      v.board.random=secureUnit;
       return v;
     }
   }catch{}
@@ -56,7 +57,7 @@ function projection(s,me){
 function open(room,render){
   return attachTable(gameId,room,render,session);
 }
-function session(game,joinRoom,render,send=roomRequest,now=Date.now){
+function session(game,joinRoom,render,send=roomRequest,now=Date.now,source=secureUnit){
   let s=null,timer,active=true,queue=Promise.resolve(),error='',last='',published='',moveAt=0;
   function view(){
     if(!s)return null;
@@ -151,7 +152,7 @@ function session(game,joinRoom,render,send=roomRequest,now=Date.now){
     await publish();
   }
   function begin(){
-    s.board=beginGame(s.seats,s.options,s.custom,Math.random,s.board);
+    s.board=beginGame(s.seats,s.options,s.custom,source,s.board);
     s.revision++;commit();
   }
   async function start(mode,cfg={}){

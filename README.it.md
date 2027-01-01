@@ -1,33 +1,27 @@
 # Lunaria Arcade
 
-[English](README.md) · **Italiano** · Versione 1.22.0 · Android e web
+[English](README.md) · **Italiano** · Versione 1.23.0 · Android e web
 
 Ho creato Lunaria Arcade con l’aiuto dell’intelligenza artificiale, usando **ChatGPT e OpenAI Codex**. Volevo poter fare un Sudoku da solo, passare il telefono a un amico per una partita a Backgammon o riunire più persone per giocare a carte. Ho raccolto **28 giochi** in una sola schermata, con guide illustrate e un’interfaccia in **18 lingue**.
 
-[**Gioca online**](https://patch-inc.github.io/lunaria-arcade/) · [Scarica HTML](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.22.0/Lunaria-Arcade-1.22.0-offline.html) · [APK Android di prova](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.22.0/Lunaria-Arcade-1.22.0-prova.apk) · [Note e checksum](https://github.com/Patch-inc/lunaria-arcade/releases/tag/v1.22.0)
+[**Gioca online**](https://patch-inc.github.io/lunaria-arcade/) · [Scarica HTML](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/Lunaria-Arcade-1.23.0-offline.html) · [APK Android di prova](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/Lunaria-Arcade-1.23.0-prova.apk) · [Note di rilascio](https://github.com/Patch-inc/lunaria-arcade/releases/tag/v1.23.0) · [Impronte SHA-256](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/SHA256SUMS.txt)
 
 <p align="center">
-  <img src="screenshots/games.png" width="31%" alt="Sala giochi">
-  <img src="screenshots/backgammon.png" width="31%" alt="Backgammon in due">
-  <img src="screenshots/sudoku.png" width="31%" alt="Sudoku">
+  <img src="screenshots/games.png" width="24%" alt="Sala giochi">
+  <img src="screenshots/prisma.png" width="24%" alt="Prisma e anteprima di posizionamento">
+  <img src="screenshots/backgammon.png" width="24%" alt="Backgammon in due">
+  <img src="screenshots/sudoku.png" width="24%" alt="Sudoku">
 </p>
 
-## Novità della 1.22.0
+## Novità della 1.23.0
 
-**Nearby su Android.** Ho corretto un problema con il permesso Wi-Fi che su Android 16 poteva bloccare **Crea sala** anche dopo aver concesso tutte le autorizzazioni richieste. Aggiorna entrambi i telefoni prima di riprovare. Se l’avvio fallisce per un problema temporaneo, Lunaria riprova una volta e ti indica cosa controllare se il collegamento continua a non riuscire.
+**Prisma.** Ho corretto un salto del pezzo che poteva spostarlo di una casella al rilascio. Trascinalo sulla griglia e guarda le celle colorate sopra il dito. Il pezzo andrà proprio lì. Se compaiono le strisce rosse puoi lasciarlo e riprovare senza perdere la mossa.
 
-**18 lingue offline.** Ho rivisto nomi dei giochi, punteggi, istruzioni e messaggi di risultato, comprese le guide illustrate. Ogni giocatore può scegliere la propria lingua. Le finestre di collegamento di Lunaria usano la lingua scelta nell’app. Le richieste di autorizzazione di Android seguono la lingua del sistema.
+Ho anche riequilibrato i tre livelli. Le prossime forme dipendono soltanto dal livello e dal numero di pezzi che hai già posizionato. Possono arrivare due pezzi identici e, se riempi troppo la griglia, potresti restare senza mosse.
 
-[Scarica la guida in italiano](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.22.0/Lunaria-Arcade-1.22.0-anteprima.html) oppure [la versione inglese](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.22.0/Lunaria-Arcade-1.22.0-preview.html) e aprila nel browser. Per provare Nearby serve l’APK Android.
+**Giochi di carte.** Nel poker italiano ho corretto un problema legato all’ordine dei posti. Se al cambio si esaurisce il mazzo, il gioco ora considera gli scarti di tutti senza restituire a nessuno le proprie carte. Nel Blackjack, prima di ogni mano, il gioco decide se sostituire il sabot in base ai posti al tavolo e al numero di carte rimaste. I valori delle carte coperte non incidono più sulla decisione.
 
-<details>
-<summary>Quattro in fila in sette mosse nella prova Nearby su Android 16</summary>
-
-<img src="screenshots/nearby.png" width="300" alt="Quattro in fila in sette mosse nella prova Nearby su Android 16">
-
-Il risultato sul primo dei due emulatori Android. Google Play Services ha usato Wi-Fi Direct, con i dati mobili spenti e senza una rete Wi-Fi condivisa.
-
-</details>
+Scarica il [rapporto completo in italiano](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/Lunaria-Arcade-1.23.0-rapporto.html) o la [sintesi inglese](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/Lunaria-Arcade-1.23.0-report.html) e aprilo nel browser per esplorare i controlli di Prisma e le prove sulle carte.
 
 ## La prima partita
 
@@ -47,7 +41,7 @@ La [guida di Backgammon della versione 1.21.1](https://github.com/Patch-inc/luna
 | Su un telefono o tablet Android | Usa l’APK di prova su Android 9 o successivo con Android System WebView aggiornato. Puoi anche ospitare un tavolo Wi-Fi o collegarti tramite Nearby. |
 | Su più dispositivi collegati alla stessa rete locale | Ospita la partita dall’app Android o dal server Python descritto più avanti. Gli amici possono aprire l’invito nel browser, anche su iPhone. |
 
-L’APK fornito è una **versione di prova** (`it.lunaria.arcade.debug`, versione `1.22.0-debug`, codice 35). Se hai installato la 1.21.1 di prova, apri il nuovo APK e scegli **Aggiorna** per conservare i salvataggi. Se Android propone un’installazione separata, controlla prima l’edizione e la firma. Una compilazione sul tuo computer può avere una firma diversa. Per ritrovare i salvataggi sul web usa lo stesso browser e lo stesso indirizzo.
+L’APK fornito è una **versione di prova** (`it.lunaria.arcade.debug`, versione `1.23.0-debug`, codice 36). Se hai installato la 1.22.0 di prova, apri il nuovo APK e scegli **Aggiorna** per conservare i salvataggi. Sotto l’icona ora trovi **Lunaria Arcade**. Il numero di versione è nelle informazioni dell’app. Se Android propone un’installazione separata, controlla prima l’edizione e la firma. Una compilazione sul tuo computer può avere una firma diversa. Per ritrovare i salvataggi sul web usa lo stesso browser e lo stesso indirizzo.
 
 ## Tutti i 28 giochi
 
@@ -73,11 +67,20 @@ Le fiches e i punti sono virtuali. Cards Against Humanity contiene materiale esp
 
 ### Nearby su due telefoni Android
 
-1. Installa l’**APK 1.22.0** su entrambi i telefoni e controlla che Google Play Services sia disponibile. Attiva Bluetooth e Wi-Fi e consenti a Lunaria di accedere ai dispositivi nelle vicinanze. Si può giocare senza router, hotspot o dati mobili.
+1. Installa l’**APK 1.23.0** su entrambi i telefoni e controlla che Google Play Services sia disponibile. Attiva Bluetooth e Wi-Fi e consenti a Lunaria di accedere ai dispositivi nelle vicinanze. Si può giocare senza router, hotspot o dati mobili.
 2. Apri **Sala amici → Nearby** su entrambi i telefoni. Chi ospita tocca **Crea sala**. L’altra persona sceglie **Cerca partite vicine** e seleziona la sigla di sei caratteri che compare sul primo telefono.
 3. A questo punto compare un codice numerico diverso dalla sigla della sala. Confrontalo sui due schermi e conferma solo se i numeri coincidono. Quando la sala indica **2 / 8**, chi ospita tocca **Scegli un gioco**.
 
 Se la creazione o la ricerca si interrompe, leggi il messaggio in alto. Distingue fra autorizzazioni mancanti, Wi-Fi o Bluetooth disattivati, impostazioni di posizione e problemi con Google Play Services. Il permesso Wi-Fi corretto nella 1.22.0 è incluso nell’APK e non richiede un interruttore separato.
+
+<details>
+<summary>Versione 1.22.0 · Quattro in fila in sette mosse nella prova Nearby su Android 16</summary>
+
+<img src="screenshots/nearby.png" width="300" alt="Quattro in fila in sette mosse nella prova Nearby su Android 16">
+
+Il risultato sul primo dei due emulatori Android. Google Play Services ha usato Wi-Fi Direct, con i dati mobili spenti e senza una rete Wi-Fi condivisa. [Scarica la guida alla 1.22.0](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.22.0/Lunaria-Arcade-1.22.0-anteprima.html).
+
+</details>
 
 ### Wi-Fi su una rete condivisa
 
@@ -131,9 +134,11 @@ Con Node.js 22 o successivo puoi eseguire i [test](tests/) dalla cartella princi
 node --test tests/*.test.mjs
 ```
 
-Il [resoconto della 1.22.0](VERIFICHE.md) riporta **412 test Node.js superati** e una compilazione Android riuscita con 0 errori e 13 avvisi di Lint. Due emulatori Android 16 hanno completato una partita a Quattro in fila in sette mosse tramite Wi-Fi Direct, con dati mobili spenti e senza una rete Wi-Fi condivisa. Entrambi hanno poi aperto Backgammon nella stessa sala senza ricollegarsi.
+Il [resoconto della 1.23.0](VERIFICHE.md) riporta **427 test Node.js superati** e una compilazione Android riuscita con 0 errori e 13 avvisi di Lint. Su un emulatore Android 16, dopo l’aggiornamento dalla 1.22.0, una partita a Prisma si è riaperta con lo stesso stato. La schermata iniziale e la guida di Sette e mezzo sono state verificate offline nelle 18 lingue.
 
-Le simulazioni hanno coperto gruppi di due, quattro e otto persone. Portata, latenza e stabilità nelle partite lunghe richiedono ancora [prove su telefoni fisici](COLLAUDO-NEARBY.md). I controlli di impaginazione nelle 18 lingue hanno riguardato lo spazio occupato dai testi nei menu, nelle guide e negli avvisi di connessione. Per valutare la naturalezza di ogni frase serve una revisione madrelingua.
+- **Prisma.** La posizione finale coincideva con l’anteprima in tutti i [336 trascinamenti simulati](PRISMA-TOCCO.md) in Chrome. Le [81.000 partite simulate](PRISMA-BILANCIAMENTO.md) confrontano tre strategie di gioco ai vari livelli. La durata della tua partita dipende dalle tue mosse.
+- **Carte.** Le [verifiche](AUDIT-CARTE.md) coprono [35 milioni di mescolamenti](DISTRIBUZIONI.md) e [32 scenari da un milione di distribuzioni ciascuno](MANI.md). Dopo la correzione per i confronti multipli le frequenze osservate risultano compatibili con le probabilità attese. Scostamenti piccoli potrebbero sfuggire ai test.
+- **Dispositivi.** Per il multiplayer locale ho usato più client Chrome su PC. Restano da verificare il trascinamento su schermi reali e la portata, la latenza e la stabilità di [Nearby tra telefoni](COLLAUDO-NEARBY.md).
 
 ## Come ho usato l’intelligenza artificiale
 
