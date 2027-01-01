@@ -1,3 +1,24 @@
+# Verifiche di Lunaria Arcade 1.24.0
+
+- Completati 450 test JavaScript su 450. Build e lint Android con 0 errori e 13 avvisi. Verificati identificativo, certificato di prova della 1.23.0 e 87 etichette dell’APK. Codice versione 37.
+- Prove su emulatore Android 16 con WebView. Piccolo e grande solitario, zoom, risposta al quiz, avvio contro i bot e scarto. Decodificati tutti e dieci gli MP3 in stereo. Verificati anche i tre tipi di gesto del poker. L’emulatore permette di controllare la riproduzione digitale. Il timbro dell’altoparlante e la vibrazione sul telefono richiedono un ascolto sul dispositivo.
+- In Chrome, controlli della home, della guida e del tavolo a 320, 390 e 970 pixel, compresa la lettura da destra a sinistra. Nel file HTML offline ho provato la rimozione di una coppia, il salvataggio, la ripresa, l’annullamento e una partita a quattro fino alla seconda mano. Le impostazioni musicali sono state provate nelle 18 lingue. La revisione dei testi non equivale a una verifica madrelingua completa.
+- Musica offline su 29 giochi, cambio di brano nel poker, ritorno alla home, volume e interruzione. I dieci brani sono condivisi fra più giochi.
+- Prova di Sala amici con 2 e 4 client Chrome sul server locale. Scarto da ciascun posto umano, passaggio da Mahjong a Scopa senza riconnettersi. In 30 viste ospite il server non ha inviato le mani altrui né l’ordine del muro. Restano da verificare Wi-Fi e Nearby tra dispositivi fisici, la distanza, le interruzioni radio e le sessioni prolungate.
+- Simulazione del motore a quattro con 2.000 mani complete e difficoltà miste. Su 98.628 mosse si sono avute 1.998 vittorie e 2 pareggi. Il campione comprendeva 38 mani di sette coppie e 5 vittorie su un Kong aggiunto.
+
+## Distribuzioni delle tessere
+
+Mahjong usa il mescolamento Fisher–Yates della raccolta con interi casuali da Web Crypto e campionamento per rifiuto. Il controllo si ripete con `node tools/audit-decks.mjs tools/mahjong-results 1000000 mahjong`. Ogni copia fisica ha un identificativo distinto, anche se la faccia coincide con quella di altre copie.
+
+| Schema | Tessere | Mescolamenti | Valore p globale |
+| --- | ---: | ---: | ---: |
+| Compatto | 48 | 1.000.000 | 0,358 |
+| Tavolo | 136 | 1.000.000 | 0,401 |
+| Tartaruga | 144 | 1.000.000 | 0,735 |
+
+Nessuna copia fisica persa o duplicata nei 328 milioni di posizioni controllate e nessuna permutazione intera ripetuta due volte di seguito. Il confronto globale tra tessere e posizioni usa la statistica corretta per le permutazioni con (n−1)² gradi di libertà. Nel campione non sono emersi scostamenti significativi al 5%. Questi test non dimostrano l’assenza di ogni possibile difetto e non garantiscono la risolvibilità del solitario. I risultati grezzi sono in `tools/mahjong-results/`.
+
 # Verifiche di Lunaria Arcade 1.23.0
 
 - Completati 427 test JavaScript su 427. Compilazione Android riuscita, lint con 0 errori e 13 avvisi.

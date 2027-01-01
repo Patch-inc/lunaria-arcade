@@ -5,7 +5,7 @@ export const bubbleTitles = Object.freeze({
   prisma: 'prTitle', pool: 'pool', napoletane: 'napoletane',
   chess: 'chess', battleship: 'battleship', blackjack: 'ctBlackjack',
   poker: 'ctPoker', patience: 'clPatience', burraco: 'burracoPair', giri: 'giri',
-  ramino: 'raminoGroup', machiavelli: 'machiavelli', four:'four', tris:'trisGroup', cah:'cah', uno:'uno'
+  ramino: 'raminoGroup', machiavelli: 'machiavelli', four:'four', tris:'trisGroup', cah:'cah', uno:'uno', mahjong:'mahjong'
 });
 
 const {patience, napoletane, ...directGames} = bubbleTitles;

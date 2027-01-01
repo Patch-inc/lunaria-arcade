@@ -7,7 +7,7 @@ export function inviteURL(text) {
     const local=octets.length===4 && octets.every(n=>Number.isInteger(n)&&n>=0&&n<=255) &&
       (a===10 || a===192&&b===168 || a===172&&b>=16&&b<=31 || a===169&&b===254);
     return local && u.protocol==='http:' && u.port && !u.username && !u.password && u.pathname==='/' && !u.search &&
-      /^#(pool|poker|blackjack|backgammon|briscola|scopa|scopone|tressette|sette|battleship|chess|burraco|giri|canasta|italianpoker|ramino|scala40|machiavelli|four|tris|megatris|cah|uno|lounge)\/join\/[A-Za-z0-9_-]{16,96}$/.test(u.hash) ? u.href : null;
+      /^#(pool|poker|blackjack|backgammon|briscola|scopa|scopone|tressette|sette|battleship|chess|burraco|giri|canasta|mahjong|italianpoker|ramino|scala40|machiavelli|four|tris|megatris|cah|uno|lounge)\/join\/[A-Za-z0-9_-]{16,96}$/.test(u.hash) ? u.href : null;
   } catch {return null;}
 }
 export function enterInvite(text) {

@@ -2,6 +2,12 @@ const rowHeight = Math.sqrt(3) / 2;
 
 export function honeycomb(count) {
   if (!count) return [];
+  if(count===20){
+    // End with a pair of full-width targets. Leave one pitch below the
+    // preceding pair so their labels do not touch while zooming.
+    const bottom=3*rowHeight+1;
+    return [...honeycomb(19).slice(0,18),{x:-.5,y:bottom},{x:.5,y:bottom}];
+  }
   if(count===19){
     // Keep an odd axis through the middle of the phone, with one cap per end.
     return [1,2,3,2,3,2,3,2,1].flatMap((n,i)=>Array.from({length:n},(_,j)=>({x:j-(n-1)/2,y:(i-4)*rowHeight})));

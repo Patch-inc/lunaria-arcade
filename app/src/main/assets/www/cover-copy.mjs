@@ -1,3 +1,4 @@
+import {mahjongText} from './mahjong-text.mjs';
 // Short goals under the game titles. Pool modes have their own goals.
 const copy={
   "it": {
@@ -471,6 +472,7 @@ const copy={
 };
 
 export function coverCopy(game,lang){
+  if(game==='mahjong')return (mahjongText[String(lang).split('-')[0]]||mahjongText.en).objective;
   const words=copy[String(lang).split('-')[0]]||copy.en;
   return Object.hasOwn(words,game)?words[game]:'';
 }

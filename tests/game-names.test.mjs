@@ -8,12 +8,12 @@ import {DUELS} from '../app/src/main/assets/www/duel-core.mjs';
 const strings=JSON.parse(readFileSync(new URL('../app/src/main/assets/www/strings.json',import.meta.url),'utf8'));
 const locales=LANGUAGES.map(([lang])=>lang);
 
-test('the 19 bubbles lead to 28 playable routes with stable identifiers',()=>{
-  assert.equal(Object.keys(bubbleTitles).length,19);
+test('the 20 bubbles lead to 29 playable routes with stable identifiers',()=>{
+  assert.equal(Object.keys(bubbleTitles).length,20);
   assert.deepEqual(Object.keys(gameTitles).sort(),[
-    'word','giri','cah','uno','prisma','sudoku','pool','blackjack','poker','burraco','klondike','spider','ramino','scala40','machiavelli','canasta','italianpoker',...DUELS
+    'mahjong','word','giri','cah','uno','prisma','sudoku','pool','blackjack','poker','burraco','klondike','spider','ramino','scala40','machiavelli','canasta','italianpoker',...DUELS
   ].sort());
-  assert.equal(Object.keys(gameTitles).length,28);
+  assert.equal(Object.keys(gameTitles).length,29);
 });
 
 test('each language has unique game and menu names without the Italian fallback',()=>{

@@ -1,10 +1,10 @@
-# Lunaria Arcade 1.23.0 · Multiplayer
+# Lunaria Arcade 1.24.0 · Multiplayer
 
-L’APK **Lunaria-Arcade-1.23.0-prova.apk** aggiorna la **1.22.0 di prova** con lo stesso identificativo `it.lunaria.arcade.debug` e la stessa firma. Aprilo e scegli **Aggiorna** senza disinstallare l’app. Se hai anche la prova Nearby 1.19.0, quella rimane separata e i suoi dati non vengono trasferiti. Se Android propone una nuova installazione, verifica quale edizione stai usando prima di procedere.
+L’APK **Lunaria-Arcade-1.24.0-prova.apk** aggiorna la **1.23.0 di prova** con lo stesso identificativo `it.lunaria.arcade.debug` e la stessa firma. Aprilo e scegli **Aggiorna** senza disinstallare l’app. Se hai anche la prova Nearby 1.19.0, quella rimane separata e i suoi dati non vengono trasferiti. Se Android propone una nuova installazione, verifica quale edizione stai usando prima di procedere.
 
 ## Nearby su due telefoni Android
 
-1. Aggiorna entrambi alla **1.23.0**. Attiva Bluetooth e Wi-Fi e consenti a Lunaria l’accesso ai **Dispositivi nelle vicinanze**. Non occorre abbinare i telefoni nelle impostazioni, usare i dati mobili, configurare un hotspot o collegarsi allo stesso router.
+1. Aggiorna entrambi alla **1.24.0**. Attiva Bluetooth e Wi-Fi e consenti a Lunaria l’accesso ai **Dispositivi nelle vicinanze**. Non occorre abbinare i telefoni nelle impostazioni, usare i dati mobili, configurare un hotspot o collegarsi allo stesso router.
 2. Sulla home apri **Sala amici → Nearby** su entrambi i telefoni. Una persona sceglie **Crea sala**, l’altra **Cerca partite vicine**. Seleziona la sigla di sei caratteri che vedi sul primo telefono.
 3. Controlla che il nuovo codice numerico sia identico sui due schermi. Solo in quel caso conferma su entrambi. Quando la sala indica **2 / 8**, chi ospita può scegliere il gioco.
 
@@ -29,7 +29,7 @@ La versione 1.22.0 dichiara `CHANGE_WIFI_STATE` anche oltre Android 12L. È un p
 
 La sala resta attiva mentre Lunaria è aperta. Evita di chiudere l’app o la scheda del browser. Il gruppo non sopravvive alla chiusura del processo sul telefono che ospita. Per cambiare da Wi-Fi a Nearby occorre una nuova sala. Le partite aperte dal pulsante di rete di un singolo gioco mantengono gli inviti diretti e non diventano automaticamente una Sala amici.
 
-La sala accoglie fino a 8 persone e supporta 23 giochi. Nei giochi di coppia i posti liberi possono essere completati da bot. In Biliardo si usano due dispositivi. In Taboo il secondo telefono è dell’arbitro. In questi ultimi due giochi l’uscita dal tavolo riporta il gruppo in sala. Il file HTML aperto direttamente dal disco è adatto al gioco locale. Per ospitare via Wi-Fi usa l’APK o il server locale.
+La sala accoglie fino a 8 persone e supporta 24 giochi. Per Mahjong aggiorna tutti alla 1.24.0. Il tavolo ospita da due a quattro persone e i bot completano i posti liberi. Nei giochi di coppia i posti liberi possono essere completati da bot. In Biliardo si usano due dispositivi. In Taboo il secondo telefono è dell’arbitro. In questi ultimi due giochi l’uscita dal tavolo riporta il gruppo in sala. Il file HTML aperto direttamente dal disco è adatto al gioco locale. Per ospitare via Wi-Fi usa l’APK o il server locale.
 
 Il modulo `lounge.mjs` conserva la connessione reale. Ogni tavolo riceve un identificativo temporaneo. Le mosse riportano tale identificativo e i pacchetti tardivi di un gioco precedente sono scartati. Ogni ospite riceve solo la propria vista del tavolo. L’host conserva le regole e lo stato completo.
 
@@ -42,7 +42,7 @@ Installa la stessa versione Android sui dispositivi. Aggiorna WebView e Google P
 3. Confronta il codice di verifica mostrato da Android sui due schermi. Conferma su entrambi solo se coincide. La sigla del tavolo serve per la ricerca, il codice per autenticare il collegamento.
 4. Per otto persone scegli zero posti del computer, aspetta che siano presenti tutti i giocatori e tocca **Inizia**. Tieni l’app in primo piano su tutti i telefoni.
 
-Nei 21 giochi di carte e da tavolo con invito diretto, tocca il logo Lunaria per tornare alle bolle. La barra **Riprendi** mostra chi è connesso e quando tocca a te. La X chiede conferma prima di chiudere la sala o lasciare il posto. Lascia Lunaria in primo piano. Per Biliardo e Taboo resta nella schermata di gioco durante il collegamento.
+Nei 22 giochi di carte e da tavolo con invito diretto, tocca il logo Lunaria per tornare alle bolle. La barra **Riprendi** mostra chi è connesso e quando tocca a te. La X chiede conferma prima di chiudere la sala o lasciare il posto. Lascia Lunaria in primo piano. Per Biliardo e Taboo resta nella schermata di gioco durante il collegamento.
 
 UNO, Cards Against Humanity, Texas Hold’em e Blackjack accettano l’host più sette clienti. Gli altri giochi conservano i limiti delle rispettive regole. Nel biliardo si usano due dispositivi. In Taboo si collega il telefono dell’arbitro. Il limite di sette ospiti è applicativo. Google definisce la topologia a stella come 1 a molti, senza promettere un numero preciso di collegamenti per qualsiasi hardware.
 
@@ -56,7 +56,7 @@ UNO richiede almeno due posti e quattro per la modalità a coppie. Per Cards Aga
 
 ## Architettura e compatibilità
 
-La versione 1.23.0 contiene un progetto Android Java e una versione web. Il gioco si esegue nella WebView locale servita da GameAssets. Il browser dell’invitato Wi-Fi resta isolato in GuestActivity, privo dei collegamenti nativi. La logica di gioco, l’ordine dei turni, le proiezioni private delle carte e la gestione dei bot restano nel codice JavaScript dell’host. Non occorre una seconda implementazione delle regole in Java.
+La versione 1.24.0 contiene un progetto Android Java e una versione web. Il gioco si esegue nella WebView locale servita da GameAssets. Il browser dell’invitato Wi-Fi resta isolato in GuestActivity, privo dei collegamenti nativi. La logica di gioco, l’ordine dei turni, le proiezioni private delle carte e la gestione dei bot restano nel codice JavaScript dell’host. Non occorre una seconda implementazione delle regole in Java.
 
 | Parte | Responsabilità |
 | --- | --- |
@@ -100,7 +100,7 @@ Fino ad Android 12L può servire la posizione attiva per la ricerca. Il gioco no
 
 ## Build e verifiche ripetibili
 
-La build debug usa il codice versione 36. Per un aggiornamento in sede serve anche la chiave di firma originale, che rimane fuori dallo ZIP. La versione 1.19.0 separata usava `it.lunaria.arcade.nearby.preview`.
+La build debug usa il codice versione 37. Per un aggiornamento in sede serve anche la chiave di firma originale, che rimane fuori dallo ZIP. La versione 1.19.0 separata usava `it.lunaria.arcade.nearby.preview`.
 
 Dalla radice del progetto, con Android SDK 36, JDK 17, Node 22 o successivo e Python 3, eseguire i comandi seguenti. Il primo scaricamento di dipendenze e strumenti richiede Internet. Genera i file HTML per gli ospiti e per il gioco offline prima della prima compilazione e dopo ogni modifica alle risorse web.
 

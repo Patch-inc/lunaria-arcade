@@ -1,6 +1,6 @@
 export const fieldRate=12000;
-export const seconds=7.6,overlap=1.35;
-const power={sea:.0059,rain:.0045,hearth:.0042,terrace:.0044,lounge:.0039,breeze:.0044};
+export const seconds=9.6,overlap=3;
+const power={sea:.0036,rain:.00355,hearth:.0031,terrace:.00335,lounge:.00285,breeze:.0031};
 export function renderField(field,seed){
   if(!Object.hasOwn(power,field))throw Error('Unknown field');
   const n=Math.floor(seconds*fieldRate),left=new Float32Array(n),right=new Float32Array(n);
@@ -25,64 +25,51 @@ export function renderField(field,seed){
     }
     seed=state;
   }
-  // Very short resonances under droplets, embers or glasses in another room.
-  function grain(at,hz,duration,volume,pan){
-    const phase=2*Math.PI*hz/fieldRate;
-    const from=Math.round(at*fieldRate),count=Math.round(duration*fieldRate);
-    for(let i=0;i<count&&i+from<n;i++){
-      const t=i/count;
-      const v=volume*Math.sin(i*phase)*smooth(Math.min(1,t*9))*(1-t)**3;
-      left[from+i]+=v*(1-pan);right[from+i]+=v*(1+pan);
-    }
-  }
+  // The old sine pings from droplets, glass and embers could sound like
+  // a notification. Use only filtered air and short, diffuse transients.
   const scatter=(n,fn)=>{for(let i=0;i<n;i++)fn(rand()*seconds,spread(),.38+rand()*.62)};
-  const room=(low,high)=>{for(const pos of [-.42,.42])air(-8,24,low,high,.8,pos,.5)};
+  const room=(low,high)=>{
+    for(const pos of [-.38,.38]){
+      air(-10,30,low,high,.86,pos,.5);
+      air(-5,21,low*1.6,high*1.65,.27,-pos,.48);
+    }
+  };
   if(field==='sea'){
-    room(82,450);
+    room(92,507);
     for(let i=0;i<3;i++){
-      const time=i*2.7+rand()*.9-1.6,p=spread();
-      air(time,4.2,68,470,2.4,p,.45);
-      air(time+.74,2.76,415,1870,.75,-p,.3);
-      for(let j=0;j<20;j++)air(time+1+rand()*1.85,.29+rand()*.44,510,1900,.24,spread());
+      const time=i*3.48+rand()*.86-1.6,p=spread()*.78;
+      air(time,5.25,85,492,1.95,p,.49);
+      air(time+.82,3.54,342,1380,.62,-p,.39);
+      for(let j=0;j<20;j++)air(time+1+rand()*2.2,.39+rand()*.57,510,1900,.15,spread());
     }
   }else if(field==='rain'){
-    room(220,1470);
-    scatter(152,(t,p,a)=>{
-      air(t,.071+rand()*.084,680,2510,.76*a,p,.14);
-      if(a>.89)grain(t,590+rand()*670,.053,.27,p);
-    });
-    scatter(6,(t,p,a)=>air(t,.65+rand(),325,1680,.43*a,p));
+    room(186,1190);
+    // Fine drops against a window, further back than the pencil strokes.
+    scatter(235,(t,p,a)=>air(t,.068+rand()*.138,510,1420+rand()*1000,.58*a,p,.21));
+    scatter(11,(t,p,a)=>air(t,.86+rand(),290,1530,.38*a,p));
   }else if(field==='hearth'){
-    room(69,320);
+    room(83,396);
     scatter(17,(t,p,a)=>{
-      air(t,.25+rand()*.31,112,610,a,p);
-      for(let j=0;j<3;j++){
-        const time=t+rand()*.21;
-        air(time,.035+rand()*.054,285,2070,.74*a,p,.13);
-        grain(time,350+rand()*670,.042,.16*a,p);
-      }
+      air(t,.48+rand()*.58,134,552,.83*a,p,.4);
+      for(let j=0;j<4;j++)air(t+rand()*.27,.045+rand()*.09,210,1110+rand()*720,.52*a,p,.19);
     });
   }else if(field==='terrace'){
     room(109,633);
-    // Foliage first moves as a single mass, then the individual leaves settle.
-    scatter(7,(t,p,a)=>{
-      air(t,1.87,219,1000,a,p);
-      for(let j=0;j<17;j++)air(t+rand()*1.26,.15+rand()*.21,620,2590,.24*a,p);
+    scatter(8,(t,p,a)=>{
+      air(t,2.4,219,1000,.96*a,p,.47);
+      for(let j=0;j<17;j++)air(t+rand()*1.64,.18+rand()*.28,530,2010,.23*a,p);
     });
   }else if(field==='lounge'){
-    room(95,447);
-    scatter(33,(t,p,a)=>air(t,.35+rand()*.9,139+rand()*123,420+rand()*350,a,p));
-    scatter(3,(t,p,a)=>{
-      air(t,.51,178,1420,.31*a,p);
-      grain(t+.08,845+rand()*260,.16,.12*a,p);
-      grain(t+.11,1480+rand()*360,.115,.06*a,p);
-    });
+    // Distant activity in a carpeted room. No clinks, no distinct syllables.
+    room(96,508);
+    scatter(16,(t,p,a)=>air(t,1.9+rand()*2.4,105+rand()*110,401+rand()*296,.9*a,p,.48));
+    scatter(6,(t,p,a)=>air(t,1.1+rand(),313,1090,.23*a,p));
   }else{
-    room(114,650);
+    room(116,546);
     for(let j=0;j<3;j++){
-      const t=j*2.3+rand()*.81-1.2;
-      air(t,3.8,218,1010,1.24,spread(),.56);
-      air(t+1,2.6,820,2230,.32,spread(),.57);
+      const t=j*3.1+rand()*.91-1.4;
+      air(t,5.2,175,846,1.04,spread(),.56);
+      air(t+1,3.2,640,1690,.27,spread(),.52);
     }
   }
   let sum=0,peak=0;

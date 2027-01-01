@@ -35,10 +35,18 @@ BOOT = r"""
   function assetURL(name) {
     if (!assets.has(name)) {
       const item = pack.assets[name];
-      if (!item) throw new Error('Missing artwork: ' + name);
-      const bin = atob(item[1]);
-      const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+      if (!item) throw new Error('Missing asset: ' + name);
+      // Avoid materialising a JS array of every byte in a soundtrack.
+      let bytes;
+      if (typeof Uint8Array.fromBase64 === 'function') {
+        bytes = Uint8Array.fromBase64(item[1]);
+      } else {
+        const bin = atob(item[1]);
+        bytes = new Uint8Array(bin.length);
+        for (let i=0; i<bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      }
       assets.set(name, URL.createObjectURL(new Blob([bytes], {type:item[0]})));
+      delete pack.assets[name]; // Subsequent visits reuse the same Blob URL.
     }
     return assets.get(name);
   }
@@ -117,7 +125,9 @@ class Distribution:
 
     def asset(self, path):
         if path not in self.assets:
-            mime = mimetypes.guess_type(path)[0] or 'application/octet-stream'
+            # Keep audio Blob types stable even when local MIME associations differ.
+            mime = {'mp3':'audio/mpeg', 'wav':'audio/wav'}.get(path.rsplit('.',1)[-1].lower())
+            mime = mime or mimetypes.guess_type(path)[0] or 'application/octet-stream'
             data = (self.directory / path).read_bytes()
             self.assets[path] = [mime, base64.b64encode(data).decode('ascii')]
         return path

@@ -1,0 +1,118 @@
+/* A board of ivory faces, with jade backs showing under each raised layer. */
+.mjs{
+ --mint:#aae6ce;--gold:#ffdf95;--edge:#83c1a355;
+ max-width:1100px;width:100%;margin-inline:auto;font-family:var(--sans);
+ line-height:1.26;user-select:none;-webkit-user-select:none;
+}
+.mjs .mjs-bar,.mjs .mjs-action,.mjs .mjs-form,.mjs .mjs-hud,.mjs .mjs-zoom,.mjs .mjs-note,.mjs-confirm{display:flex;align-items:center}
+.mjs .mjs-bar,.mjs .mjs-hud{justify-content:space-between;gap:6px}
+.mjs .mjs-bar{margin-bottom:10px}
+.mjs .mjs-bar button,.mjs .mjs-zoom button,.mjs .mjs-action button,.mjs-confirm button,.mjs .mjs-note button{
+ min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ font-size:clamp(.78rem,3.55vw,.93rem);padding:6px 9px;border-radius:14px;
+ font-weight:650;line-height:1.22;letter-spacing:-.02em;overflow-wrap:anywhere;white-space:normal;
+}
+.mjs .mjs-bar>button,.mjs .mjs-form,.mjs .mjs-action button,.mjs-confirm button{
+ background:#123d36;border:1px solid var(--edge);color:#e6f9ed;
+}
+.mjs .mjs-bar>button{width:44px}
+[dir=rtl] .mjs [data-ma=back] svg{transform:rotate(180deg)}
+.mjs .mjs-form{border-radius:16px;padding:2px;max-width:408px;flex:auto;min-width:0}
+.mjs .mjs-form button{flex:1;min-width:0;min-height:40px;padding-inline:5px;border-radius:13px;font-size:clamp(.755rem,3.3vw,.93rem)}
+.mjs .mjs-form button[aria-pressed=true],.mjs .mjs-action [data-ma=hint]:enabled,.mjs-confirm button:last-child{
+ background:var(--mint);border-color:#9bd8bd;color:#103c31;
+}
+.mjs[data-shape=compact]{max-width:620px}
+.mjs .mjs-table{
+ position:relative;isolation:isolate;border-radius:21px;
+ background:radial-gradient(ellipse at 42% 42%,#206651 0%,#104637 62%,#0a352d 95%);
+ color:#f9f0cf;box-shadow:0 12px 23px -16px #011812e6,inset 0 0 0 2px #0f392e;
+ border:1px solid #b59757;padding:5px 0 2px;
+}
+.mjs .mjs-table::before,.mjs .mjs-table::after{
+ position:absolute;content:"";pointer-events:none;z-index:-1;
+}
+.mjs .mjs-table::before{
+ inset:2px;border-radius:19px;
+ background:repeating-linear-gradient(124deg,#ffffff06 0 1px,transparent 1px 3px),repeating-linear-gradient(64deg,#031e1309 0 1px,transparent 1px 3px)
+}
+.mjs .mjs-table::after{inset:4px;border:1px solid #fadd912e;border-radius:17px}
+.mjs .mjs-hud{padding:0 7px 0 15px}
+.mjs .mjs-stats,.mjs .mjs-note span{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mjs .mjs-stats{color:#c1e3cc;font-size:.81rem;font-weight:600;letter-spacing:.01em;gap:2px 6px}
+.mjs .mjs-stats b,.mjs .mjs-note b{font-variant-numeric:tabular-nums;color:#ffefc0;font-weight:680;letter-spacing:-.02em}
+.mjs .mjs-stats b{font-size:.97rem}
+.mjs .mjs-meter{height:3px;border-radius:8px;margin:1px 15px 7px;background:#021a1580;overflow:hidden}
+.mjs .mjs-meter div{background:#ffdf95;height:100%;border-radius:8px;transition:width .25s ease}
+.mjs .mjs-zoom{flex:none}
+.mjs .mjs-zoom button{font-size:.77rem;padding:0 3px;font-variant-numeric:tabular-nums;color:#dcf4e3}
+.mjs .mjs-zoom [data-ma=fit]{min-width:46px;color:#ffe5a8}
+.mjs .mjs-port{
+ position:relative;margin:0 auto;border-radius:9px;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;
+ touch-action:pan-x pan-y;max-width:100%;
+}
+.mjs .mjs-port::-webkit-scrollbar{display:none}
+.mjs .mjs-stage,.mjs .mjs-grid{position:relative;width:100%;height:100%;isolation:isolate}
+.mjs .mjs-grid{container-type:inline-size}
+.mjs .mjs-grid .mjs-tile,.mjs .mjs-mini{
+ position:absolute;display:block;padding:0;margin:0;aspect-ratio:3/4;min-width:0;min-height:0;
+ background:linear-gradient(137deg,#fffdfa 1%,#fbf2da 48%,#ede0be 100%);color:#1b5649;
+ border:none;border-radius:13% / 10%;
+ box-shadow:inset 0 0 0 .55px #3a362577,inset 0 1.2px 1.4px #ffffffd6,
+   0 var(--relief) #cab992,0 calc(var(--relief)*1.6) #0b765f,0 calc(var(--relief)*2) #084032,
+   0 calc(var(--relief)*2.1) calc(var(--relief)*2.5) #021b17a6;
+ touch-action:pan-x pan-y;cursor:pointer;isolation:isolate;
+}
+.mjs .mjs-grid .mjs-tile{--relief:max(1.3px,.41cqw)}
+.mjs[data-shape=compact] .mjs-grid .mjs-tile{--relief:max(2px,.85cqw)}
+.mjs .mjs-grid .mjs-tile::after{
+ position:absolute;content:"";border-radius:inherit;pointer-events:none;inset:0;
+ box-shadow:inset 0 0 0 .5px #472e244a;transition:background .12s;
+}
+.mjs .mjs-grid .mjs-tile:not(.mjs-free)::after{background:#4b4c423e}
+.mjs .mjs-grid .mjs-tile:not(.mjs-free){cursor:default}
+.mjs .mjs-mini svg,.mjs .mjs-tile svg{display:block;width:90%;height:92%;margin:auto}
+.mjs .mjs-grid .mjs-tile:not([data-level="0"]){
+ box-shadow:inset 0 0 0 .6px #40291c68,inset 0 1.2px 1.4px #ffffffd6,
+   0 var(--relief) #cab992,0 calc(var(--relief)*1.6) #0b765f,0 calc(var(--relief)*2) #084032,
+   var(--relief) calc(var(--relief)*2) calc(var(--relief)*2.5) #021b17c6,0 0 calc(var(--relief)*1.7) #032b25aa;
+}
+.mjs .mjs-grid .mjs-tile.mjs-clue::after{box-shadow:inset 0 0 0 2.5px #fbaa2e;outline:1.5px solid #ffdd73}
+.mjs .mjs-grid .mjs-tile.mjs-clue,.mjs .mjs-grid .mjs-tile.mjs-picked,.mjs .mjs-grid .mjs-tile:focus-visible{
+ z-index:999!important;transform:translateY(-4%);
+ box-shadow:0 0 0 2px #ffbc37,0 0 8px 3px #fccc4999,0 7px 8px #082a2280;outline-color:var(--mint)
+}
+.mjs .mjs-grid .mjs-tile.mjs-picked{background:#fff0a7;box-shadow:0 0 0 2px #fff3a7,0 0 0 4px #c78413,0 6px 8px #081c16c2}
+.mjs .mjs-grid .mjs-tile.mjs-fade{pointer-events:none;z-index:1001!important}
+.mjs .mjs-note{
+ min-height:58px;gap:13px;padding:4px 12px 9px;justify-content:center;
+ color:#c6e8d2;font-size:clamp(.78rem,3.2vw,.9rem);text-align:center;overflow-wrap:anywhere;
+}
+.mjs .mjs-note i{width:1px;height:13px;background:#f9e3b955}
+.mjs .mjs-note .mjs-mini{position:relative;width:31px;height:41px;--relief:1.65px;flex:none}
+.mjs .mjs-note b{font-size:.96rem}
+.mjs .mjs-note>svg{color:var(--gold)}
+.mjs .mjs-note button,.mjs.mjs-stuck .mjs-action [data-ma=shuffle]:enabled,.mjs.mjs-stuck .mjs-action:has([data-ma=shuffle]:disabled) [data-ma=undo]:enabled{
+ background:var(--gold);color:#53350b;border-color:#f5cc80
+}
+.mjs.mjs-done .mjs-note{min-height:220px;flex-direction:column}
+.mjs.mjs-done .mjs-note>b{font:650 1.58rem/1.2 var(--sans)}
+.mjs.mjs-done .mjs-note>svg{width:39px;height:39px}
+.mjs .mjs-action{margin-top:11px;gap:7px;align-items:stretch}
+.mjs .mjs-action button{flex:auto;min-width:0;padding:10px 6px;font-size:clamp(.74rem,3.2vw,.925rem);min-height:50px}
+.mjs .mjs-action button span{min-width:0}
+.mjs-confirm{gap:10px;margin-top:1rem}
+.mjs-confirm button{flex:1}
+@media(max-width:465px){
+ .mjs .mjs-action button{flex:1;flex-direction:column;gap:4px;padding-block:9px}
+}
+@media(max-width:359px){
+ .mjs .mjs-stats{display:grid;gap:0;font-size:.72rem}
+ .mjs .mjs-stats b{font-size:.9rem}
+ .mjs .mjs-action{gap:5px}
+ .mjs .mjs-action button{font-size:.72rem;padding:8px 4px}
+ .mjs .mjs-note{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mjs .mjs-meter div,.mjs .mjs-grid .mjs-tile::after{transition:none}
+}

@@ -1,19 +1,42 @@
 # Lunaria Arcade
 
-[English](README.md) · **Italiano** · Versione 1.23.0 · Android e web
+[English](README.md) · **Italiano** · Versione 1.24.0 · Android e web
 
-Ho creato Lunaria Arcade con l’aiuto dell’intelligenza artificiale, usando **ChatGPT e OpenAI Codex**. Volevo poter fare un Sudoku da solo, passare il telefono a un amico per una partita a Backgammon o riunire più persone per giocare a carte. Ho raccolto **28 giochi** in una sola schermata, con guide illustrate e un’interfaccia in **18 lingue**.
+Ho creato Lunaria Arcade con l’aiuto dell’intelligenza artificiale, usando **ChatGPT e OpenAI Codex**. Volevo poter fare un Sudoku da solo, passare il telefono a un amico per una partita a Backgammon o riunire più persone per giocare a carte. Ho raccolto **29 giochi** in una sola schermata, con guide illustrate e un’interfaccia in **18 lingue**.
 
-[**Gioca online**](https://patch-inc.github.io/lunaria-arcade/) · [Scarica HTML](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/Lunaria-Arcade-1.23.0-offline.html) · [APK Android di prova](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/Lunaria-Arcade-1.23.0-prova.apk) · [Note di rilascio](https://github.com/Patch-inc/lunaria-arcade/releases/tag/v1.23.0) · [Impronte SHA-256](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/SHA256SUMS.txt)
+[**Gioca online**](https://patch-inc.github.io/lunaria-arcade/) · [Scarica HTML](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.24.0/Lunaria-Arcade-1.24.0-offline.html) · [APK Android di prova](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.24.0/Lunaria-Arcade-1.24.0-prova.apk) · [Note di rilascio](https://github.com/Patch-inc/lunaria-arcade/releases/tag/v1.24.0) · [Impronte SHA-256](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.24.0/SHA256SUMS.txt)
 
 <p align="center">
   <img src="screenshots/games.png" width="24%" alt="Sala giochi">
-  <img src="screenshots/prisma.png" width="24%" alt="Prisma e anteprima di posizionamento">
-  <img src="screenshots/backgammon.png" width="24%" alt="Backgammon in due">
-  <img src="screenshots/sudoku.png" width="24%" alt="Sudoku">
+  <img src="screenshots/compact.png" width="24%" alt="Solitario compatto con coppia evidenziata">
+  <img src="screenshots/table.png" width="24%" alt="Scelta del Pung al tavolo di Mahjong">
+  <img src="screenshots/guide.png" width="24%" alt="Quiz interattivo sulle tessere">
 </p>
 
-## Novità della 1.23.0
+## Novità della 1.24.0
+
+**Mahjong.** Ho aggiunto una bolla accanto a UNO. Aprila e scegli **Solitario** o **Tavolo a quattro**. In **Come si gioca** puoi imparare a riconoscere le tessere e provare a completare una scala di cerchi.
+
+- **Solitario.** Parti da **Compatto** con 48 tessere o scegli **Tartaruga** con 144. Cerca due tessere uguali, scoperte e libere su almeno un lato fra destra e sinistra. Puoi usare un suggerimento, annullare una mossa o mescolare. I due schemi salvano i progressi separatamente.
+- **Tavolo a quattro.** Gioca contro il computer a tre livelli oppure entra nella Sala amici con altre persone. Se siete in due o tre, i bot completano il tavolo. Per scartare tocca due volte la tessera. Ho scelto una variante cinese introduttiva, con un punto per vittoria. Nelle [note della 1.24.0](NOVITA-1.24.0.md) trovi le mani speciali e i riferimenti alle regole.
+
+**Musica ed effetti.** Ho aggiunto dieci brani originali condivisi dai 29 giochi e nuovi suoni per il poker. In **Preferenze → Musica** puoi ascoltare un’anteprima e cambiare il volume iniziale del 35%. Portalo a zero per mantenere soltanto effetti e suoni ambientali.
+
+Scarica la [guida illustrata in italiano](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.24.0/Lunaria-Arcade-1.24.0-anteprima.html) o [in inglese](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.24.0/Lunaria-Arcade-1.24.0-preview.html) e aprila nel browser anche senza connessione.
+
+<details>
+<summary>Altre schermate in inglese</summary>
+
+<img src="screenshots/mahjong.png" width="19%" alt="Mahjong">
+<img src="screenshots/music.png" width="19%" alt="Musica">
+<img src="screenshots/prisma.png" width="19%" alt="Prisma">
+<img src="screenshots/backgammon.png" width="19%" alt="Backgammon">
+<img src="screenshots/sudoku.png" width="19%" alt="Sudoku">
+
+</details>
+
+<details>
+<summary>Versione 1.23.0 · Prisma e giochi di carte</summary>
 
 **Prisma.** Ho corretto un salto del pezzo che poteva spostarlo di una casella al rilascio. Trascinalo sulla griglia e guarda le celle colorate sopra il dito. Il pezzo andrà proprio lì. Se compaiono le strisce rosse puoi lasciarlo e riprovare senza perdere la mossa.
 
@@ -22,6 +45,8 @@ Ho anche riequilibrato i tre livelli. Le prossime forme dipendono soltanto dal l
 **Giochi di carte.** Nel poker italiano ho corretto un problema legato all’ordine dei posti. Se al cambio si esaurisce il mazzo, il gioco ora considera gli scarti di tutti senza restituire a nessuno le proprie carte. Nel Blackjack, prima di ogni mano, il gioco decide se sostituire il sabot in base ai posti al tavolo e al numero di carte rimaste. I valori delle carte coperte non incidono più sulla decisione.
 
 Scarica il [rapporto completo in italiano](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/Lunaria-Arcade-1.23.0-rapporto.html) o la [sintesi inglese](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/Lunaria-Arcade-1.23.0-report.html) e aprilo nel browser per esplorare i controlli di Prisma e le prove sulle carte.
+
+</details>
 
 ## La prima partita
 
@@ -41,14 +66,15 @@ La [guida di Backgammon della versione 1.21.1](https://github.com/Patch-inc/luna
 | Su un telefono o tablet Android | Usa l’APK di prova su Android 9 o successivo con Android System WebView aggiornato. Puoi anche ospitare un tavolo Wi-Fi o collegarti tramite Nearby. |
 | Su più dispositivi collegati alla stessa rete locale | Ospita la partita dall’app Android o dal server Python descritto più avanti. Gli amici possono aprire l’invito nel browser, anche su iPhone. |
 
-L’APK fornito è una **versione di prova** (`it.lunaria.arcade.debug`, versione `1.23.0-debug`, codice 36). Se hai installato la 1.22.0 di prova, apri il nuovo APK e scegli **Aggiorna** per conservare i salvataggi. Sotto l’icona ora trovi **Lunaria Arcade**. Il numero di versione è nelle informazioni dell’app. Se Android propone un’installazione separata, controlla prima l’edizione e la firma. Una compilazione sul tuo computer può avere una firma diversa. Per ritrovare i salvataggi sul web usa lo stesso browser e lo stesso indirizzo.
+L’APK fornito è una **versione di prova** (`it.lunaria.arcade.debug`, versione `1.24.0-debug`, codice 37). Se hai installato la 1.23.0 di prova, apri il nuovo APK e scegli **Aggiorna** per conservare i salvataggi. Sotto l’icona trovi **Lunaria Arcade**. Il numero di versione è nelle informazioni dell’app. Se Android propone un’installazione separata, controlla prima l’edizione e la firma. Una compilazione sul tuo computer può avere una firma diversa. Per ritrovare i salvataggi sul web usa lo stesso browser e lo stesso indirizzo.
 
-## Tutti i 28 giochi
+## Tutti i 29 giochi
 
-Nella schermata iniziale trovi 19 bolle. Alcune, come **Le Napoletane**, aprono un menu con più giochi. Qui li ho raggruppati per tipo.
+Nella schermata iniziale trovi 20 bolle. Alcune, come **Le Napoletane**, aprono un menu con più giochi. Qui li ho raggruppati per tipo.
 
 | Categoria | Giochi |
 | --- | --- |
+| Tessere | Mahjong, con solitario e tavolo a quattro |
 | Rompicapi e solitari | Wordle, Sudoku, Prisma, Solitario classico, Spider |
 | Tavolieri e griglie | Scacchi, Backgammon, Battaglia navale, Quattro in fila, Tris, MegaTris |
 | Biliardo | Biliardo con Palla 8, Palla 9, Snooker e Tiri liberi |
@@ -63,11 +89,11 @@ Le fiches e i punti sono virtuali. Cards Against Humanity contiene materiale esp
 
 **Un solo dispositivo.** Nei giochi che lo prevedono, scegli la modalità sullo stesso telefono. In Battaglia navale, per esempio, puoi trascinare le navi dal molo oppure toccare una nave e poi la casella. A ogni cambio di turno il gioco nasconde la plancia.
 
-**Sala amici.** Tocca l’icona delle due persone nella schermata iniziale e scrivi il tuo nome. La sala supporta **23 giochi** e accoglie fino a **otto persone**. I tavoli proposti dipendono dal numero di partecipanti. In Biliardo si usano due dispositivi. In Taboo il secondo schermo è riservato all’arbitro.
+**Sala amici.** Tocca l’icona delle due persone nella schermata iniziale e scrivi il tuo nome. La sala supporta **24 giochi** e accoglie fino a **otto persone**. I tavoli proposti dipendono dal numero di partecipanti. In Biliardo si usano due dispositivi. In Taboo il secondo schermo è riservato all’arbitro.
 
 ### Nearby su due telefoni Android
 
-1. Installa l’**APK 1.23.0** su entrambi i telefoni e controlla che Google Play Services sia disponibile. Attiva Bluetooth e Wi-Fi e consenti a Lunaria di accedere ai dispositivi nelle vicinanze. Si può giocare senza router, hotspot o dati mobili.
+1. Installa l’**APK 1.24.0** su entrambi i telefoni e controlla che Google Play Services sia disponibile. Attiva Bluetooth e Wi-Fi e consenti a Lunaria di accedere ai dispositivi nelle vicinanze. Si può giocare senza router, hotspot o dati mobili.
 2. Apri **Sala amici → Nearby** su entrambi i telefoni. Chi ospita tocca **Crea sala**. L’altra persona sceglie **Cerca partite vicine** e seleziona la sigla di sei caratteri che compare sul primo telefono.
 3. A questo punto compare un codice numerico diverso dalla sigla della sala. Confrontalo sui due schermi e conferma solo se i numeri coincidono. Quando la sala indica **2 / 8**, chi ospita tocca **Scegli un gioco**.
 
@@ -134,15 +160,15 @@ Con Node.js 22 o successivo puoi eseguire i [test](tests/) dalla cartella princi
 node --test tests/*.test.mjs
 ```
 
-Il [resoconto della 1.23.0](VERIFICHE.md) riporta **427 test Node.js superati** e una compilazione Android riuscita con 0 errori e 13 avvisi di Lint. Su un emulatore Android 16, dopo l’aggiornamento dalla 1.22.0, una partita a Prisma si è riaperta con lo stesso stato. La schermata iniziale e la guida di Sette e mezzo sono state verificate offline nelle 18 lingue.
+Il [resoconto della 1.24.0](VERIFICHE.md) documenta **450 test JavaScript superati**, la compilazione Android e 0 errori con 13 avvisi di Lint. Sul server locale le prove con due e quattro client hanno coperto gli scarti a Mahjong e il passaggio a Scopa senza uscire dalla sala.
 
-- **Prisma.** La posizione finale coincideva con l’anteprima in tutti i [336 trascinamenti simulati](PRISMA-TOCCO.md) in Chrome. Le [81.000 partite simulate](PRISMA-BILANCIAMENTO.md) confrontano tre strategie di gioco ai vari livelli. La durata della tua partita dipende dalle tue mosse.
-- **Carte.** Le [verifiche](AUDIT-CARTE.md) coprono [35 milioni di mescolamenti](DISTRIBUZIONI.md) e [32 scenari da un milione di distribuzioni ciascuno](MANI.md). Dopo la correzione per i confronti multipli le frequenze osservate risultano compatibili con le probabilità attese. Scostamenti piccoli potrebbero sfuggire ai test.
-- **Dispositivi.** Per il multiplayer locale ho usato più client Chrome su PC. Restano da verificare il trascinamento su schermi reali e la portata, la latenza e la stabilità di [Nearby tra telefoni](COLLAUDO-NEARBY.md).
+Ho provato l’aggiornamento web, l’apertura di Mahjong e la decodifica dei dieci brani senza connessione. Per valutare la qualità del suono e della vibrazione e la stabilità del multiplayer tra telefoni servono ancora [prove su dispositivi fisici](COLLAUDO-NEARBY.md).
+
+Per la versione precedente ho raccolto le prove su [Prisma](PRISMA-TOCCO.md), il [bilanciamento](PRISMA-BILANCIAMENTO.md) e le [distribuzioni delle carte](AUDIT-CARTE.md).
 
 ## Come ho usato l’intelligenza artificiale
 
-Ho scelto i giochi, le modalità per giocare insieme e le modifiche da introdurre tra una versione e l’altra. ChatGPT e OpenAI Codex mi hanno aiutato a scrivere il codice, perfezionare i comandi, verificare le regole e preparare la documentazione. Per le immagini elencate nelle [note sulle illustrazioni](Illustrazioni.txt) ho usato OpenAI ImageGen.
+Ho scelto i giochi, le modalità per giocare insieme e le modifiche da introdurre tra una versione e l’altra. ChatGPT e OpenAI Codex mi hanno aiutato a scrivere il codice, perfezionare i comandi, verificare le regole, lavorare sull’audio e preparare la documentazione. Per le immagini elencate nelle [note sulle illustrazioni](Illustrazioni.txt) ho usato OpenAI ImageGen.
 
 ## Crediti e riutilizzo
 

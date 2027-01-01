@@ -132,7 +132,7 @@ test('bot follows visible aligned hits and never repeats a shot',()=>{
 });
 
 test('staggered lattice expands without collisions and peripheral bubbles grow on approach',()=>{
-  for(const count of [1,2,7,10,11,17,18,19,50,100]){
+  for(const count of [1,2,7,10,11,17,18,19,20,50,100]){
     const cells=honeycomb(count);
     assert.equal(cells.length,count);
     for(let i=0;i<count;i++)for(let j=i+1;j<count;j++){

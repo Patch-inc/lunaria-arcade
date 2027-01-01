@@ -6,7 +6,8 @@ import {cardText,winnerText,seatAction,seatDescription} from './cards-i18n.mjs';
 import {openCards,casinoReady} from './card-session.mjs';
 import {tableNetwork,nearbyLobby,nearbyError} from './nearby-ui.mjs';
 import {stopGameSounds,playMaterial} from './game-audio.mjs';
-import {playCard,prepareCardAudio} from './card-audio.mjs';
+import {playCard,prepareCardAudio,playPokerFoley} from './card-audio.mjs';
+import {pokerAudioRouter} from './poker-audio-events.mjs';
 import {pokerRank} from './poker.mjs';
 import {pasteInvite,shareInvite} from './wifi-invite.mjs';
 import {holdemGuide} from './holdem-guide.mjs';
@@ -19,6 +20,7 @@ const cash=n=>(n>0?'+':'')+chip(n);
 export function cardScreen(game){
   const pk=game==='poker', title=t(pk?'ctHoldem':'ctBlackjack'), c=(k,p)=>cardText(locale,k,p);
   const net=tableNetwork(c);
+  const pokerSounds=pk&&pokerAudioRouter({playCard,playPokerFoley,playMaterial});
   const nameKey='lunaria.cards.nickname';
   const seg=location.hash.slice(1).split('/');
   const inviteRoom=seg[1]==='join'?seg[2]:null;
@@ -241,12 +243,15 @@ export function cardScreen(game){
       }
       tiles.set(fan.dataset.slot,row);
     }
-    if(v?.board && priorBoard && !nextRound){
-      const wager = pk ? v.board.pot > priorBoard.pot :
-        v.board.seats.some((s,i)=>s.hands.some((hand,j)=>hand.stake > priorBoard.seats[i]?.hands[j]?.stake));
-      if(wager)playMaterial(game,'chips',added ? .24 : .42,0,.96+Math.random()*.08);
+    const cardSound=added?(nextRound&&priorBoard?'shuffle':added===1?'slide':'deal'):null;
+    if(pk)pokerSounds(v,cardSound);
+    else{
+      if(v?.board&&priorBoard&&!nextRound&&v.board.seats.some((s,i)=>
+        s.hands.some((hand,j)=>hand.stake>priorBoard.seats[i]?.hands[j]?.stake)))
+        playMaterial(game,'chips',added ? .24 : .42,0,.96+Math.random()*.08);
+      if(cardSound)playCard(cardSound,game);
     }
-    if(added){playCard(nextRound&&priorBoard?'shuffle':added===1?'slide':'deal',game);lockedUntil=performance.now()+(reduce?100:duration);}
+    if(added)lockedUntil=performance.now()+(reduce?100:duration);
     if(v?.board&&priorBoard&&!pk&&priorBoard.handIndex!==v.board.handIndex)lockedUntil=Math.max(lockedUntil,performance.now()+(reduce?160:440));
     if(pk&&v?.board?.phase==='finished'&&priorBoard?.phase!=='finished')
       lockedUntil=Math.max(lockedUntil,performance.now()+800);

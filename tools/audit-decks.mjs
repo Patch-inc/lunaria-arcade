@@ -102,7 +102,7 @@ function run(n,samples){
 if(isMainThread){
   const output=process.argv[2]||'tools/deck-results',samples=Number(process.argv[3]||1e6);
   if(!Number.isSafeInteger(samples)||samples<100)throw Error('samples');
-  const pending=kinds();mkdirSync(output,{recursive:true});
+  const pending=process.argv[4]==='mahjong'?[[48,'Mahjong compatto'],[136,'Mahjong al tavolo'],[144,'Mahjong tartaruga']]:kinds();mkdirSync(output,{recursive:true});
   console.log('Node',process.version,'sizes',pending.length,'cards',pending.reduce((s,[n])=>s+n*samples,0));
   async function task(){
     while(pending.length){

@@ -64,7 +64,7 @@ final class RoomService {
             capacity = game.equals("scopone") ? 3
                     : game.matches("burraco|canasta|briscola|scopa|tressette|sette") ? (players == 4 ? 3 : 1)
                     : game.equals("italianpoker") ? 5
-                    : game.matches("ramino|scala40|machiavelli") ? 3
+                    : game.matches("ramino|scala40|machiavelli|mahjong") ? 3
                     : game.equals("blackjack") || game.equals("poker") || game.equals("cah") || game.equals("uno") || game.equals("lounge") ? 7 : 1;
         }
     }
@@ -97,7 +97,7 @@ final class RoomService {
             require(local, 403, "host-only");
             String game = str(q, "game");
             require(game.matches("pool|poker|blackjack|backgammon|briscola|scopa|scopone|tressette|sette|"
-                    + "battleship|chess|burraco|giri|canasta|italianpoker|ramino|scala40|machiavelli|four|tris|megatris|cah|uno|lounge"),
+                    + "battleship|chess|burraco|giri|canasta|mahjong|italianpoker|ramino|scala40|machiavelli|four|tris|megatris|cah|uno|lounge"),
                     400, "bad-request");
             rooms.values().removeIf(r -> now - r.seen >= ROOM_TTL_MS);
             require(rooms.size() < 24, 503, "too-many-rooms");

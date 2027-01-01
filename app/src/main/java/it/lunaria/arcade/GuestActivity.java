@@ -19,7 +19,7 @@ public final class GuestActivity extends Activity {
         String host = u.getHost(), fragment = u.getFragment();
         if (!"http".equals(u.getScheme()) || host == null || u.getUserInfo() != null ||
             u.getPort() < 1 || u.getPort() > 65535 || !"/".equals(u.getPath()) || u.getQuery() != null ||
-            fragment == null || !fragment.matches("(pool|poker|blackjack|backgammon|briscola|scopa|scopone|tressette|sette|battleship|chess|burraco|giri|canasta|italianpoker|ramino|scala40|machiavelli|four|tris|megatris|cah|uno|lounge)/join/[A-Za-z0-9_-]{16,96}")) return null;
+            fragment == null || !fragment.matches("(pool|poker|blackjack|backgammon|briscola|scopa|scopone|tressette|sette|battleship|chess|burraco|giri|canasta|mahjong|italianpoker|ramino|scala40|machiavelli|four|tris|megatris|cah|uno|lounge)/join/[A-Za-z0-9_-]{16,96}")) return null;
         String[] parts = host.split("\\.", -1);
         if (parts.length != 4) return null;
         int[] ip = new int[4];

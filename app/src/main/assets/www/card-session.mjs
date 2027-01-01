@@ -1,3 +1,4 @@
+import {mahjongStart,mahjongMove,mahjongView,mahjongBot} from './mahjong-core.mjs';
 import {randomIndex} from './deck.mjs';
 import {currentRound} from './lounge.mjs';
 import {attachTable} from './table-presence.mjs';
@@ -21,6 +22,7 @@ const rummyRules=kind=>({
 });
 // A table publishes a separate view per seat. Bot turns use that same view.
 const cardRules={
+  mahjong:{start:(ids,s)=>mahjongStart(ids,s.state),move:mahjongMove,view:mahjongView,bot:mahjongBot,capacity:4},
   burraco:{start:(ids,s)=>startBurraco(ids,s.variant,s.state),move:burracoMove,view:burracoView,bot:burracoBot,teams:true},
   canasta:{start:(ids,s)=>canastaStart(ids,s.state),move:canastaMove,view:canastaView,bot:canastaBot,teams:true},
   italianpoker:{start:(ids,s)=>italianPokerStart(ids,s.state),move:italianPokerMove,view:italianPokerView,bot:italianPokerBot,capacity:6},
@@ -235,7 +237,7 @@ function startSession(game,joinRoom,onChange){
       const botDelay=LINES.includes(game)?540:game==='battleship' && s.state.table.ready.every(Boolean)?1800:1450;
       if(cardRules[game]||italianFour(s)){
         const elapsed=Date.now()-s.turnAt;
-        const think=italianFour(s)?(game==='sette'?1150:1350):game==='burraco'?(s.state.phase==='draw'?600:420):game==='italianpoker'?940:650;
+        const think=italianFour(s)?(game==='sette'?1150:1350):game==='burraco'?(s.state.phase==='draw'?600:420):game==='italianpoker'?940:game==='mahjong'?920:650;
         // The relay already gives a guest 35 seconds before marking them offline.
         // Do not wait again on each draw, meld and discard. Reconnection
         // hands control back at the following server snapshot.
@@ -276,7 +278,7 @@ function startSession(game,joinRoom,onChange){
       if(mode==='host'&&transport)props.transport=transport;
       s={...props,game,mode,ack:0,rev:0,phase:'waiting',turnAt:0,seats:[{id:'p0',name,online:true}],state:null};
       const requested=Math.max(0,Math.min(7,Math.trunc(Number(bots))||0));
-      s.botCount=DUELS.includes(game)?Number(mode==='solo'):mode==='solo'&&(game==='poker'||cardRules[game])?Math.max(1,requested):requested;
+      s.botCount=game==='mahjong'?3:DUELS.includes(game)?Number(mode==='solo'):mode==='solo'&&(game==='poker'||cardRules[game])?Math.max(1,requested):requested;
       if(sized(game)){
         if(game==='burraco')s.variant=options?.variant==='international'?'international':'classic';
         s.players=players;
@@ -312,7 +314,7 @@ function startSession(game,joinRoom,onChange){
       if(kind==='partner'&&partnered(game)&&s.mode==='host'&&s.phase==='waiting'&&s.players===4){
         if(!s.seats.slice(1).some(p=>p.id===move?.id))return;
         s.partner=move.id;arrangeTeams(s);s.rev++;
-      }else if(kind==='bots'&&!sized(game)&&s.mode==='host'&&s.phase==='waiting'){
+      }else if(kind==='bots'&&game!=='mahjong'&&!sized(game)&&s.mode==='host'&&s.phase==='waiting'){
         const humans=s.seats.filter(p=>!p.bot);
         s.botCount=Math.max(0,Math.min(capacity(s)-humans.length,Math.trunc(Number(move?.count))||0));
         roster(s,humans.slice(1));s.rev++;
@@ -323,7 +325,8 @@ function startSession(game,joinRoom,onChange){
           await request({op:'publish',room:s.room,hostToken:s.hostToken,locked:true,views:{}});
           await syncHost();
         }
-        if(((game==='poker'||game==='blackjack') && !casinoReady(game,s.seats)) ||
+        if((game==='mahjong'&&(s.seats.length!==4||!casinoReady(game,s.seats))) ||
+           ((game==='poker'||game==='blackjack') && !casinoReady(game,s.seats)) ||
            (persistent(game) && s.seats.length<2)){
           await publish();throw Error('minSeats');
         }

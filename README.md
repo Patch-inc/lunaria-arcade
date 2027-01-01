@@ -1,19 +1,42 @@
 # Lunaria Arcade
 
-**English** · [Italiano](README.it.md) · Version 1.23.0 · Android and web
+**English** · [Italiano](README.it.md) · Version 1.24.0 · Android and web
 
-I built Lunaria Arcade with AI assistance from **ChatGPT and OpenAI Codex**. I wanted to be able to play a quick puzzle by myself, pass my phone across the table for a game of Backgammon or get a group together for cards. All **28 games** share one home screen, with illustrated guides and an interface in **18 languages**.
+I built Lunaria Arcade with AI assistance from **ChatGPT and OpenAI Codex**. I wanted to be able to play a quick puzzle by myself, pass my phone across the table for a game of Backgammon or get a group together for cards. All **29 games** share one home screen, with illustrated guides and an interface in **18 languages**.
 
-[**Play online**](https://patch-inc.github.io/lunaria-arcade/) · [Download offline HTML](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/Lunaria-Arcade-1.23.0-offline.html) · [Android test APK](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/Lunaria-Arcade-1.23.0-prova.apk) · [Release notes](https://github.com/Patch-inc/lunaria-arcade/releases/tag/v1.23.0) · [SHA-256 checksums](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/SHA256SUMS.txt)
+[**Play online**](https://patch-inc.github.io/lunaria-arcade/) · [Download offline HTML](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.24.0/Lunaria-Arcade-1.24.0-offline.html) · [Android test APK](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.24.0/Lunaria-Arcade-1.24.0-prova.apk) · [Release notes](https://github.com/Patch-inc/lunaria-arcade/releases/tag/v1.24.0) · [SHA-256 checksums](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.24.0/SHA256SUMS.txt)
 
 <p align="center">
   <img src="screenshots/games.png" width="24%" alt="Game library">
-  <img src="screenshots/prisma.png" width="24%" alt="Prisma puzzle grid and piece tray">
-  <img src="screenshots/backgammon.png" width="24%" alt="Two-player Backgammon">
-  <img src="screenshots/sudoku.png" width="24%" alt="Sudoku">
+  <img src="screenshots/compact.png" width="24%" alt="Compact Mahjong Solitaire with a highlighted pair">
+  <img src="screenshots/table.png" width="24%" alt="A Pung decision in four-player Mahjong">
+  <img src="screenshots/guide.png" width="24%" alt="Interactive Mahjong tile quiz">
 </p>
 
-## What changed in 1.23.0
+## What changed in 1.24.0
+
+**Mahjong.** I added a new bubble next to UNO. Choose **Solitaire** or **Four players**. If the tiles are new to you, open **How to play** and try the short quiz on completing a run of dots.
+
+- **Solitaire.** Start with 48 tiles in **Compact** or try the 144-tile **Turtle** layout. Match two uncovered tiles with at least one open side, left or right. Use a hint, undo a move or shuffle when you get stuck. Each layout saves your progress separately.
+- **Four players.** Choose one of three computer difficulty levels or join friends in the lobby. Bots fill the empty seats when two or three people play. Tap a tile twice to discard it. I chose an introductory Chinese variant with one point per win. Aim for four groups and a pair, seven distinct pairs or thirteen orphans.
+
+**Music and effects.** I added ten original tracks shared across the 29 games and new sounds for checking, folding and losing a showdown in poker. Open **Preferences → Music** to preview a track and adjust the starting volume of 35%. Set it to zero to keep just the sound effects and ambience.
+
+Download the [English walkthrough](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.24.0/Lunaria-Arcade-1.24.0-preview.html) or the [Italian edition](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.24.0/Lunaria-Arcade-1.24.0-anteprima.html) and open it in a browser, even offline.
+
+<details>
+<summary>More screenshots</summary>
+
+<img src="screenshots/mahjong.png" width="19%" alt="Mahjong">
+<img src="screenshots/music.png" width="19%" alt="Music">
+<img src="screenshots/prisma.png" width="19%" alt="Prisma">
+<img src="screenshots/backgammon.png" width="19%" alt="Backgammon">
+<img src="screenshots/sudoku.png" width="19%" alt="Sudoku">
+
+</details>
+
+<details>
+<summary>Version 1.23.0 · Prisma and card games</summary>
 
 **Prisma.** I fixed a jump that could move a piece to a different square just as you let go. Drag a piece from the tray and watch the colored squares above your finger. Release to place it exactly where the preview shows. If you see red stripes, you can let go and try again without losing a move.
 
@@ -22,6 +45,8 @@ I also rebalanced the three difficulty levels. The next shapes depend only on th
 **Card games.** I fixed a seat-order issue in Italian Poker. When the deck runs out during a draw, the game now considers discards from every seat and keeps players from drawing their own discards. In Blackjack, the game now decides when to replace the shoe before a hand using only the number of cards left and the number of seats in play. The values of hidden cards no longer affect that decision.
 
 Download the [English summary](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/Lunaria-Arcade-1.23.0-report.html) or the [full Italian report](https://github.com/Patch-inc/lunaria-arcade/releases/download/v1.23.0/Lunaria-Arcade-1.23.0-rapporto.html) and open it in your browser to see the Prisma controls and card tests.
+
+</details>
 
 ## Play your first game
 
@@ -41,14 +66,15 @@ The [Backgammon walkthrough from version 1.21.1](https://github.com/Patch-inc/lu
 | An Android phone or tablet | Use the test APK on Android 9 or later with an up-to-date System WebView. Android can also host a Wi-Fi table or connect through Nearby. |
 | Several devices on the same local network | Host from the Android app or use the Python server below. Guests can follow the invite in a browser, including on iPhone. |
 
-The supplied APK is a **debug build** (`it.lunaria.arcade.debug`, version `1.23.0-debug`, version code 36). If you installed the 1.22.0 test APK, open the new APK and choose **Update** to keep your saves. The icon now reads **Lunaria Arcade**. Check the version in Android’s app info. If Android offers a separate installation, check the installed edition and signing key first. Local builds can have a different signature. For web saves, keep using the same browser and address.
+The supplied APK is a **debug build** (`it.lunaria.arcade.debug`, version `1.24.0-debug`, version code 37). If you installed the 1.23.0 test APK, open the new APK and choose **Update** to keep your saves. The icon reads **Lunaria Arcade**. Check the version in Android’s app info. If Android offers a separate installation, check the installed edition and signing key first. Local builds can have a different signature. For web saves, keep using the same browser and address.
 
-## All 28 games
+## All 29 games
 
-The home screen has 19 bubbles. Some open a family of games, such as **Neapolitan Cards**. These groups may help you pick a table.
+The home screen has 20 bubbles. Some open a family of games, such as **Neapolitan Cards**. These groups may help you pick a table.
 
 | Category | Games |
 | --- | --- |
+| Tiles | Mahjong, with Solitaire and a four-player table |
 | Puzzles and solo play | Wordle, Sudoku, Prisma, Classic Solitaire, Spider |
 | Boards and grids | Chess, Backgammon, Battleship, Four in a Row, Tic-tac-toe, Ultimate Tic-tac-toe |
 | Billiards | Billiards, with 8-ball, 9-ball, snooker and free practice |
@@ -63,11 +89,11 @@ Chips and points are virtual. Cards Against Humanity contains explicit material.
 
 **One device.** Choose the shared-device option in a supported game. For example, in Battleship you can drag each ship out of the dock or tap a ship and a square. The game hides the board between turns.
 
-**Friends lobby.** Tap the two-person icon on the home screen and enter a name. The lobby supports **23 games** and up to **eight people**. The games offered depend on the group size. Billiards uses two devices. In Taboo the second screen belongs to the referee.
+**Friends lobby.** Tap the two-person icon on the home screen and enter a name. The lobby supports **24 games** and up to **eight people**. The games offered depend on the group size. Billiards uses two devices. In Taboo the second screen belongs to the referee.
 
 ### Nearby on two Android phones
 
-1. Install the **1.23.0 APK** on both phones and check that Google Play Services is available. Turn on Bluetooth and Wi-Fi and allow access to nearby devices. You can play without a router, hotspot or mobile data.
+1. Install the **1.24.0 APK** on both phones and check that Google Play Services is available. Turn on Bluetooth and Wi-Fi and allow access to nearby devices. You can play without a router, hotspot or mobile data.
 2. Open **Friends lobby → Nearby** on both phones. One player taps **Create lobby**. The other taps **Find nearby games** and selects the six-character lobby ID displayed on the host’s phone.
 3. A separate numeric confirmation code appears. Compare it on both screens and accept only if the codes match. Once the lobby shows **2 / 8**, the host taps **Choose a game**.
 
@@ -134,15 +160,15 @@ With Node.js 22 or later, run the [test suite](tests/) from the project root.
 node --test tests/*.test.mjs
 ```
 
-The [1.23.0 test notes](VERIFICHE.md) report **427 passing Node.js tests** and a successful Android build with 0 lint errors and 13 warnings. A saved Prisma game reopened unchanged after an update from 1.22.0 on an Android 16 emulator. The offline home screen and the Seven and a Half guide were checked in all 18 languages.
+The [1.24.0 test notes](VERIFICHE.md) document **450 passing JavaScript tests**, a successful Android build and 0 lint errors with 13 warnings. Local server tests with two and four clients covered discarding tiles in Mahjong and switching to Scopa without leaving the room.
 
-- **Prisma.** The preview matched the final placement in all [336 simulated drags](PRISMA-TOCCO.md) in Chrome. The [81,000 simulated games](PRISMA-BILANCIAMENTO.md) compare difficulty levels across three computer strategies. They don’t predict how long your game will last.
-- **Cards.** The [card tests](AUDIT-CARTE.md) cover [35 million shuffles](DISTRIBUZIONI.md) and [32 scenarios with a million deals each](MANI.md). The measured frequencies were consistent with the expected probabilities after accounting for multiple comparisons. Smaller effects can escape detection.
-- **Devices.** Local multiplayer checks used Chrome clients on a PC. Dragging on a real touchscreen and Nearby range, latency and stability still need [testing on physical phones](COLLAUDO-NEARBY.md).
+I checked the web upgrade, opening Mahjong and decoding all ten tracks offline. Speaker quality, haptics and multiplayer stability between physical phones still require [device testing](COLLAUDO-NEARBY.md).
+
+For the previous version I documented [Prisma placement](PRISMA-TOCCO.md), [difficulty tuning](PRISMA-BILANCIAMENTO.md) and [card dealing](AUDIT-CARTE.md).
 
 ## How I used AI
 
-I chose the games, the ways to play together and the details I wanted to change between versions. ChatGPT and OpenAI Codex helped me write code, refine the controls, test the rules and prepare the documentation. I used OpenAI ImageGen for the illustrations listed in the [artwork notes](Illustrazioni.txt).
+I chose the games, the ways to play together and the details I wanted to change between versions. ChatGPT and OpenAI Codex helped me write code, refine the controls, test the rules, work on the audio and prepare the documentation. I used OpenAI ImageGen for the illustrations listed in the [artwork notes](Illustrazioni.txt).
 
 ## Credits and reuse
 

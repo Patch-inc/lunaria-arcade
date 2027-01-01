@@ -1,14 +1,16 @@
-# Collaudo offline di Lunaria Arcade 1.23.0
+# Collaudo offline di Lunaria Arcade 1.24.0
 
-Su due emulatori Android 16 con Google Play Services, Nearby ha completato la ricerca, la verifica dei codici, una partita a Quattro in fila e l’avvio di Backgammon nella stessa sala senza rete preesistente. I registri indicano Wi-Fi Direct. Le prove con quattro e otto giocatori usano una simulazione del trasporto. Restano da misurare portata, latenza e stabilità sui telefoni fisici.
+In una verifica precedente su due emulatori Android 16 con Google Play Services, Nearby ha completato la ricerca, la verifica dei codici, una partita a Quattro in fila e l’avvio di Backgammon nella stessa sala senza rete preesistente. I registri indicano Wi-Fi Direct. Le prove con quattro e otto giocatori usano una simulazione del trasporto. Restano da misurare portata, latenza e stabilità sui telefoni fisici.
 
 ## Prova rapida con due telefoni
 
 Dalla home apri **Sala amici → Nearby**. Sul primo telefono scegli **Crea sala** e sul secondo **Cerca partite vicine**. Seleziona la sigla del primo e confronta i codici numerici prima di confermare su entrambi. Prova a invertire i ruoli dopo avere chiuso la sala. In caso di errore annota la fase, il testo e l’eventuale numero finale. Non registrare codici di conferma, nomi reali o inviti attivi.
 
+Per provare Mahjong, scegli il tavolo a quattro dalla sala. Con due dispositivi aggiungi due bot. Dopo almeno uno scarto per persona controlla il contatore del muro, i gruppi esposti e il turno sui due schermi. Rientra in sala e passa a Scopa. Con quattro dispositivi ripeti la prova senza bot.
+
 ## Preparazione
 
-1. Installa la 1.23.0 di prova su tutti gli Android, senza disinstallare la 1.22.0 di prova, con WebView e Google Play Services già aggiornati. Annota modello, versione Android, Play Services, build, distanza e ruolo di ogni telefono. Usa sigle locali H e C1…C7.
+1. Installa la 1.24.0 di prova su tutti gli Android, senza disinstallare la 1.23.0 di prova, con WebView e Google Play Services già aggiornati. Annota modello, versione Android, Play Services, build, distanza e ruolo di ogni telefono. Usa sigle locali H e C1…C7.
 2. **Prima di avviare l’app**, disattiva dati mobili, hotspot, condivisione USB e connessioni automatiche alle reti note. Puoi usare la modalità aereo riattivando Wi‑Fi e Bluetooth. Lascia entrambi accesi senza collegarti ad alcun router. Verifica che nessun telefono abbia accesso a Internet prima e dopo la prova.
 3. In Texas Hold’em scegli **Wi-Fi · Nearby → Nearby → Ospita con Nearby** su H. Sugli altri scegli lo stesso gioco, poi **Wi-Fi · Nearby → Nearby → Cerca partite vicine**. Concedi i permessi richiesti. Fino ad Android 12L può servire anche la posizione attiva. Tieni il gioco in primo piano e i posti del computer a zero.
 4. Cronometra su ogni client il tempo dalla ricerca alla comparsa della sala, dopo i permessi. Scegli la sigla di H. Confronta il **codice di verifica** sui due telefoni prima di accettare su entrambi. La sigla della sala serve solo a scegliere il tavolo.

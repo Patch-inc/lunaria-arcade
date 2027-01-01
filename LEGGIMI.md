@@ -1,6 +1,11 @@
-# Lunaria Arcade 1.23.0
+# Lunaria Arcade 1.24.0
 
-Genera la pagina per gli ospiti Wi-Fi con `python3 Esporta-web.py` oppure `py -3 Esporta-web.py` su Windows. Apri la cartella che contiene `settings.gradle` in Android Studio per compilare l’app. Tutti e ventotto i giochi, il sito e la versione HTML offline condividono i sorgenti in `app/src/main/assets/www/`.
+Genera la pagina per gli ospiti Wi-Fi con `python3 Esporta-web.py` oppure `py -3 Esporta-web.py` su Windows. Apri la cartella che contiene `settings.gradle` in Android Studio per compilare l’app. Tutti e ventinove i giochi, il sito e la versione HTML offline condividono i sorgenti in `app/src/main/assets/www/`.
+
+## Novità della 1.24.0
+
+- **Mahjong** comprende due solitari e un tavolo da quattro con bot e Sala amici. La guida illustrata include una legenda delle tessere e una prova interattiva.
+- **Audio**. Dieci brani originali, volume musica separato, nuovi suoni per il poker e ambienti più discreti. Leggi le [novità](NOVITA-1.24.0.md) e le [verifiche](VERIFICHE.md).
 
 ## Novità della 1.23.0
 
@@ -34,15 +39,15 @@ Ogni guida riporta l’icona e il titolo del gioco in alto, con il pulsante di c
 
 ## Novità della 1.20.0
 
-Nelle 19 bolle trovi 28 giochi. Apri **UNO** per giocare contro il computer, sullo stesso telefono o con più dispositivi. **Cards Against Humanity** è riservato ai maggiorenni. Entrambi funzionano anche senza Internet. Trovi le varianti, le istruzioni per importare le carte, le guide illustrate e i riepiloghi in [Novità](NOVITA-1.20.0.md).
+Nelle 20 bolle trovi 29 giochi. Apri **UNO** per giocare contro il computer, sullo stesso telefono o con più dispositivi. **Cards Against Humanity** è riservato ai maggiorenni. Entrambi funzionano anche senza Internet. Trovi le varianti, le istruzioni per importare le carte, le guide illustrate e i riepiloghi in [Novità](NOVITA-1.20.0.md).
 
-## Partite vicine · 1.23.0
+## Partite vicine · 1.24.0
 
-L’APK **Lunaria-Arcade-1.23.0-prova.apk** aggiorna la **1.22.0 di prova** con lo stesso identificativo `it.lunaria.arcade.debug` e la stessa firma. Aprilo e scegli **Aggiorna** senza disinstallare l’app. Se hai anche la prova Nearby 1.19.0, quella rimane separata e i suoi dati non vengono trasferiti. Se Android propone una nuova installazione, verifica quale edizione stai usando prima di procedere.
+L’APK **Lunaria-Arcade-1.24.0-prova.apk** aggiorna la **1.23.0 di prova** con lo stesso identificativo `it.lunaria.arcade.debug` e la stessa firma. Aprilo e scegli **Aggiorna** senza disinstallare l’app. Se hai anche la prova Nearby 1.19.0, quella rimane separata e i suoi dati non vengono trasferiti. Se Android propone una nuova installazione, verifica quale edizione stai usando prima di procedere.
 
 Su Android apri Texas Hold’em e scegli **Wi-Fi · Nearby → Nearby**. Un giocatore ospita e gli altri cercano il tavolo. Confrontate i codici di abbinamento sui due schermi prima di accettare. È possibile giocare senza Internet, router o hotspot manuale. Occorrono Google Play Services e Bluetooth e Wi-Fi accesi. Per un invito da aprire nel browser scegli **Wi-Fi**.
 
-Nei 21 giochi di carte e da tavolo con invito diretto, tocca il logo Lunaria per tornare alle bolle. La barra **Riprendi** mostra chi è connesso e quando tocca a te. La X chiede conferma prima di chiudere la sala o lasciare il posto. Lascia Lunaria in primo piano. Per Biliardo e Taboo resta nella schermata di gioco durante il collegamento.
+Nei 22 giochi di carte e da tavolo con invito diretto, tocca il logo Lunaria per tornare alle bolle. La barra **Riprendi** mostra chi è connesso e quando tocca a te. La X chiede conferma prima di chiudere la sala o lasciare il posto. Lascia Lunaria in primo piano. Per Biliardo e Taboo resta nella schermata di gioco durante il collegamento.
 
 Leggi la [guida al multiplayer](MULTIPLAYER.md), le [verifiche eseguite](VERIFICHE.md) e il [piano di collaudo con 2, 4 e 8 telefoni](COLLAUDO-NEARBY.md).
 

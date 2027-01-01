@@ -2,7 +2,7 @@ Lunaria Arcade
 Edizione portatile per smartphone e pieghevoli
 
 Per giocare
-Estrai il contenuto dello ZIP. Lunaria-Arcade.html contiene i ventotto giochi, le lingue e le immagini. Aprilo in un browser che esegue i file HTML. L’anteprima file di alcune app mobili mostra solo il documento. In quel caso apri la web app installabile oppure usa l’indirizzo della sala locale indicato qui sotto.
+Estrai il contenuto dello ZIP. Lunaria-Arcade.html contiene i ventinove giochi, le lingue e le immagini. Aprilo in un browser che esegue i file HTML. L’anteprima file di alcune app mobili mostra solo il documento. In quel caso apri la web app installabile oppure usa l’indirizzo della sala locale indicato qui sotto.
 
 Sala giochi
 Trascina la griglia a nido d’ape per ingrandire la bolla che porti al centro. Pizzica con due dita per cambiare lo zoom. Tocca Prisma o Sudoku e scegli la difficoltà prima di iniziare.

@@ -24,6 +24,8 @@ export function t(key,params={}) {
 }
 export function safe(x){return String(x).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');}
 const paths={
+ music:'<path d="M9 18V6l12-3v12M9 10l12-3"/><g fill="currentColor"><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></g>',
+ musicStop:'<rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor" stroke="none"/>',
  mixer:'<path d="M3 6h2m5 0h11M3 12h10m5 0h3M3 18h4m5 0h9"/><circle cx="7.5" cy="6" r="2.35"/><circle cx="15.5" cy="12" r="2.35"/><circle cx="9.5" cy="18" r="2.35"/>',
  scores:'<path d="M5 19v-7m7 7V4m7 15V9" stroke-width="3"/>',
  fleet:'<path d="M2 14h20l-4 5H6Zm4 0V9h11l2 5M9 9V5h5v4M3 21c2-1 3 1 5 0s3 1 5 0 3 1 5 0 3 1 4 0"/>',

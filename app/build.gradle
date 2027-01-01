@@ -10,8 +10,8 @@ android {
         applicationId 'it.lunaria.arcade'
         minSdk 28
         targetSdk 36
-        versionCode 36
-        versionName '1.23.0'
+        versionCode 37
+        versionName '1.24.0'
     }
 
     // All supported in-game languages must remain available offline.

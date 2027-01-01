@@ -12,6 +12,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -35,20 +36,21 @@ import java.util.concurrent.TimeUnit;
 /** A Wi-Fi relay for guests. Only the trusted, packaged WebView can host a room. */
 public final class CardLanServer {
     private static final int MAX_BODY = 196608;
+    private static final int PAGE_CHUNK = 32 * 1024;
     private final RoomService rooms = new RoomService();
     private final Source<InputStream> page;
     private final Source<InetAddress> address;
     private ServerSocket listener;
     private ThreadPoolExecutor pool;
     private String authority;
-    private byte[] html;
+    private long htmlBytes = -1;
     private boolean disposed;
     private final java.util.function.Consumer<Boolean> hosting;
 
     interface Source<T> { T open() throws IOException; }
 
     CardLanServer(AssetManager assets, java.util.function.Consumer<Boolean> hosting) {
-        this(() -> assets.open("cards-guest.html"), CardLanServer::lanAddress, hosting);
+        this(() -> assets.open("cards-guest.html", AssetManager.ACCESS_STREAMING), CardLanServer::lanAddress, hosting);
     }
 
     CardLanServer(Source<InputStream> page, Source<InetAddress> address, java.util.function.Consumer<Boolean> hosting) {
@@ -83,12 +85,12 @@ public final class CardLanServer {
     }
 
     private void listen(InetAddress ip) throws IOException {
-        try (InputStream in = page.open()) {
-            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-            byte[] buf = new byte[16384];
-            int read;
-            while ((read = in.read(buf)) != -1) bytes.write(buf, 0, read);
-            html = bytes.toByteArray();
+        // The guest page includes all offline music. Count the immutable asset
+        // once, including compressed APK entries, without retaining its bytes.
+        if (htmlBytes < 0) {
+            try (InputStream in = page.open()) {
+                htmlBytes = copyPage(in, null);
+            }
         }
         ServerSocket server = new ServerSocket();
         try { server.bind(new InetSocketAddress(ip, 0), 24); }
@@ -138,11 +140,27 @@ public final class CardLanServer {
         }
         throw new IOException("bad-header");
     }
+    private static long copyPage(InputStream in, OutputStream out) throws IOException {
+        byte[] chunk = new byte[PAGE_CHUNK];
+        long length = 0;
+        int read;
+        while ((read = in.read(chunk)) != -1) {
+            if (out != null) out.write(chunk, 0, read);
+            length += read;
+        }
+        return length;
+    }
+    private static void writeHeaders(OutputStream out, int status, String mime, long length) throws IOException {
+        out.write(("HTTP/1.1 "+status+(status==200?" OK":" Error")+"\r\nContent-Type: "+mime+
+                "\r\nContent-Length: "+length+"\r\nConnection: close\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nX-Content-Type-Options: nosniff\r\n\r\n").getBytes(StandardCharsets.US_ASCII));
+    }
     private void serve(Socket sock) {
         try (Socket socket = sock; InputStream in = new BufferedInputStream(socket.getInputStream())) {
             socket.setSoTimeout(5500);
             int status = 200;
-            String mime = "application/json";
+            // Small replies travel with their headers. Page chunks larger than
+            // the buffer pass straight through to the socket.
+            OutputStream out=new BufferedOutputStream(socket.getOutputStream());
             byte[] bytes;
             try {
                 String[] request = line(in).split(" ");
@@ -157,7 +175,12 @@ public final class CardLanServer {
                 require(authority.equals(headers.get("host")) && (!headers.containsKey("origin") ||
                         ("http://"+authority).equals(headers.get("origin"))),403,"wrong-origin");
                 if (request[0].equals("GET") && (request[1].equals("/") || request[1].equals("/Lunaria-Arcade.html"))) {
-                    mime="text/html; charset=utf-8"; bytes=html;
+                    try (InputStream content = page.open()) {
+                        writeHeaders(out, 200, "text/html; charset=utf-8", htmlBytes);
+                        copyPage(content, out);
+                        out.flush();
+                    }
+                    return;
                 } else {
                     require(request[1].equals("/cards-api"),404,"not-found");
                     if (request[0].equals("GET")) bytes=json("service","lunaria-cards","version",1,"hosting",false).toString().getBytes(StandardCharsets.UTF_8);
@@ -174,9 +197,7 @@ public final class CardLanServer {
             } catch(Fault e) {
                 status=e.status; bytes=("{\"error\":\""+e.getMessage()+"\"}").getBytes(StandardCharsets.UTF_8);
             } catch(JSONException | NumberFormatException e) { status=400; bytes="{\"error\":\"bad-request\"}".getBytes(StandardCharsets.UTF_8); }
-            OutputStream out=socket.getOutputStream();
-            out.write(("HTTP/1.1 "+status+(status==200?" OK":" Error")+"\r\nContent-Type: "+mime+
-                    "\r\nContent-Length: "+bytes.length+"\r\nConnection: close\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nX-Content-Type-Options: nosniff\r\n\r\n").getBytes(StandardCharsets.US_ASCII));
+            writeHeaders(out, status, "application/json", bytes.length);
             out.write(bytes);out.flush();
         } catch(IOException ignored) { /* A player may close or background the browser. */ }
     }

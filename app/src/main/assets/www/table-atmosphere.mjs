@@ -5,7 +5,7 @@ import {fieldRate,seconds,overlap,renderField} from './field-voice.mjs';
 const fields={
   sea:['battleship'],
   rain:['sudoku','word','klondike','spider'],
-  hearth:['backgammon','chess','ramino','scala40','machiavelli'],
+  hearth:['mahjong','backgammon','chess','ramino','scala40','machiavelli'],
   terrace:['scopa','scopone','briscola','tressette','sette','burraco','canasta'],
   lounge:['poker','italianpoker','blackjack','pool','giri','cah','uno'],
   breeze:['four','tris','megatris','prisma']

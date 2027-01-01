@@ -1,6 +1,6 @@
 # Lunaria Arcade
 
-Lunaria è una web app statica per smartphone e pieghevoli. Questa edizione contiene i ventotto giochi, le 18 lingue, le immagini, i dizionari e le licenze. Si può modificare con un editor o con un assistente di programmazione e pubblicare su un normale server web HTTPS.
+Lunaria è una web app statica per smartphone e pieghevoli. Questa edizione contiene i ventinove giochi, le 18 lingue, le immagini, i dizionari e le licenze. Si può modificare con un editor o con un assistente di programmazione e pubblicare su un normale server web HTTPS.
 
 Questa guida riguarda il pacchetto web scaricabile dalle Preferenze di Lunaria. Per partire dai sorgenti Android e web del repository consulta il README alla radice ed esegui `python3 Esporta-web.py`. Ho sviluppato Lunaria con l’aiuto dell’intelligenza artificiale, usando ChatGPT e OpenAI Codex.
 

@@ -4,6 +4,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.ByteArrayInputStream;
+import java.io.InputStream;
 import java.net.InetAddress;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -38,6 +39,39 @@ public final class LanLoopbackTest {
                 HttpResponse.BodyHandlers.ofString());
         check(reply.statusCode() == status, "Unexpected HTTP response " + reply.statusCode());
         return new JSONObject(reply.body());
+    }
+
+    // Simulate an embedded offline soundtrack, including a partial final chunk.
+    // A small heap must be enough for the server as well as its HTTP client.
+    private static void largePage() throws Exception {
+        int length = 20 * 1024 * 1024 + 19;
+        CardLanServer server = new CardLanServer(() -> new InputStream() {
+            int position;
+            @Override public int read() {
+                return position == length ? -1 : (position++ & 255);
+            }
+        }, () -> InetAddress.getByName("127.0.0.1"), active -> {});
+        try {
+            JSONObject host = new JSONObject(server.request(json("op", "create", "game", "poker").toString()));
+            URI invite = URI.create(host.getString("invite"));
+            for (String path : new String[]{"/", "/Lunaria-Arcade.html"}) {
+                HttpResponse<InputStream> response = CLIENT.send(HttpRequest.newBuilder(invite.resolve(path))
+                        .timeout(Duration.ofSeconds(12)).GET().build(), HttpResponse.BodyHandlers.ofInputStream());
+                try (InputStream input = response.body()) {
+                    check(response.statusCode() == 200, "Guest response");
+                    check(response.headers().firstValueAsLong("Content-Length").orElse(-1) == length, "Page length");
+                    check(response.headers().firstValue("Content-Type").orElse("").equals("text/html; charset=utf-8"), "Page type");
+                    byte[] data = new byte[16384];
+                    int count = 0, read;
+                    while ((read = input.read(data)) != -1) {
+                        for (int i = 0; i < read; i++) check(data[i] == (byte) count++, "Page stream mismatch");
+                    }
+                    check(count == length, "Truncated page");
+                }
+            }
+        } finally {
+            server.shutdown();
+        }
     }
 
     private static void run(int devices) throws Exception {
@@ -112,6 +146,7 @@ public final class LanLoopbackTest {
     }
 
     public static void main(String[] args) throws Exception {
+        largePage();
         run(2);
         run(4);
         run(8);

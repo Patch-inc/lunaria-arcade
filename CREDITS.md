@@ -8,6 +8,12 @@ Ho sviluppato Lunaria con l’aiuto di ChatGPT e OpenAI Codex. Qui ho raccolto l
 
 ## Cards and game material / Carte e materiali di gioco
 
+### Mahjong
+
+I used the [solitaire rules, Chinese classical rules and MCR references](NOVITA-1.24.0.md#mahjong) to design the tile guide and a short four-player variant. Each win scores one point. This edition omits tournament fan scoring.
+
+Per la guida alle tessere e la variante a quattro ho consultato i [riferimenti alle regole](NOVITA-1.24.0.md#mahjong). Ogni vittoria vale un punto. Ho escluso il calcolo dei fan da torneo.
+
 ### UNO
 
 [**UNO cards deck.svg**](https://commons.wikimedia.org/wiki/File:UNO_cards_deck.svg) by Дмитрий Фомин (Dmitry Fomin), Wikimedia Commons, 2013 · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
@@ -42,6 +48,7 @@ Wordle e Taboo sono varianti indipendenti di Lunaria, senza affiliazione con The
 ## Visuals and sound / Immagini e suoni
 
 - **Illustrations / Illustrazioni.** I used OpenAI ImageGen for the landscapes, covers and other illustrations listed in the [artwork notes](Illustrazioni.txt) and in-app credits. Le note documentano i paesaggi, le copertine e i disegni vettoriali di Lunaria.
+- **Music and poker / Musica e poker.** For 1.24.0 I worked with AI assistance on the Mahjong artwork, ten original tracks shared across the games and the new poker sounds. Nella 1.24.0 ho usato l’IA per l’illustrazione del Mahjong, i dieci brani originali condivisi fra i giochi e i nuovi effetti del poker. [Audio files / File audio](app/src/main/assets/www/audio/).
 - **Billiards / Biliardo.** KVV_Audio, Freesound · [Ball impact](https://freesound.org/people/KVV_Audio/sounds/851087/), [cue hit](https://freesound.org/people/KVV_Audio/sounds/851086/) and [pocket](https://freesound.org/people/KVV_Audio/sounds/851089/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Short excerpts were edited for gameplay. I crediti integrali specificano i tagli e le elaborazioni di ogni registrazione.
 - **Other samples / Altri campioni.** Sources include [Casino Audio by Kenney](https://kenney.nl/assets/casino-audio) and [Boardgame piece wobbles by Aidan_Walker](https://opengameart.org/content/boardgame-piece-wobbles), both [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Nei crediti dell’app sono elencate anche le registrazioni usate per carte, pedine, matite, acqua ed esplosioni.
 - **Fonts / Caratteri.** SIL Open Font License · [Inter](app/src/main/assets/www/legal/OFL-Inter.txt) · [Barlow](app/src/main/assets/www/legal/barlow-ofl.txt) · [Cormorant](app/src/main/assets/www/legal/cormorant-ofl.txt)

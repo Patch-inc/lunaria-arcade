@@ -92,6 +92,7 @@ final class GameAssets extends WebViewClient {
             case "svg": return "image/svg+xml";
             case "woff2": return "font/woff2";
             case "wav": return "audio/wav";
+            case "mp3": return "audio/mpeg";
             case "wasm": return "application/wasm";
             case "txt": return "text/plain";
             default: return "application/octet-stream";

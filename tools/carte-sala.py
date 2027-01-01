@@ -40,7 +40,7 @@ class Relay:
             op = data.get('op')
             if op == 'create':
                 game = data.get('game')
-                require(game in ('blackjack', 'poker', 'pool', 'backgammon', 'briscola', 'scopa', 'scopone', 'tressette', 'sette', 'battleship', 'chess', 'burraco', 'giri', 'ramino', 'scala40', 'machiavelli', 'italianpoker', 'canasta', 'four', 'tris', 'megatris', 'cah', 'uno', 'lounge'))
+                require(game in ('blackjack', 'poker', 'pool', 'backgammon', 'briscola', 'scopa', 'scopone', 'tressette', 'sette', 'battleship', 'chess', 'burraco', 'giri', 'ramino', 'scala40', 'machiavelli', 'italianpoker', 'mahjong', 'canasta', 'four', 'tris', 'megatris', 'cah', 'uno', 'lounge'))
                 require(len(self.rooms) < 24, 503, 'too-many-rooms')
                 room = secrets.token_urlsafe(18)
                 token = secrets.token_urlsafe(24)
@@ -65,7 +65,7 @@ class Relay:
                         s['seen'] = now
                         return dict(id=pid, token=s['key'])
                 require(not r['locked'], 409, 'already-started')
-                guests = {'blackjack':7, 'poker':7, 'cah':7, 'uno':7, 'lounge':7, 'italianpoker':5, 'ramino':3, 'scala40':3, 'machiavelli':3}
+                guests = {'blackjack':7, 'poker':7, 'cah':7, 'uno':7, 'lounge':7, 'italianpoker':5, 'mahjong':3, 'ramino':3, 'scala40':3, 'machiavelli':3}
                 if r['game']=='scopone' or (r['game'] in ('burraco', 'canasta', 'briscola', 'scopa', 'tressette', 'sette') and r['players']==4):
                     guests[r['game']] = 3
                 require(len(seats) < guests.get(r['game'],1), 409, 'room-full')

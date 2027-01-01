@@ -94,7 +94,7 @@ test('18+ requires all guests before dispatch and a refusal retains the group',a
   await h.refresh();assert.ok(h.roundFor('cah'));
 });
 test('Every multiplayer game has a size limit and all locales include lobby and sound controls',()=>{
-  assert.equal(Object.keys(limits).length,23);
+  assert.equal(Object.keys(limits).length,24);
   for(const k of Object.keys(limits))assert.ok(gameTitles[k]);
   for(const [lang] of LANGUAGES)for(const key of 'title intro host join select switch ask idle quit end ambience touch finish'.split(' ')){
     assert.ok(loungeText(lang,key)?.trim(),lang+' '+key);
